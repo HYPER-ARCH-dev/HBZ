@@ -1,0 +1,6 @@
+{
+  "name": "HBZ Quantum Heisenberg — Prediction Mining Protocol",
+  "description": "Decentralized ETH/USD prediction mining protocol on Base featuring commit-reveal cryptographic rounds, deterministic ranking, and transparent reward distribution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

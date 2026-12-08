@@ -1,0 +1,931 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Phase 6 HBZ Core Brand Tokens */
+    --hbz-magenta: #EC00FF;
+    --hbz-cobalt: #3545FF;
+    --hbz-cyan: #32DDED;
+    --hbz-obsidian: #050914;
+    --hbz-surface-deep: #0A1020;
+    --hbz-surface-elevated: #10182A;
+    --hbz-border-refined: #1D2A40;
+
+    /* Phase 6 Global Typography Hierarchy Tokens */
+    --hbz-text-primary: #F1F5FF;
+    --hbz-text-secondary: #B8C5D9;
+    --hbz-text-muted: #8D9BB3;
+    --hbz-cobalt-light: #6F85FF;
+    --hbz-success: #34D399;
+    --hbz-warning: #FBBF24;
+    --hbz-error: #FB7185;
+
+    /* Canonical aliases referencing root tokens */
+    --quantum-navy: var(--hbz-obsidian);
+    --quantum-navy-card: var(--hbz-surface-deep);
+    --quantum-navy-surface: var(--hbz-surface-elevated);
+    --electric-magenta: var(--hbz-magenta);
+    --quantum-blue: var(--hbz-cobalt);
+    --quantum-cyan: var(--hbz-cyan);
+
+    --hbz-deep-navy: var(--hbz-obsidian);
+    --hbz-quantum-magenta: var(--hbz-magenta);
+    --hbz-quantum-violet: #8B5CF6;
+    --hbz-precision-cyan: var(--hbz-cyan);
+    --hbz-signal-gold: var(--hbz-warning);
+    --hbz-nominal-green: var(--hbz-success);
+
+    --hbz-wave-opacity: 0.28;
+    --hbz-core-opacity: 0.56;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #050914;
+    color: #F1F5FF;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #050914;
+    color: #F1F5FF;
+    overflow-x: clip;
+  }
+}
+
+/* Typography Families & Tabular Numeral Discipline */
+.font-heading {
+  font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Quantum Hairline Dividers */
+.border-subtle {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.divide-subtle > :not(:last-child) {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Quantum Cosmic Spatial Canvas */
+.bg-quantum-grid {
+  background-color: #050914;
+  background-image:
+    radial-gradient(ellipse 90% 52% at 50% -6%, rgba(53, 69, 255, 0.11), transparent 68%),
+    radial-gradient(ellipse 60% 42% at 86% 12%, rgba(236, 0, 255, 0.055), transparent 64%),
+    radial-gradient(ellipse 55% 40% at 14% 72%, rgba(50, 221, 237, 0.05), transparent 64%),
+    linear-gradient(to right, rgba(111, 133, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(111, 133, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-position: center top, center top, center bottom, center center, center center;
+}
+
+/* Phase 4.5 / 6.5: Institutional Holographic Surface Finishing & Layered Depth */
+.quantum-panel {
+  position: relative;
+  background: linear-gradient(
+    158deg,
+    rgba(13, 21, 40, 0.90) 0%,
+    rgba(7, 12, 24, 0.88) 52%,
+    rgba(12, 20, 38, 0.92) 100%
+  );
+  border: 1px solid rgba(111, 133, 255, 0.16);
+  box-shadow:
+    0 18px 44px -16px rgba(0, 0, 0, 0.70),
+    inset 0 1px 0 0 rgba(241, 245, 255, 0.07),
+    inset 0 -1px 0 0 rgba(53, 69, 255, 0.08);
+  transition:
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quantum-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 16% auto 16%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(236, 0, 255, 0.34) 22%,
+    rgba(139, 92, 246, 0.45) 42%,
+    rgba(53, 69, 255, 0.52) 60%,
+    rgba(50, 221, 237, 0.52) 82%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quantum-panel:hover {
+  border-color: rgba(111, 133, 255, 0.32);
+  box-shadow:
+    0 22px 52px -16px rgba(6, 16, 40, 0.78),
+    inset 0 1px 0 0 rgba(241, 245, 255, 0.13),
+    inset 0 -1px 0 0 rgba(50, 221, 237, 0.12);
+}
+
+.quantum-panel:hover::before {
+  opacity: 0.96;
+}
+
+/* Interactive Focus Illumination for Selected Quantum Module */
+.quantum-panel-active {
+  border-color: rgba(50, 221, 237, 0.40) !important;
+  box-shadow:
+    0 22px 54px -16px rgba(10, 28, 62, 0.82),
+    inset 0 1px 0 0 rgba(241, 245, 255, 0.18),
+    0 0 26px -12px rgba(50, 221, 237, 0.24) !important;
+}
+
+.quantum-panel-active::before {
+  opacity: 1 !important;
+}
+
+/* Phase 5: Obsidian Cryptographic Security Surface (Vault & Modals) */
+.quantum-vault-surface {
+  position: relative;
+  background: linear-gradient(
+    162deg,
+    rgba(6, 10, 22, 0.97) 0%,
+    rgba(9, 15, 30, 0.96) 55%,
+    rgba(12, 20, 40, 0.98) 100%
+  );
+  border: 1px solid rgba(111, 133, 255, 0.24);
+  box-shadow:
+    0 28px 64px -16px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 0 rgba(241, 245, 255, 0.10),
+    inset 0 -1px 0 0 rgba(50, 221, 237, 0.09);
+}
+
+.quantum-vault-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0 14% auto 14%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(236, 0, 255, 0.42) 25%,
+    rgba(111, 133, 255, 0.56) 55%,
+    rgba(50, 221, 237, 0.58) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.quantum-horizon-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(236, 0, 255, 0.26) 22%,
+    rgba(139, 92, 246, 0.30) 42%,
+    rgba(53, 69, 255, 0.34) 62%,
+    rgba(50, 221, 237, 0.38) 82%,
+    transparent 100%
+  );
+}
+
+/* Phase 6: Subsystem Color Architecture & Distinctive Module Surfaces */
+.quantum-card-elevated {
+  position: relative;
+  background: linear-gradient(160deg, #10182A 0%, #0A1020 100%);
+  border: 1px solid #1D2A40;
+  box-shadow:
+    0 16px 36px -12px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(241, 245, 255, 0.06),
+    inset 0 -1px 0 rgba(53, 69, 255, 0.08);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quantum-card-elevated:hover {
+  border-color: rgba(50, 221, 237, 0.34);
+  box-shadow:
+    0 20px 48px -12px rgba(5, 9, 20, 0.85),
+    inset 0 1px 0 rgba(50, 221, 237, 0.14),
+    inset 0 -1px 0 rgba(139, 92, 246, 0.10);
+}
+
+/* Prediction Mining: Commit Phase Surface (Quantum Magenta #EC00FF) */
+.quantum-surface-commit {
+  position: relative;
+  background: linear-gradient(160deg, rgba(16, 24, 42, 0.95) 0%, rgba(10, 16, 32, 0.94) 55%, rgba(26, 12, 36, 0.96) 100%);
+  border: 1px solid rgba(236, 0, 255, 0.28);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(236, 0, 255, 0.15);
+}
+
+.quantum-surface-commit::before {
+  content: "";
+  position: absolute;
+  inset: 0 20% auto 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(236, 0, 255, 0.65), transparent);
+  pointer-events: none;
+}
+
+/* Prediction Mining: Reveal Phase Surface (Electric Cobalt Blue #3545FF) */
+.quantum-surface-reveal {
+  position: relative;
+  background: linear-gradient(160deg, rgba(16, 24, 42, 0.95) 0%, rgba(10, 16, 32, 0.94) 55%, rgba(12, 20, 52, 0.96) 100%);
+  border: 1px solid rgba(53, 69, 255, 0.32);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(111, 133, 255, 0.18);
+}
+
+.quantum-surface-reveal::before {
+  content: "";
+  position: absolute;
+  inset: 0 20% auto 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(111, 133, 255, 0.7), transparent);
+  pointer-events: none;
+}
+
+/* Prediction Mining: Settlement Phase Surface (Quantum Cyan #32DDED) */
+.quantum-surface-settle {
+  position: relative;
+  background: linear-gradient(160deg, rgba(16, 24, 42, 0.95) 0%, rgba(10, 16, 32, 0.94) 55%, rgba(10, 28, 44, 0.96) 100%);
+  border: 1px solid rgba(50, 221, 237, 0.3);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(50, 221, 237, 0.16);
+}
+
+.quantum-surface-settle::before {
+  content: "";
+  position: absolute;
+  inset: 0 20% auto 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(50, 221, 237, 0.7), transparent);
+  pointer-events: none;
+}
+
+/* Scientific Visualization & Historical Analytics Surface (Cobalt-to-Cyan) */
+.quantum-surface-analytics {
+  position: relative;
+  background: linear-gradient(162deg, rgba(16, 24, 42, 0.94) 0%, rgba(10, 16, 32, 0.92) 60%, rgba(10, 22, 38, 0.95) 100%);
+  border: 1px solid rgba(53, 69, 255, 0.24);
+  box-shadow: 0 20px 46px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(111, 133, 255, 0.12);
+}
+
+.quantum-surface-analytics::before {
+  content: "";
+  position: absolute;
+  inset: 0 15% auto 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(53, 69, 255, 0.54), rgba(139, 92, 246, 0.44), rgba(50, 221, 237, 0.56), transparent);
+  pointer-events: none;
+}
+
+/* Protocol & Tokenomics Blueprint Surface */
+.quantum-surface-protocol {
+  position: relative;
+  background: linear-gradient(160deg, rgba(14, 22, 38, 0.96) 0%, rgba(8, 14, 28, 0.94) 100%);
+  border: 1px solid rgba(53, 69, 255, 0.28);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(111, 133, 255, 0.14);
+}
+
+.quantum-surface-protocol::before {
+  content: "";
+  position: absolute;
+  inset: 0 18% auto 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(111, 133, 255, 0.6), transparent);
+  pointer-events: none;
+}
+
+/* Rewards & Settlement Distribution Surface */
+.quantum-surface-rewards {
+  position: relative;
+  background: linear-gradient(160deg, rgba(16, 24, 42, 0.95) 0%, rgba(10, 16, 32, 0.94) 55%, rgba(20, 18, 38, 0.96) 100%);
+  border: 1px solid rgba(50, 221, 237, 0.25);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(236, 0, 255, 0.12);
+}
+
+.quantum-surface-rewards::before {
+  content: "";
+  position: absolute;
+  inset: 0 16% auto 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(50, 221, 237, 0.58), rgba(139, 92, 246, 0.45), rgba(236, 0, 255, 0.42), transparent);
+  pointer-events: none;
+}
+
+/* High-Contrast Quantum Form Inputs */
+.quantum-input-field {
+  background-color: #0A1020;
+  border: 1px solid #1D2A40;
+  color: #F1F5FF;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.quantum-input-field:focus {
+  border-color: #32DDED;
+  box-shadow: 0 0 0 1px rgba(50, 221, 237, 0.35);
+  outline: none;
+}
+
+.quantum-input-field::placeholder {
+  color: #8D9BB3;
+}
+
+/* Phase 3 & 4.5: Serene Architectural HUD Panel (Zero backdrop-filter over active WebGL) */
+.holo-hud-panel {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(5, 9, 20, 0.92) 0%,
+    rgba(10, 16, 32, 0.89) 60%,
+    rgba(14, 23, 44, 0.91) 100%
+  );
+  border: 1px solid rgba(111, 133, 255, 0.22);
+  box-shadow:
+    0 18px 46px -14px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 0 rgba(241, 245, 255, 0.12);
+}
+
+.holo-hud-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 16% auto 16%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(236, 0, 255, 0.44) 24%,
+    rgba(139, 92, 246, 0.52) 44%,
+    rgba(53, 69, 255, 0.62) 62%,
+    rgba(50, 221, 237, 0.58) 82%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.holo-hud-panel::after {
+  content: "";
+  position: absolute;
+  inset: auto 24% 0 24%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(111, 133, 255, 0.3) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Gentle Atmospheric Horizon Breathing (compositor opacity only) */
+@keyframes holo-border-pulse {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.holo-border-reactive::before {
+  animation: holo-border-pulse 6.4s ease-in-out infinite;
+}
+
+/* Recessed Quantum Telemetry Wells & Operational Bays */
+.dapp-well,
+.quantum-chamber {
+  background: linear-gradient(180deg, rgba(6, 10, 21, 0.92) 0%, rgba(10, 16, 32, 0.86) 100%);
+  border: 1px solid rgba(111, 133, 255, 0.12);
+  box-shadow:
+    inset 0 2px 12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(241, 245, 255, 0.04);
+}
+
+/* Ambient Floating Quantum Particle (compositor transform + opacity only) */
+@keyframes hbz-particle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(6px, -16px, 0) scale(1.15);
+    opacity: 0.68;
+  }
+}
+
+.hbz-ambient-particle {
+  position: absolute;
+  border-radius: 9999px;
+  animation-name: hbz-particle-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Controlled Reservoir Energy Flow Sweep */
+@keyframes hbz-reservoir-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.hbz-reservoir-flow {
+  animation: hbz-reservoir-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Atmospheric Quantum Typography Glow */
+.quantum-glow-text {
+  text-shadow: 0 0 28px rgba(111, 133, 255, 0.30);
+}
+
+@keyframes hbz-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-1.5%, 1.5%, 0) scale(1.03); }
+}
+
+@keyframes hbz-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.028); }
+}
+
+@keyframes hbz-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hbz-spin-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes hbz-ring-shimmer {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+.hbz-wave-layer {
+  opacity: var(--hbz-wave-opacity, 0.28);
+  will-change: transform, opacity;
+}
+
+.hbz-core-logo {
+  opacity: var(--hbz-core-opacity, 0.56);
+}
+
+@media (max-width: 640px) {
+  .hbz-wave-layer {
+    opacity: var(--hbz-wave-opacity-mobile-override, 0.2);
+  }
+  .hbz-core-logo {
+    opacity: var(--hbz-core-opacity-mobile-override, 0.42);
+  }
+}
+
+.hbz-wave-drift {
+  animation: hbz-drift 16s ease-in-out infinite;
+}
+
+.hbz-wave-breathe {
+  animation: hbz-breathe 9s ease-in-out infinite;
+}
+
+.hbz-wave-spin-slow {
+  transform-origin: 400px 400px;
+  animation: hbz-spin-cw 88s linear infinite;
+}
+
+.hbz-wave-spin-reverse {
+  transform-origin: 400px 400px;
+  animation: hbz-spin-ccw 64s linear infinite;
+}
+
+.hbz-aperture-ring {
+  animation: hbz-ring-shimmer 7s ease-in-out infinite;
+}
+
+.hbz-core-breathe {
+  animation: hbz-breathe 7.5s ease-in-out infinite;
+}
+
+.hbz-core-spin-ccw {
+  animation: hbz-spin-ccw 110s linear infinite;
+}
+
+/* Phase 6: Quantum Power Distribution Conduit & Node Animations */
+@keyframes hbz-conduit-pulse {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.3;
+  }
+}
+
+@keyframes hbz-node-sequential {
+  0%, 100% {
+    opacity: 0.34;
+    transform: scale(0.95);
+  }
+  18%, 32% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes hbz-core-resonance {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.hbz-conduit-flow {
+  animation: hbz-conduit-pulse 7.5s linear infinite;
+}
+
+.hbz-node-seq {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hbz-node-sequential 8s ease-in-out infinite;
+}
+
+.hbz-core-resonance {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hbz-core-resonance 6s ease-in-out infinite;
+}
+
+/* Phase 6.5: Quantum Microchip PCB Signal Propagation & Synchronized Icon Activation (8s cycle) */
+@keyframes hbz-pcb-travel {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.95;
+  }
+  30% {
+    stroke-dashoffset: -102;
+    opacity: 0.95;
+  }
+  38%, 100% {
+    stroke-dashoffset: -102;
+    opacity: 0;
+  }
+}
+
+@keyframes hbz-terminal-activate {
+  0%, 22% {
+    opacity: 0.28;
+    transform: scale(0.95);
+  }
+  29% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  42% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+  56%, 100% {
+    opacity: 0.28;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes hbz-nav-icon-glow {
+  0%, 24% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  31% {
+    color: #32DDED;
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  46% {
+    color: #32DDED;
+    opacity: 0.96;
+    transform: scale(1.02);
+  }
+  58%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+}
+
+@keyframes hbz-core-ring-resonance {
+  0%, 100% {
+    opacity: 0.48;
+  }
+  12%, 22% {
+    opacity: 0.96;
+  }
+  40% {
+    opacity: 0.52;
+  }
+}
+
+@keyframes hbz-pcb-branch-travel {
+  0%, 10% {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.88;
+  }
+  44% {
+    stroke-dashoffset: -102;
+    opacity: 0.88;
+  }
+  52%, 100% {
+    stroke-dashoffset: -102;
+    opacity: 0;
+  }
+}
+
+@keyframes hbz-pcb-ambient-travel {
+  0% {
+    stroke-dashoffset: 26;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.65;
+  }
+  48% {
+    stroke-dashoffset: -104;
+    opacity: 0.65;
+  }
+  58%, 100% {
+    stroke-dashoffset: -104;
+    opacity: 0;
+  }
+}
+
+@keyframes hbz-subnode-pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.92);
+  }
+  26% {
+    opacity: 0.95;
+    transform: scale(1.16);
+  }
+  44% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+}
+
+.hbz-pcb-signal {
+  animation: hbz-pcb-travel 8s linear infinite;
+}
+
+.hbz-pcb-branch {
+  animation: hbz-pcb-branch-travel 8s linear infinite;
+}
+
+.hbz-pcb-ambient {
+  animation: hbz-pcb-ambient-travel 11s linear infinite;
+}
+
+.hbz-subnode-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hbz-subnode-pulse 8s ease-in-out infinite;
+}
+
+.hbz-node-ignite {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hbz-terminal-activate 8s ease-in-out infinite;
+}
+
+.hbz-nav-ignite {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hbz-nav-icon-glow 8s ease-in-out infinite;
+}
+
+.hbz-core-ring-pulse {
+  animation: hbz-core-ring-resonance 8s ease-in-out infinite;
+}
+
+/* Energized Numeric-Prefixed HBZ Symbol Current Flow (3.6s synchronized cycle) */
+@keyframes hbz-logo-feed-pulse {
+  0% {
+    stroke-dashoffset: 28;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.96;
+  }
+  48% {
+    stroke-dashoffset: -104;
+    opacity: 0.96;
+  }
+  58%, 100% {
+    stroke-dashoffset: -104;
+    opacity: 0;
+  }
+}
+
+@keyframes hbz-logo-oct-surge {
+  0%, 34% {
+    stroke-dashoffset: 34;
+    opacity: 0.14;
+  }
+  46% {
+    opacity: 0.98;
+  }
+  84% {
+    stroke-dashoffset: -104;
+    opacity: 0.85;
+  }
+  94%, 100% {
+    stroke-dashoffset: -104;
+    opacity: 0.14;
+  }
+}
+
+@keyframes hbz-logo-core-ignite {
+  0%, 38% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  54% {
+    opacity: 1;
+    transform: scale(1.055);
+  }
+  78%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+@keyframes hbz-logo-node-flash {
+  0%, 34% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  48% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+  68%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes hbz-card-trace-flow {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.72;
+  }
+  56% {
+    stroke-dashoffset: -104;
+    opacity: 0.72;
+  }
+  66%, 100% {
+    stroke-dashoffset: -104;
+    opacity: 0;
+  }
+}
+
+.hbz-logo-feed {
+  animation: hbz-logo-feed-pulse 3.6s linear infinite;
+}
+
+.hbz-logo-oct-surge {
+  animation: hbz-logo-oct-surge 3.6s linear infinite;
+}
+
+.hbz-logo-core-ignite {
+  transform-origin: center;
+  filter: drop-shadow(0 0 4px rgba(50, 221, 237, 0.38));
+  will-change: transform, opacity;
+  animation: hbz-logo-core-ignite 3.6s ease-in-out infinite;
+}
+
+.hbz-logo-node-flash {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hbz-logo-node-flash 3.6s ease-in-out infinite;
+}
+
+.hbz-card-trace-pulse {
+  animation: hbz-card-trace-flow 5.4s linear infinite;
+}
+
+.hbz-core-oct-orbit {
+  transform-origin: center;
+  animation: hbz-spin-cw 48s linear infinite;
+}
+
+.hbz-core-oct-orbit-rev {
+  transform-origin: center;
+  animation: hbz-spin-ccw 68s linear infinite;
+}
+
+/* Automatic Background Animation Pause When Tab Is Hidden */
+.hbz-tab-hidden * {
+  animation-play-state: paused !important;
+}
+
+/* Below-the-Fold Paint Isolation */
+.hbz-below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070B16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(50, 221, 237, 0.24);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(50, 221, 237, 0.45);
+}
+
+/* Reduced Motion Accessibility Compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .quantum-panel,
+  .quantum-panel::before,
+  .quantum-card-elevated,
+  .quantum-input-field {
+    transition: none !important;
+  }
+
+  .hbz-wave-drift,
+  .hbz-wave-breathe,
+  .hbz-wave-spin-slow,
+  .hbz-wave-spin-reverse,
+  .hbz-aperture-ring,
+  .hbz-core-breathe,
+  .hbz-core-spin-ccw,
+  .hbz-ambient-particle,
+  .hbz-reservoir-flow,
+  .hbz-conduit-flow,
+  .hbz-node-seq,
+  .hbz-core-resonance,
+  .hbz-pcb-signal,
+  .hbz-pcb-branch,
+  .hbz-pcb-ambient,
+  .hbz-subnode-glow,
+  .hbz-node-ignite,
+  .hbz-nav-ignite,
+  .hbz-core-ring-pulse,
+  .hbz-logo-feed,
+  .hbz-logo-oct-surge,
+  .hbz-logo-core-ignite,
+  .hbz-logo-node-flash,
+  .hbz-card-trace-pulse,
+  .hbz-core-oct-orbit,
+  .hbz-core-oct-orbit-rev,
+  .holo-border-reactive::before {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
