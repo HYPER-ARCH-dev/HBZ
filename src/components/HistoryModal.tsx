@@ -40,21 +40,22 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
       aria-label="Transaction and Epoch History"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4"
     >
-      <div className="relative w-full max-w-lg quantum-vault-surface rounded-2xl p-5 text-[#F1F5FF] space-y-4">
+      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto quantum-vault-surface rounded-2xl p-4 sm:p-5 text-[#0B1324] dark:text-[#F1F5FF] space-y-4">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1B2945]">
           <div className="flex items-center gap-2.5">
             <OctagonalMotif size={15} variant="cyan" />
-            <HBZIcon name="history" size={20} className="text-[#32DDED] shrink-0" />
+            <HBZIcon name="history" size={20} className="text-[#0369A1] dark:text-[#35D6E8] shrink-0" />
             <div>
-              <h3 className="font-heading font-bold text-sm text-[#F1F5FF]">Transaction &amp; Epoch History</h3>
-              <p className="text-[11px] text-[#8D9BB3]">On-Chain Events &amp; Mining Activity</p>
+              <h3 className="font-heading font-bold text-sm text-[#0B1324] dark:text-[#F1F5FF]">Transaction &amp; Epoch History</h3>
+              <p className="text-[11px] text-[#475569] dark:text-[#8FA3C2]">On-Chain Events &amp; Mining Activity</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close Transaction History Modal"
-            className="p-1.5 rounded-lg text-[#8D9BB3] hover:text-[#F1F5FF] hover:bg-white/5 transition-colors"
+            className="p-2 rounded-lg text-[#475569] hover:text-[#0B1324] hover:bg-slate-100 dark:text-[#8FA3C2] dark:hover:text-[#F1F5FF] dark:hover:bg-[#101B33] transition-all duration-200 active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center shrink-0"
           >
             <HBZIcon name="close" size={18} />
           </button>
@@ -75,42 +76,42 @@ export function HistoryModal({ isOpen, onClose }: HistoryModalProps) {
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-heading font-semibold text-[#32DDED]">
+                      <span className="font-heading font-semibold text-[#0369A1] dark:text-[#35D6E8]">
                         Epoch #{item.epochId.toString()}
                       </span>
                       <QuantumStatusIndicator kind={itemKind} label={itemLabel} className="text-[10px]" />
                     </div>
-                    <div className="text-[11px] text-[#8D9BB3] font-mono-num flex flex-wrap items-center gap-1.5">
+                    <div className="text-[11px] text-[#475569] dark:text-[#8FA3C2] font-mono-num flex flex-wrap items-center gap-1.5">
                       <span>Stake: {stakeNum.toLocaleString()}</span>
-                      <HBZWithLogo size="2xs" textClassName="text-[10px] font-semibold text-[#B8C5D9]" />
+                      <HBZWithLogo size="2xs" textClassName="text-[10px] font-semibold text-[#334155] dark:text-[#B8C7DE]" />
                       {rewardNum > 0 && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-[#34D399]">Reward: +{rewardNum.toLocaleString()}</span>
-                          <HBZWithLogo size="2xs" textClassName="text-[10px] font-semibold text-[#34D399]" />
+                          <span className="text-[#047857] dark:text-[#34D399]">Reward: +{rewardNum.toLocaleString()}</span>
+                          <HBZWithLogo size="2xs" textClassName="text-[10px] font-semibold text-[#047857] dark:text-[#34D399]" />
                         </>
                       )}
                     </div>
                   </div>
-                  <span className="text-[10px] text-[#8D9BB3] font-mono-num shrink-0">{networkLabel}</span>
+                  <span className="text-[10px] text-[#475569] dark:text-[#8FA3C2] font-mono-num shrink-0">{networkLabel}</span>
                 </QuantumChamber>
               );
             })
           ) : (
             <div className="text-center py-10 space-y-2">
-              <HBZIcon name="history" size={24} className="text-[#8D9BB3]/60 mx-auto" />
-              <p className="text-xs text-[#8D9BB3]">No settled epoch history found for this wallet in the recent scan window.</p>
+              <HBZIcon name="history" size={24} className="text-[#475569]/60 dark:text-[#8FA3C2]/60 mx-auto" />
+              <p className="text-xs text-[#475569] dark:text-[#8FA3C2]">No settled epoch history found for this wallet in the recent scan window.</p>
               {isDemoMode && (
-                <p className="text-[10px] text-[#32DDED]">Participate in Prediction Mining to populate your history.</p>
+                <p className="text-[10px] text-[#0369A1] dark:text-[#35D6E8]">Participate in Prediction Mining to populate your history.</p>
               )}
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px] text-[#8D9BB3]">
+        <div className="pt-2 border-t border-slate-200 dark:border-[#1B2945] flex items-center justify-between text-[11px] text-[#475569] dark:text-[#8FA3C2]">
           <span>Connected: {address ? `${address.slice(0, 6)}...${address.slice(-4)}` : 'Not Connected'}</span>
-          <span className="text-[#32DDED] font-mono-num">{networkLabel}</span>
+          <span className="text-[#0369A1] dark:text-[#35D6E8] font-mono-num">{networkLabel}</span>
         </div>
       </div>
     </div>

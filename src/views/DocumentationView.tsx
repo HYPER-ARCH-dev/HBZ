@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { HBZIcon } from '../components/icons';
 import { QuantumWaveBackground } from '../components/QuantumWaveBackground';
 import {
@@ -9,6 +9,12 @@ import {
   QuantumPanel,
   QuantumStatusIndicator,
 } from '../components/QuantumUI';
+import {
+  CompactLifecycleDiagram,
+  CompactSettlementSequenceDiagram,
+  CompactSubsystemDiagram,
+  SaltVaultFlowDiagram,
+} from '../components/ProtocolDiagrams';
 import { QUANTUM_HEISENBERG_ABI } from '../contracts/abi';
 
 export function DocumentationView() {
@@ -78,7 +84,7 @@ export function DocumentationView() {
     {
       sig: 'setEpochDuration(uint256 newDuration)',
       role: 'onlyOwner',
-      desc: 'Adjusts epochDuration (2 minutes to 1 day) strictly when current epoch has 0 miners and before commitEndTime.',
+      desc: 'Adjusts epochDuration (2 minutes to 1 day) strictly when current epoch has 0 miners and is neither settled (statusCalculated) nor cancelled.',
     },
     {
       sig: 'rescueSurplusTokens(address recipient, uint256 amount)',
@@ -139,27 +145,37 @@ export function DocumentationView() {
           icon="documentation"
         />
 
+        {/* Contract Modular Architecture Visual Aid */}
+        <section className="space-y-3" aria-label="Smart Contract Architecture Visual">
+          <h3 className="font-heading font-bold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
+            <OctagonalMotif size={15} variant="cyan" />
+            <HBZIcon name="protocol" size={18} className="text-[#0369A1] dark:text-[#35D6E8]" />
+            <span>Smart Contract Modular Architecture</span>
+          </h3>
+          <CompactSubsystemDiagram />
+        </section>
+
         {/* Feature-to-Contract Alignment Audit Matrix */}
         <QuantumPanel className="p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h3 className="font-heading font-bold text-base sm:text-lg text-[#F1F5FF] flex items-center gap-2">
+            <h3 className="font-heading font-bold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
               <OctagonalMotif size={15} variant="cyan" />
-              <HBZIcon name="documentation" size={18} className="text-[#32DDED]" />
+              <HBZIcon name="documentation" size={18} className="text-[#0369A1] dark:text-[#35D6E8]" />
               <span>Dashboard Feature &amp; Contract Alignment Matrix</span>
               <HBZWithLogo size="2xs" className="ml-1" />
             </h3>
-            <span className="text-[11px] font-mono-num text-[#34D399]">1:1 ABI &amp; BYTECODE VERIFIED</span>
+            <span className="text-[11px] font-mono-num font-semibold text-[#047857] dark:text-[#34D399]">1:1 ABI &amp; BYTECODE VERIFIED</span>
           </div>
 
           {/* Mobile Cards */}
-          <div className="block md:hidden divide-y divide-subtle rounded-xl border border-subtle bg-[#070B16]">
+          <div className="block md:hidden divide-y divide-subtle rounded-xl border border-subtle bg-slate-50 dark:bg-[#050B18]">
             {alignmentMatrix.map((row) => (
               <div key={row.feature} className="p-3.5 space-y-1.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-medium text-[#F1F5FF]">{row.feature}</span>
+                  <span className="font-medium text-[#0B1324] dark:text-[#F1F5FF]">{row.feature}</span>
                   <QuantumStatusIndicator kind={row.status} className="text-[10px]" />
                 </div>
-                <div className="font-mono-num text-[11px] text-[#B8C5D9] break-words">{row.target}</div>
+                <div className="font-mono-num text-[11px] text-[#334155] dark:text-[#B8C7DE] break-words">{row.target}</div>
               </div>
             ))}
           </div>
@@ -168,17 +184,17 @@ export function DocumentationView() {
           <div className="hidden md:block overflow-x-auto rounded-xl border border-subtle">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#0B1221] border-b border-subtle text-[#8D9BB3] uppercase text-[10px]">
+                <tr className="bg-slate-50 dark:bg-[#050B18] border-b border-subtle text-[#475569] dark:text-[#8FA3C2] uppercase text-[10px]">
                   <th className="py-2.5 px-4">Dashboard Capability</th>
                   <th className="py-2.5 px-4">Verified Source Mapping</th>
                   <th className="py-2.5 px-4 text-right">Execution Layer</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-subtle bg-[#070B16]">
+              <tbody className="divide-y divide-subtle bg-white dark:bg-[#0B1426]">
                 {alignmentMatrix.map((row) => (
-                  <tr key={row.feature} className="hover:bg-white/[0.02]">
-                    <td className="py-2.5 px-4 font-medium text-[#F1F5FF]">{row.feature}</td>
-                    <td className="py-2.5 px-4 font-mono-num text-[#B8C5D9]">{row.target}</td>
+                  <tr key={row.feature} className="hover:bg-slate-50 dark:hover:bg-white/[0.025] transition-colors">
+                    <td className="py-2.5 px-4 font-medium text-[#0B1324] dark:text-[#F1F5FF]">{row.feature}</td>
+                    <td className="py-2.5 px-4 font-mono-num text-[#334155] dark:text-[#B8C7DE]">{row.target}</td>
                     <td className="py-2.5 px-4 text-right">
                       <QuantumStatusIndicator kind={row.status} className="text-[10px] justify-end" />
                     </td>
@@ -191,25 +207,38 @@ export function DocumentationView() {
 
         {/* Cryptographic Hash Construction Guide */}
         <QuantumPanel className="p-4 sm:p-6 space-y-4">
-          <h3 className="font-heading font-bold text-base sm:text-lg text-[#F1F5FF] flex items-center gap-2">
+          <h3 className="font-heading font-bold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
             <OctagonalMotif size={15} variant="magenta" />
-            <HBZIcon name="code" size={18} className="text-[#EC00FF]" />
+            <HBZIcon name="code" size={18} className="text-[#A21CAF] dark:text-[#E81CFF]" />
             <span>Commitment Hash Specification (Solidity Parity)</span>
           </h3>
-          <p className="text-xs text-[#B8C5D9] leading-relaxed">
-            Commitments are calculated strictly with <strong>standard Solidity abi.encode</strong> (not abi.encodePacked) binding contract address, chainId, epochId, miner address, 18-decimal scaled price, and 32-byte salt.
+          <p className="text-xs text-[#334155] dark:text-[#B8C5D9] leading-relaxed">
+            Commitments are calculated strictly with <strong className="text-[#0B1324] dark:text-[#F1F5FF]">standard Solidity abi.encode</strong> (not abi.encodePacked) binding contract address, chainId, epochId, miner address, 18-decimal scaled price, and 32-byte salt.
           </p>
 
-          <QuantumChamber className="p-3.5 sm:p-4 font-mono-num text-xs text-[#32DDED] overflow-x-auto break-all sm:break-normal">
+          <QuantumChamber className="p-3.5 sm:p-4 font-mono-num text-xs font-semibold text-[#0369A1] dark:text-[#35D6E8] overflow-x-auto break-all sm:break-normal">
             keccak256(abi.encode(address(this), block.chainid, currentEpoch, msg.sender, predictedPrice, salt))
           </QuantumChamber>
+
+          {/* Client Cryptographic Salt Vault Flow */}
+          <SaltVaultFlowDiagram />
         </QuantumPanel>
+
+        {/* Epoch Lifecycle State Machine Visual Aid */}
+        <section className="space-y-3" aria-label="Epoch Lifecycle Visual">
+          <h3 className="font-heading font-bold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
+            <OctagonalMotif size={15} variant="magenta" />
+            <HBZIcon name="clock" size={18} className="text-[#A21CAF] dark:text-[#E81CFF]" />
+            <span>Epoch Lifecycle &amp; Transition Windows</span>
+          </h3>
+          <CompactLifecycleDiagram />
+        </section>
 
         {/* Transaction Functions */}
         <div className="space-y-4">
-          <h3 className="font-heading font-bold text-base sm:text-lg text-[#F1F5FF] flex items-center gap-2">
+          <h3 className="font-heading font-bold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
             <OctagonalMotif size={15} variant="cyan" />
-            <HBZIcon name="shield" size={18} className="text-[#34D399]" />
+            <HBZIcon name="shield" size={18} className="text-[#047857] dark:text-[#34D399]" />
             <span>Verified State-Changing Contract Functions</span>
           </h3>
 
@@ -217,33 +246,43 @@ export function DocumentationView() {
             {contractFunctions.map((fn) => (
               <QuantumPanel key={fn.sig} className="p-4 space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono-num font-semibold text-[#32DDED] break-all">{fn.sig}</span>
-                  <span className="text-[10px] font-mono-num text-[#8D9BB3] shrink-0">
+                  <span className="font-mono-num font-semibold text-[#0369A1] dark:text-[#35D6E8] break-all">{fn.sig}</span>
+                  <span className="text-[10px] font-mono-num text-[#475569] dark:text-[#8D9BB3] shrink-0">
                     {fn.role}
                   </span>
                 </div>
-                <p className="text-[#B8C5D9] leading-relaxed">{fn.desc}</p>
+                <p className="text-[#334155] dark:text-[#B8C5D9] leading-relaxed">{fn.desc}</p>
               </QuantumPanel>
             ))}
           </div>
         </div>
 
+        {/* On-Chain Settlement Pipeline Visual Aid */}
+        <section className="space-y-3" aria-label="Settlement Execution Visual">
+          <h3 className="font-heading font-bold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
+            <OctagonalMotif size={15} variant="emerald" />
+            <HBZIcon name="oracle" size={18} className="text-[#047857] dark:text-[#34D399]" />
+            <span>Settlement Execution Sequence</span>
+          </h3>
+          <CompactSettlementSequenceDiagram />
+        </section>
+
         {/* View Getters */}
         <div className="space-y-4">
-          <h3 className="font-heading font-bold text-base sm:text-lg text-[#F1F5FF] flex items-center gap-2">
+          <h3 className="font-heading font-bold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
             <OctagonalMotif size={15} variant="cobalt" />
-            <HBZIcon name="database" size={18} className="text-[#6F85FF]" />
+            <HBZIcon name="database" size={18} className="text-[#3730A3] dark:text-[#6F85FF]" />
             <span>Verified Read / View Functions (Internal Epochs Mapping)</span>
           </h3>
-          <p className="text-xs text-[#B8C5D9]">
-            Because <code className="text-[#32DDED]">mapping(uint256 =&gt; EpochData) internal epochs</code> is internal in Solidity, the dApp reads epoch telemetry exclusively via the specialized public getters below:
+          <p className="text-xs text-[#334155] dark:text-[#B8C5D9]">
+            Because <code className="text-[#0369A1] dark:text-[#35D6E8] font-semibold">mapping(uint256 =&gt; EpochData) internal epochs</code> is internal in Solidity, the dApp reads epoch telemetry exclusively via the specialized public getters below:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             {readGetters.map((g) => (
               <QuantumChamber key={g.name} className="p-3.5 space-y-1">
-                <div className="font-mono-num font-semibold text-[#34D399] break-all">{g.name}</div>
-                <div className="font-mono-num text-[11px] text-[#B8C5D9] break-all">Returns: {g.out}</div>
+                <div className="font-mono-num font-semibold text-[#047857] dark:text-[#34D399] break-all">{g.name}</div>
+                <div className="font-mono-num text-[11px] text-[#334155] dark:text-[#B8C5D9] break-all">Returns: {g.out}</div>
               </QuantumChamber>
             ))}
           </div>
@@ -252,20 +291,21 @@ export function DocumentationView() {
         {/* Copy ABI Button */}
         <QuantumPanel className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h4 className="font-heading font-semibold text-base text-[#F1F5FF] flex items-center gap-2">
+            <h4 className="font-heading font-semibold text-base text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
               <HBZWithLogo size="xs" />
               <span>QuantumHeisenbergToken ABI Export</span>
             </h4>
-            <p className="text-xs text-[#B8C5D9] mt-0.5">
+            <p className="text-xs text-[#334155] dark:text-[#B8C5D9] mt-0.5">
               Verified JSON ABI matching {abiSummary.views} view/constant getters, {abiSummary.writes} write transactions, {abiSummary.events} events, and {abiSummary.errors} custom errors.
             </p>
           </div>
 
           <button
+            type="button"
             onClick={handleCopyAbi}
-            className="w-full sm:w-auto px-4 py-2.5 min-h-[42px] quantum-chamber hover:border-[#32DDED] text-[#F1F5FF] text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors shrink-0"
+            className="w-full sm:w-auto px-4 py-2.5 min-h-[44px] quantum-chamber hover:border-sky-600/50 dark:hover:border-[#35D6E8] text-[#0B1324] dark:text-[#F1F5FF] text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] shrink-0"
           >
-            <HBZIcon name={copiedAbi ? 'check' : 'copy'} size={16} className={copiedAbi ? 'text-[#34D399]' : ''} />
+            <HBZIcon name={copiedAbi ? 'check' : 'copy'} size={16} className={copiedAbi ? 'text-[#047857] dark:text-[#34D399]' : ''} />
             <span>{copiedAbi ? 'ABI Copied to Clipboard' : 'Copy Verified ABI (JSON)'}</span>
           </button>
         </QuantumPanel>

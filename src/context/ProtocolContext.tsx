@@ -25,7 +25,6 @@ import {
   calculateCommitmentHash,
   parseUsdPriceToScaled,
   saveCommitment,
-  getCommitmentForEpoch,
   markCommitmentRevealed,
   removeCommitment,
 } from '../utils/crypto';
@@ -151,6 +150,7 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
     contractVerificationError,
     isDemoMode,
     demoAddress,
+    activeProvider,
     setPendingTx,
     setConfirmedTx,
     setFailedTx,
@@ -982,15 +982,16 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
     if (isWrongNetwork) {
       throw new Error(`Unsupported wallet network (Chain ID ${chainId}). Switch to Base Mainnet (8453) or Base Sepolia (84532).`);
     }
-    if (!address || typeof window === 'undefined' || !(window as any).ethereum) {
+    const walletProvider = activeProvider || (typeof window !== 'undefined' ? (window as any).ethereum : null);
+    if (!address || !walletProvider) {
       throw new Error('Wallet disconnected. Please connect an EIP-1193 Base wallet to sign transactions.');
     }
-    const walletChainHex = await (window as any).ethereum.request({ method: 'eth_chainId' });
-    const walletChainId = parseInt(walletChainHex, 16);
+    const walletChainHex = await walletProvider.request({ method: 'eth_chainId' });
+    const walletChainId = parseInt(String(walletChainHex), 16);
     if (walletChainId !== activeChainId) {
       throw new Error(`Wallet network mismatch: expected Chain ID ${activeChainId}, got ${walletChainId}.`);
     }
-  }, [contractAddress, contractVerified, contractVerificationError, isWrongNetwork, chainId, address, activeChainId]);
+  }, [contractAddress, contractVerified, contractVerificationError, isWrongNetwork, chainId, address, activeChainId, activeProvider]);
 
   // 1. COMMIT PREDICTION -> commitPrediction(bytes32 commitment, uint256 stakeAmount)
   const commitPrediction = useCallback(
@@ -1084,7 +1085,7 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
           const walletClient = createWalletClient({
             account: effectiveMiner,
             chain: activeChainId === 84532 ? baseSepolia : base,
-            transport: custom((window as any).ethereum),
+            transport: custom((activeProvider || (window as any).ethereum) as any),
           });
 
           const txHash = await walletClient.writeContract({
@@ -1209,7 +1210,7 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
           const walletClient = createWalletClient({
             account: effectiveMiner,
             chain: activeChainId === 84532 ? baseSepolia : base,
-            transport: custom((window as any).ethereum),
+            transport: custom((activeProvider || (window as any).ethereum) as any),
           });
 
           const txHash = await walletClient.writeContract({
@@ -1316,7 +1317,7 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
           const walletClient = createWalletClient({
             account: effectiveMiner,
             chain: activeChainId === 84532 ? baseSepolia : base,
-            transport: custom((window as any).ethereum),
+            transport: custom((activeProvider || (window as any).ethereum) as any),
           });
 
           const txHash = await walletClient.writeContract({
@@ -1401,7 +1402,7 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
         const walletClient = createWalletClient({
           account: activeAddress!,
           chain: activeChainId === 84532 ? baseSepolia : base,
-          transport: custom((window as any).ethereum),
+          transport: custom((activeProvider || (window as any).ethereum) as any),
         });
 
         const txHash = validHint
@@ -1606,7 +1607,7 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
           const walletClient = createWalletClient({
             account: activeAddress!,
             chain: activeChainId === 84532 ? baseSepolia : base,
-            transport: custom((window as any).ethereum),
+            transport: custom((activeProvider || (window as any).ethereum) as any),
           });
 
           const txHash = await walletClient.writeContract({
@@ -1680,7 +1681,7 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
         const walletClient = createWalletClient({
           account: activeAddress!,
           chain: activeChainId === 84532 ? baseSepolia : base,
-          transport: custom((window as any).ethereum),
+          transport: custom((activeProvider || (window as any).ethereum) as any),
         });
 
         const txHash = validHint
@@ -1758,7 +1759,7 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
         const walletClient = createWalletClient({
           account: activeAddress!,
           chain: activeChainId === 84532 ? baseSepolia : base,
-          transport: custom((window as any).ethereum),
+          transport: custom((activeProvider || (window as any).ethereum) as any),
         });
         const txHash = await walletClient.writeContract({
           address: contractAddress!,
@@ -1830,7 +1831,7 @@ export function ProtocolProvider({ children }: { children: React.ReactNode }) {
         const walletClient = createWalletClient({
           account: activeAddress!,
           chain: activeChainId === 84532 ? baseSepolia : base,
-          transport: custom((window as any).ethereum),
+          transport: custom((activeProvider || (window as any).ethereum) as any),
         });
         const txHash = await walletClient.writeContract({
           address: contractAddress!,

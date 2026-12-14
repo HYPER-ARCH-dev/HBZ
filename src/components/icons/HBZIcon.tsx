@@ -1,4 +1,4 @@
-import React from 'react';
+import { useId } from 'react';
 import {
   HBZIconName,
   HBZIconSize,
@@ -45,6 +45,8 @@ export function HBZIcon({
   className = '',
   label,
 }: HBZIconProps) {
+  const rawId = useId();
+  const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
   const pxSize = typeof size === 'number' ? size : HBZ_ICON_SIZE_MAP[size];
 
   const hasExplicitTextColor = /\btext-(?:\[[^\]]+\]|[a-z]+-\d+|white|black|current|inherit)/.test(
@@ -56,7 +58,7 @@ export function HBZIcon({
     : color
     ? color
     : active && !hasExplicitTextColor
-    ? '#32DDED'
+    ? '#35D6E8'
     : undefined;
 
   const combinedClassName = [
@@ -81,9 +83,21 @@ export function HBZIcon({
       aria-label={label}
       role={label ? 'img' : undefined}
     >
+      <defs>
+        <linearGradient id={`hbz-cyan-${uid}`} x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#86F4FF" />
+          <stop offset="52%" stopColor="#35D6E8" />
+          <stop offset="100%" stopColor="#60A5FA" />
+        </linearGradient>
+        <linearGradient id={`hbz-prism-${uid}`} x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#E81CFF" />
+          <stop offset="48%" stopColor="#6F85FF" />
+          <stop offset="100%" stopColor="#35D6E8" />
+        </linearGradient>
+      </defs>
       {isHBZOctagonIcon(name)
-        ? renderHBZOctagonIcon(name, { strokeWidth, disabled, showAccent })
-        : renderHBZOutlineIcon(name, strokeWidth)}
+        ? renderHBZOctagonIcon(name, { strokeWidth, disabled, showAccent, active, uid })
+        : renderHBZOutlineIcon(name, strokeWidth, active, uid)}
     </svg>
   );
 }

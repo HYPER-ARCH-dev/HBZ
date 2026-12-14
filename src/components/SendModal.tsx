@@ -101,26 +101,27 @@ export function SendModal({ isOpen, onClose }: SendModalProps) {
       aria-label="Send HBZ Tokens"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4"
     >
-      <div className="relative w-full max-w-md quantum-vault-surface rounded-2xl p-5 text-[#F1F5FF] space-y-4">
+      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto quantum-vault-surface rounded-2xl p-4 sm:p-5 text-[#0B1324] dark:text-[#F1F5FF] space-y-4">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1B2945]">
           <div className="flex items-center gap-2.5">
             <OctagonalMotif size={15} variant="cyan" />
-            <HBZIcon name="arrow-right" size={20} className="text-[#32DDED] shrink-0" />
+            <HBZIcon name="arrow-right" size={20} className="text-[#0369A1] dark:text-[#35D6E8] shrink-0" />
             <div>
-              <h3 className="font-heading font-bold text-sm text-[#F1F5FF] inline-flex items-center gap-1.5">
+              <h3 className="font-heading font-bold text-sm text-[#0B1324] dark:text-[#F1F5FF] inline-flex items-center gap-1.5">
                 <span>Send</span>
-                <HBZWithLogo size="2xs" textClassName="font-heading font-bold text-[#32DDED]" />
+                <HBZWithLogo size="2xs" textClassName="font-heading font-bold text-[#0369A1] dark:text-[#35D6E8]" />
                 <span>Tokens</span>
               </h3>
-              <p className="text-[11px] text-[#8D9BB3]">ERC-20 transfer() on Base Network</p>
+              <p className="text-[11px] text-[#475569] dark:text-[#8FA3C2]">ERC-20 transfer() on Base Network</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             disabled={isSending}
             aria-label="Close Send HBZ Modal"
-            className="p-1.5 rounded-lg text-[#8D9BB3] hover:text-[#F1F5FF] hover:bg-white/5 transition-colors disabled:opacity-40"
+            className="p-2 rounded-lg text-[#475569] dark:text-[#8FA3C2] hover:text-[#0B1324] dark:hover:text-[#F1F5FF] hover:bg-slate-100 dark:hover:bg-[#101B33] transition-all duration-200 active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] disabled:opacity-40 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center"
           >
             <HBZIcon name="close" size={18} />
           </button>
@@ -129,29 +130,29 @@ export function SendModal({ isOpen, onClose }: SendModalProps) {
         {/* Form */}
         <form onSubmit={handleSend} className="space-y-3.5">
           <QuantumChamber className="p-3 space-y-1.5">
-            <label className="block text-[11px] text-[#8D9BB3]">Recipient Address</label>
+            <label className="block text-[11px] text-[#475569] dark:text-[#8FA3C2]">Recipient Address</label>
             <input
               type="text"
               required
               value={recipient}
               onChange={(e) => setRecipient(e.target.value)}
               placeholder="0x..."
-              className="w-full quantum-input-field rounded-xl px-3 py-2.5 text-xs font-mono-num"
+              className="w-full quantum-input-field rounded-xl px-3 py-2.5 min-h-[42px] text-xs font-mono-num"
             />
           </QuantumChamber>
 
           <QuantumChamber className="p-3 space-y-1.5">
-            <div className="flex items-center justify-between text-[11px] text-[#8D9BB3] gap-2">
+            <div className="flex items-center justify-between text-[11px] text-[#475569] dark:text-[#8FA3C2] gap-2">
               <span className="inline-flex items-center gap-1">
                 <span>Amount (</span>
-                <HBZWithLogo size="2xs" textClassName="font-mono-num font-semibold text-[#F1F5FF]" />
+                <HBZWithLogo size="2xs" textClassName="font-mono-num font-semibold text-[#0B1324] dark:text-[#F1F5FF]" />
                 <span>)</span>
               </span>
               <span className="inline-flex items-center gap-1">
                 <span>Available:</span>
-                <strong className="text-[#32DDED] font-mono-num inline-flex items-center gap-1">
+                <strong className="text-[#0369A1] dark:text-[#35D6E8] font-mono-num inline-flex items-center gap-1">
                   <span>{hbzBalance}</span>
-                  <HBZWithLogo size="2xs" energized textClassName="font-mono-num font-semibold text-[#32DDED]" />
+                  <HBZWithLogo size="2xs" energized textClassName="font-mono-num font-semibold text-[#0369A1] dark:text-[#35D6E8]" />
                 </strong>
               </span>
             </div>
@@ -164,12 +165,12 @@ export function SendModal({ isOpen, onClose }: SendModalProps) {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="0.00"
-                className="w-full quantum-input-field rounded-xl px-3 py-2.5 text-xs font-mono-num pr-16"
+                className="w-full quantum-input-field rounded-xl px-3 py-2.5 min-h-[42px] text-xs font-mono-num pr-16"
               />
               <button
                 type="button"
                 onClick={() => setAmount(hbzBalance.replace(/,/g, ''))}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-1 rounded bg-white/5 hover:bg-white/10 text-[10px] font-mono-num text-[#32DDED]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[32px] px-2.5 py-1 rounded-md bg-slate-200/80 hover:bg-slate-300/80 text-[#0369A1] dark:bg-[#0B1426] dark:hover:bg-[#101B33] border border-transparent dark:border-[#1B2945] text-[10px] font-mono-num font-semibold dark:text-[#35D6E8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
               >
                 MAX
               </button>
@@ -177,13 +178,13 @@ export function SendModal({ isOpen, onClose }: SendModalProps) {
           </QuantumChamber>
 
           {errorMsg && (
-            <div className="p-2.5 rounded-xl bg-[#FB7185]/15 border border-[#FB7185]/30 text-xs text-[#FB7185]">
+            <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-[#FB7185]/15 border border-rose-300 dark:border-[#FB7185]/30 text-xs text-[#BE123C] dark:text-[#FB7185]">
               {errorMsg}
             </div>
           )}
 
           {successMsg && (
-            <div className="p-2.5 rounded-xl bg-[#34D399]/15 border border-[#34D399]/30 text-xs text-[#34D399]">
+            <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-[#34D399]/15 border border-emerald-300 dark:border-[#34D399]/30 text-xs text-[#047857] dark:text-[#34D399]">
               {successMsg}
             </div>
           )}
@@ -192,10 +193,13 @@ export function SendModal({ isOpen, onClose }: SendModalProps) {
             <button
               type="submit"
               disabled={isSending}
-              className="w-full py-3 min-h-[44px] bg-gradient-to-r from-[#32DDED] to-[#6F85FF] hover:opacity-95 text-[#050914] font-heading font-bold text-xs rounded-xl transition-opacity disabled:opacity-50 flex items-center justify-center gap-1.5"
+              className="w-full py-3 min-h-[44px] bg-gradient-to-r from-[#0284C7] to-[#4F46E5] dark:from-[#35D6E8] dark:to-[#6F85FF] hover:brightness-105 text-white dark:text-[#050B18] font-heading font-bold text-xs rounded-xl transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] disabled:opacity-55 flex items-center justify-center gap-1.5"
             >
               {isSending ? (
-                'Broadcasting Transfer...'
+                <>
+                  <HBZIcon name="loader" size={15} spin />
+                  <span>Broadcasting Transfer...</span>
+                </>
               ) : (
                 <>
                   <span>Confirm &amp; Send</span>

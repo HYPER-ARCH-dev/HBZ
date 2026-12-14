@@ -53,14 +53,14 @@ export function SharedQuantumSvgDefs() {
     >
       <defs>
         <linearGradient id="hbz-feed-grad-shared" x1="0" y1="8" x2="18" y2="8" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#EC00FF" />
+          <stop offset="0%" stopColor="#E81CFF" />
           <stop offset="52%" stopColor="#3545FF" />
-          <stop offset="100%" stopColor="#32DDED" />
+          <stop offset="100%" stopColor="#35D6E8" />
         </linearGradient>
         <linearGradient id="hbz-oct-grad-shared" x1="2" y1="14" x2="26" y2="14" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#EC00FF" />
+          <stop offset="0%" stopColor="#E81CFF" />
           <stop offset="50%" stopColor="#6F85FF" />
-          <stop offset="100%" stopColor="#32DDED" />
+          <stop offset="100%" stopColor="#35D6E8" />
         </linearGradient>
       </defs>
     </svg>
@@ -119,7 +119,7 @@ export function HBZWithLogo({
           />
           <path
             d="M 2.5 12.5 L 7 12.5 L 10 10 L 14 10 L 16.5 8"
-            stroke="#EC00FF"
+            stroke="#E81CFF"
             strokeOpacity="0.34"
             strokeWidth="0.75"
             strokeLinecap="round"
@@ -127,7 +127,7 @@ export function HBZWithLogo({
           />
           <path
             d="M 3.5 3.5 L 6.5 3.5 L 8.5 5.5"
-            stroke="#32DDED"
+            stroke="#35D6E8"
             strokeOpacity="0.32"
             strokeWidth="0.7"
             strokeLinecap="round"
@@ -135,7 +135,7 @@ export function HBZWithLogo({
           />
 
           {/* Origin and entry terminal vias */}
-          <circle cx="1.2" cy="8" r="1.05" fill="#EC00FF" fillOpacity="0.78" />
+          <circle cx="1.2" cy="8" r="1.05" fill="#E81CFF" fillOpacity="0.78" />
           <circle cx="2.5" cy="12.5" r="0.8" fill="#6F85FF" fillOpacity="0.65" />
 
           {/* Traveling electric energy pulses flowing from number into HBZ emblem */}
@@ -170,7 +170,7 @@ export function HBZWithLogo({
             cx="16.5"
             cy="8"
             r="1.15"
-            fill="#32DDED"
+            fill="#35D6E8"
             className={reducedMotion ? 'opacity-70' : 'hbz-logo-node-flash'}
           />
         </svg>
@@ -226,7 +226,7 @@ export function HBZWithLogo({
               cx="26"
               cy="14"
               r="1.05"
-              fill="#32DDED"
+              fill="#35D6E8"
               className={reducedMotion ? 'opacity-65' : 'hbz-logo-node-flash'}
               style={reducedMotion ? undefined : { animationDelay: '0.28s' }}
             />
@@ -273,29 +273,29 @@ export function OctagonalMotif({
 }) {
   const strokeColor =
     variant === 'magenta'
-      ? '#EC00FF'
+      ? 'var(--hbz-magenta-text)'
       : variant === 'cobalt'
-      ? '#6F85FF'
+      ? 'var(--hbz-cobalt-text)'
       : variant === 'gold'
-      ? '#FBBF24'
+      ? 'var(--hbz-warning-text)'
       : variant === 'emerald'
-      ? '#34D399'
+      ? 'var(--hbz-success-text)'
       : variant === 'default'
-      ? '#1D2A40'
-      : '#32DDED';
+      ? 'var(--hbz-border-refined)'
+      : 'var(--hbz-cyan-text)';
 
   const fillColor =
     variant === 'magenta'
-      ? 'rgba(236, 0, 255, 0.15)'
+      ? 'rgba(192, 38, 211, 0.14)'
       : variant === 'cobalt'
-      ? 'rgba(53, 69, 255, 0.15)'
+      ? 'rgba(53, 69, 255, 0.14)'
       : variant === 'gold'
-      ? 'rgba(251, 191, 36, 0.15)'
+      ? 'rgba(217, 119, 6, 0.14)'
       : variant === 'emerald'
-      ? 'rgba(52, 211, 153, 0.15)'
+      ? 'rgba(5, 150, 105, 0.14)'
       : variant === 'default'
-      ? 'rgba(29, 42, 64, 0.25)'
-      : 'rgba(50, 221, 237, 0.15)';
+      ? 'rgba(100, 116, 139, 0.18)'
+      : 'rgba(2, 132, 199, 0.14)';
 
   return (
     <svg
@@ -324,14 +324,7 @@ export interface QuantumCardProps {
 
 /**
  * Phase 6 Multi-Subsystem Quantum Card
- * Supports module-specific color identities:
- * - Commit: Quantum Magenta (#EC00FF)
- * - Reveal: Electric Cobalt Blue (#3545FF)
- * - Settle: Quantum Cyan (#32DDED)
- * - Analytics: Cobalt-to-Cyan Scientific Visualization
- * - Vault: Cryptographic Containment Chamber
- * - Protocol: Technical Blueprint Frame
- * - Elevated: Dark Obsidian High-Contrast Frame
+ * Supports module-specific color identities across Light & Dark themes.
  */
 export function QuantumCard({
   children,
@@ -442,14 +435,14 @@ export function QuantumStatusIndicator({
     upper === 'FAILED';
 
   const tone = isNominal
-    ? 'text-[#34D399]'
+    ? 'text-[#047857] dark:text-[#34D399]'
     : isCritical
-    ? 'text-[#FB7185]'
+    ? 'text-[#BE123C] dark:text-[#FB7185]'
     : isStaleOrDemo
-    ? 'text-[#FBBF24]'
+    ? 'text-[#B45309] dark:text-[#FBBF24]'
     : isOffChain
-    ? 'text-[#32DDED]'
-    : 'text-[#B8C5D9]';
+    ? 'text-[#0369A1] dark:text-[#35D6E8]'
+    : 'text-[#334155] dark:text-[#B8C5D9]';
 
   const glyph = isNominal
     ? '●'
@@ -490,26 +483,26 @@ export function QuantumPhaseIndicator({
     ? {
         label: 'Commit Window Active',
         badge: 'COMMIT PHASE',
-        color: 'text-[#EC00FF]',
-        bg: 'bg-[#EC00FF]/10',
-        border: 'border-[#EC00FF]/30',
+        color: 'text-[#A21CAF] dark:text-[#E81CFF]',
+        bg: 'bg-fuchsia-50 dark:bg-[#E81CFF]/10',
+        border: 'border-fuchsia-300 dark:border-[#E81CFF]/30',
         motifVariant: 'magenta' as const,
       }
     : isReveal
     ? {
         label: 'Reveal Window Open',
         badge: 'REVEAL PHASE',
-        color: 'text-[#6F85FF]',
-        bg: 'bg-[#3545FF]/10',
-        border: 'border-[#3545FF]/30',
+        color: 'text-[#3730A3] dark:text-[#6F85FF]',
+        bg: 'bg-indigo-50 dark:bg-[#3545FF]/10',
+        border: 'border-indigo-300 dark:border-[#3545FF]/30',
         motifVariant: 'cobalt' as const,
       }
     : {
         label: 'Epoch Settling',
         badge: 'SETTLEMENT',
-        color: 'text-[#32DDED]',
-        bg: 'bg-[#32DDED]/10',
-        border: 'border-[#32DDED]/30',
+        color: 'text-[#0369A1] dark:text-[#35D6E8]',
+        bg: 'bg-sky-50 dark:bg-[#35D6E8]/10',
+        border: 'border-sky-300 dark:border-[#35D6E8]/30',
         motifVariant: 'cyan' as const,
       };
 
@@ -521,7 +514,7 @@ export function QuantumPhaseIndicator({
       <span className={`text-xs font-mono-num font-bold ${config.color} tracking-wider uppercase`}>
         {config.badge}
       </span>
-      <span className="text-[11px] text-[#B8C5D9] hidden sm:inline">
+      <span className="text-[11px] text-[#334155] dark:text-[#B8C5D9] hidden sm:inline">
         · {config.label}
       </span>
     </div>
@@ -544,13 +537,13 @@ export function QuantumMetricDisplay({
   unit,
   provenance,
   sublabel,
-  valueClassName = 'text-[#F1F5FF]',
+  valueClassName = 'text-[#0B1324] dark:text-[#F1F5FF]',
   className = '',
 }: QuantumMetricDisplayProps) {
   return (
     <QuantumPanel className={`p-4 sm:p-5 flex flex-col justify-between gap-2 ${className}`}>
       <div className="flex items-center justify-between gap-2 min-w-0">
-        <span className="text-xs text-[#B8C5D9] font-medium truncate">{label}</span>
+        <span className="text-xs text-[#334155] dark:text-[#B8C5D9] font-medium truncate">{label}</span>
         {provenance && <QuantumStatusIndicator kind={provenance} className="text-[10px]" />}
       </div>
       <div className="flex items-baseline gap-1.5 min-w-0 flex-wrap">
@@ -560,13 +553,13 @@ export function QuantumMetricDisplay({
           {value}
         </span>
         {unit && value !== 'UNAVAILABLE' && (
-          <span className="text-[11px] font-mono-num font-semibold text-[#B8C5D9]/85 inline-flex items-center">
+          <span className="text-[11px] font-mono-num font-semibold text-[#334155] dark:text-[#B8C5D9]/85 inline-flex items-center">
             {unit === 'HBZ' ? <HBZWithLogo size="2xs" energized /> : unit}
           </span>
         )}
       </div>
       {sublabel && (
-        <span className="text-[11px] text-[#B8C5D9]/80 leading-snug block">
+        <span className="text-[11px] text-[#475569] dark:text-[#B8C5D9]/80 leading-snug block">
           {sublabel}
         </span>
       )}
@@ -594,38 +587,244 @@ export function QuantumModuleHeader({
   rightSlot,
 }: QuantumModuleHeaderProps) {
   return (
-    <header className="relative pb-4 border-b border-[#1D2A40]/90 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+    <header className="relative pb-4 border-b border-slate-200 dark:border-[#1B2945]/90 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
       <div className="min-w-0 space-y-1">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#B8C5D9]">
-          <span className="inline-flex items-center gap-1.5 font-mono-num font-semibold text-[#32DDED]">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#334155] dark:text-[#B8C7DE]">
+          <span className="inline-flex items-center gap-1.5 font-mono-num font-semibold text-[#0369A1] dark:text-[#35D6E8]">
             <OctagonalMotif size={14} variant="cyan" />
-            {icon && <HBZIcon name={icon} size={14} className="text-[#32DDED]" />}
+            {icon && <HBZIcon name={icon} size={14} className="text-[#0369A1] dark:text-[#35D6E8]" />}
             <span>{subsystem}</span>
           </span>
           {context && (
             <>
-              <span aria-hidden="true" className="text-[#6F85FF]/40">·</span>
-              <span className="text-[#B8C5D9]/85">{context}</span>
+              <span aria-hidden="true" className="text-slate-400 dark:text-[#6F85FF]/40">·</span>
+              <span className="text-[#334155] dark:text-[#B8C7DE]/85">{context}</span>
             </>
           )}
           {provenance && (
             <>
-              <span aria-hidden="true" className="text-white/20">·</span>
+              <span aria-hidden="true" className="text-slate-400 dark:text-white/20">·</span>
               <QuantumStatusIndicator kind={provenance} />
             </>
           )}
         </div>
-        <h1 className="font-heading font-bold text-xl sm:text-3xl text-[#F1F5FF] text-balance tracking-tight">
+        <h1 className="font-heading font-bold text-xl sm:text-3xl text-[#0B1324] dark:text-[#F1F5FF] text-balance tracking-tight">
           {title}
         </h1>
         {subtitle && (
-          <p className="text-xs sm:text-sm text-[#B8C5D9] max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#334155] dark:text-[#B8C7DE] max-w-2xl leading-relaxed">
             {subtitle}
           </p>
         )}
       </div>
       {rightSlot && <div className="shrink-0 w-full md:w-auto">{rightSlot}</div>}
     </header>
+  );
+}
+
+/**
+ * Standardized Section Header inside protocol cards & panels.
+ * Enforces unified heading hierarchy, iconography, and right-aligned status/actions.
+ */
+interface QuantumSectionHeaderProps {
+  title: string;
+  subtitle?: string;
+  eyebrow?: string;
+  motif?: 'cyan' | 'magenta' | 'cobalt' | 'gold' | 'emerald' | 'default';
+  icon?: HBZIconName;
+  rightSlot?: React.ReactNode;
+  bordered?: boolean;
+  className?: string;
+}
+
+export function QuantumSectionHeader({
+  title,
+  subtitle,
+  eyebrow,
+  motif = 'cyan',
+  icon,
+  rightSlot,
+  bordered = true,
+  className = '',
+}: QuantumSectionHeaderProps) {
+  return (
+    <div
+      className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+        bordered ? 'pb-3 border-b border-slate-200 dark:border-white/[0.08]' : ''
+      } ${className}`.trim()}
+    >
+      <div className="min-w-0 space-y-0.5">
+        {eyebrow && (
+          <div className="font-mono-num text-[10px] uppercase tracking-[0.14em] text-[#0369A1] dark:text-[#35D6E8] font-semibold">
+            {eyebrow}
+          </div>
+        )}
+        <h2 className="font-heading font-semibold text-sm sm:text-base text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
+          <OctagonalMotif size={14} variant={motif} />
+          {icon && (
+            <HBZIcon
+              name={icon}
+              size={16}
+              className="text-[#0369A1] dark:text-[#35D6E8] shrink-0"
+            />
+          )}
+          <span className="truncate">{title}</span>
+        </h2>
+        {subtitle && (
+          <p className="text-xs text-[#334155] dark:text-[#B8C5D9] leading-relaxed">
+            {subtitle}
+          </p>
+        )}
+      </div>
+      {rightSlot && <div className="shrink-0 flex items-center gap-2">{rightSlot}</div>}
+    </div>
+  );
+}
+
+/**
+ * Standardized Segmented Tab Strip across Views & Interactive Diagrams.
+ * Guarantees WCAG AA contrast, >=40px mobile touch height, and consistent #E81CFF / #35D6E8 accents.
+ */
+export interface QuantumTabOption<T extends string = string> {
+  id: T;
+  label: string;
+  icon?: HBZIconName;
+}
+
+export function QuantumTabStrip<T extends string>({
+  options,
+  value,
+  onChange,
+  variant = 'cyan',
+  fullWidthOnMobile = false,
+  className = '',
+}: {
+  options: Array<QuantumTabOption<T>>;
+  value: T;
+  onChange: (next: T) => void;
+  variant?: 'cyan' | 'magenta' | 'cobalt';
+  fullWidthOnMobile?: boolean;
+  className?: string;
+}) {
+  const activeTone =
+    variant === 'magenta'
+      ? 'bg-white dark:bg-[#0B1426] text-[#A21CAF] dark:text-[#E81CFF] border border-fuchsia-300 dark:border-[#E81CFF]/45 shadow-sm dark:shadow-[0_0_16px_-6px_rgba(232,28,255,0.42)]'
+      : variant === 'cobalt'
+      ? 'bg-white dark:bg-[#0B1426] text-[#3730A3] dark:text-[#6F85FF] border border-indigo-300 dark:border-[#6F85FF]/45 shadow-sm dark:shadow-[0_0_16px_-6px_rgba(111,133,255,0.42)]'
+      : 'bg-white dark:bg-[#0B1426] text-[#0369A1] dark:text-[#35D6E8] border border-sky-600/35 dark:border-[#35D6E8]/45 shadow-sm dark:shadow-[0_0_16px_-6px_rgba(53,214,232,0.42)]';
+
+  return (
+    <div
+      role="tablist"
+      className={`p-1 rounded-xl border border-slate-200 dark:border-[#1B2945] bg-slate-100/90 dark:bg-[#050B18] flex flex-wrap sm:inline-flex items-center gap-1 ${
+        fullWidthOnMobile ? 'w-full sm:w-auto' : ''
+      } ${className}`.trim()}
+    >
+      {options.map((opt) => {
+        const isActive = opt.id === value;
+        return (
+          <button
+            key={opt.id}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            onClick={() => onChange(opt.id)}
+            className={`min-h-[44px] sm:min-h-[36px] px-3 sm:px-3.5 py-2 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all duration-200 active:scale-[0.98] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] ${
+              fullWidthOnMobile ? 'flex-1 sm:flex-initial' : ''
+            } ${
+              isActive
+                ? `${activeTone} font-semibold`
+                : 'border border-transparent text-[#334155] hover:text-[#0B1324] hover:bg-white/70 dark:text-[#B8C7DE] dark:hover:text-[#F1F5FF] dark:hover:bg-white/[0.04]'
+            }`}
+          >
+            {opt.icon && <HBZIcon name={opt.icon} size={14} />}
+            <span>{opt.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Standardized 3D Technical Hardware Frame
+ * Unifies dark graphite substrate (#060A14), precision rim framing, mobile aspect clarity,
+ * restrained corner calibration reticles, and optional interactive optical overlay slot.
+ */
+interface QuantumTechnicalFrameProps {
+  imageSrc: string;
+  imageAlt: string;
+  aspectClass?: string;
+  overlay?: React.ReactNode;
+  fallbackLabel?: string;
+  className?: string;
+}
+
+export function QuantumTechnicalFrame({
+  imageSrc,
+  imageAlt,
+  aspectClass = 'aspect-[16/10] sm:aspect-[16/9]',
+  overlay,
+  fallbackLabel = 'HBZ 3D Hardware Telemetry Viewport',
+  className = '',
+}: QuantumTechnicalFrameProps) {
+  const [imgError, setImgError] = React.useState(false);
+
+  return (
+    <div
+      className={`relative w-full overflow-hidden rounded-xl border border-slate-200 dark:border-[#1B2945] bg-[#050B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${aspectClass} ${className}`.trim()}
+    >
+      {/* Top optical hairline accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#35D6E8]/55 to-transparent z-20"
+      />
+
+      {!imgError ? (
+        <img
+          src={imageSrc}
+          alt={imageAlt}
+          onError={() => setImgError(true)}
+          className="w-full h-full object-cover object-center select-none pointer-events-none"
+          loading="lazy"
+        />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 p-6 text-center bg-[#050B18]">
+          <OctagonalMotif size={24} variant="cyan" />
+          <span className="font-mono-num text-xs text-[#B8C7DE]">{fallbackLabel}</span>
+        </div>
+      )}
+
+      {/* Subtle uniform studio vignette blending artwork cleanly into #050B18 border */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 50%, transparent 56%, rgba(5, 11, 24, 0.42) 100%)',
+        }}
+      />
+
+      {/* Restrained engineering calibration corner brackets */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#35D6E8]/45 rounded-tl-[2px] z-20"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[#E81CFF]/45 rounded-tr-[2px] z-20"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[#E81CFF]/45 rounded-bl-[2px] z-20"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[#35D6E8]/45 rounded-br-[2px] z-20"
+      />
+
+      {overlay}
+    </div>
   );
 }
 

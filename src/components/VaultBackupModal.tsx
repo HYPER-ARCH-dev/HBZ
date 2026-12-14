@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { HBZIcon } from './icons';
-import { HBZWithLogo, OctagonalMotif, QuantumChamber, QuantumStatusIndicator } from './QuantumUI';
+import { HBZWithLogo, OctagonalMotif, QuantumChamber, QuantumStatusIndicator, QuantumTabStrip } from './QuantumUI';
 import { generateBrandedQrDataUrl } from '../utils/qrWithLogo';
 import {
   loadAllCommitments,
@@ -75,7 +75,7 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
       size: 640,
       margin: 2,
       darkColor: '#050914',
-      lightColor: '#32DDED',
+      lightColor: '#35D6E8',
       errorCorrectionLevel: 'Q',
     })
       .then((url) => {
@@ -238,38 +238,39 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
       aria-label="Cryptographic Salt Vault"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4"
     >
-      <div className="relative w-full max-w-2xl quantum-vault-surface rounded-2xl p-4 sm:p-6 text-[#F1F5FF] max-h-[92vh] flex flex-col">
+      <div className="relative w-full max-w-2xl quantum-vault-surface rounded-2xl p-4 sm:p-6 text-[#0B1324] dark:text-[#F1F5FF] max-h-[92vh] flex flex-col">
         {/* Header */}
         <div className="flex items-start sm:items-center justify-between gap-2 pb-3 sm:pb-4 border-b border-subtle shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <OctagonalMotif size={16} variant="cyan" />
-            <HBZIcon name="vault" size={22} className="text-[#32DDED] shrink-0" />
+            <HBZIcon name="vault" size={22} className="text-[#0369A1] dark:text-[#35D6E8] shrink-0" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-heading font-bold text-base sm:text-lg text-[#F1F5FF]">
+                <h3 className="font-heading font-bold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF]">
                   Cryptographic Salt Vault
                 </h3>
                 <QuantumStatusIndicator kind="SECURED" label="AES-256-GCM · PBKDF2 100K" className="text-[10px]" />
               </div>
-              <p className="text-xs text-[#8D9BB3]">
+              <p className="text-xs text-[#475569] dark:text-[#8FA3C2]">
                 Local client-side key repository · Commit-Reveal front-running protection
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close Cryptographic Salt Vault"
-            className="p-2 rounded-lg text-[#8D9BB3] hover:text-[#F1F5FF] hover:bg-white/5 transition-colors shrink-0"
+            className="p-2 rounded-lg text-[#475569] dark:text-[#8FA3C2] hover:text-[#0B1324] dark:hover:text-[#F1F5FF] hover:bg-slate-100 dark:hover:bg-[#101B33] transition-all duration-200 active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] shrink-0 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center"
           >
             <HBZIcon name="close" size={20} />
           </button>
         </div>
 
         {/* Security Guarantee Notice */}
-        <QuantumChamber className="my-3 p-3 border-[#34D399]/30 flex items-start gap-2.5 text-xs text-[#8D9BB3] shrink-0">
-          <HBZIcon name="shield-check" size={20} className="text-[#34D399] mt-0.5 shrink-0" />
+        <QuantumChamber className="my-3 p-3 border-emerald-300 dark:border-[#34D399]/30 flex items-start gap-2.5 text-xs text-[#475569] dark:text-[#8FA3C2] shrink-0">
+          <HBZIcon name="shield-check" size={20} className="text-[#047857] dark:text-[#34D399] mt-0.5 shrink-0" />
           <div className="space-y-0.5">
-            <strong className="text-[#34D399] block font-semibold">
+            <strong className="text-[#047857] dark:text-[#34D399] block font-semibold">
               Zero-Server Guarantee &amp; Client-Side Isolation
             </strong>
             <p className="leading-relaxed">
@@ -279,29 +280,24 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
         </QuantumChamber>
 
         {/* Tab switcher */}
-        <div className="flex flex-wrap items-center gap-2 mb-3 border-b border-subtle pb-2 shrink-0">
-          <button
-            onClick={() => setActiveTab('view')}
-            className={`px-3 py-2 min-h-[38px] text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 ${
-              activeTab === 'view'
-                ? 'bg-[#32DDED]/15 text-[#32DDED] border border-[#32DDED]/30'
-                : 'text-[#8D9BB3] hover:text-[#F1F5FF]'
-            }`}
-          >
-            <HBZIcon name="vault" size={14} active={activeTab === 'view'} />
-            Stored Commitments ({commitments.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('restore')}
-            className={`px-3 py-2 min-h-[38px] text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 ${
-              activeTab === 'restore'
-                ? 'bg-[#32DDED]/15 text-[#32DDED] border border-[#32DDED]/30'
-                : 'text-[#8D9BB3] hover:text-[#F1F5FF]'
-            }`}
-          >
-            <HBZIcon name="upload" size={14} active={activeTab === 'restore'} />
-            Restore &amp; Decrypt Backup
-          </button>
+        <div className="mb-3 shrink-0">
+          <QuantumTabStrip
+            value={activeTab}
+            onChange={(id) => setActiveTab(id as 'view' | 'restore')}
+            fullWidthOnMobile
+            options={[
+              {
+                id: 'view',
+                label: `Stored Commitments (${commitments.length})`,
+                icon: 'vault',
+              },
+              {
+                id: 'restore',
+                label: 'Restore & Decrypt Backup',
+                icon: 'upload',
+              },
+            ]}
+          />
         </div>
 
         {/* Main Content Body */}
@@ -309,10 +305,10 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
           {activeTab === 'view' ? (
             <div className="space-y-4">
               {commitments.length === 0 ? (
-                <div className="text-center py-10 text-xs text-[#8D9BB3] space-y-2">
-                  <HBZIcon name="file-text" size={32} className="text-[#8D9BB3]/50 mx-auto" />
+                <div className="text-center py-10 text-xs text-[#475569] dark:text-[#8D9BB3] space-y-2">
+                  <HBZIcon name="file-text" size={32} className="text-[#475569]/50 dark:text-[#8D9BB3]/50 mx-auto" />
                   <p>No active commitments recorded in this browser yet.</p>
-                  <p className="text-[11px] text-[#8D9BB3]/70">
+                  <p className="text-[11px] text-[#64748B] dark:text-[#8D9BB3]/70">
                     When you commit a prediction in the Prediction Mining view, your secret salt and hash will be safeguarded here automatically.
                   </p>
                 </div>
@@ -325,13 +321,13 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
                     return (
                       <QuantumChamber
                         key={i}
-                        className="p-3.5 text-xs space-y-2.5 transition-colors hover:border-[#32DDED]/30"
+                        className="p-3.5 text-xs space-y-2.5 transition-colors hover:border-sky-400 dark:hover:border-[#35D6E8]/30"
                       >
                         {/* Top row */}
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2 font-mono-num">
-                            <span className="font-bold text-[#32DDED]">Epoch #{c.epochId}</span>
-                            <span className="text-[#8D9BB3] text-[10px]">· Chain {c.chainId || 8453}</span>
+                            <span className="font-bold text-[#0369A1] dark:text-[#35D6E8]">Epoch #{c.epochId}</span>
+                            <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px]">· Chain {c.chainId || 8453}</span>
                           </div>
                           <div className="flex flex-wrap items-center gap-2.5">
                             <QuantumStatusIndicator
@@ -339,57 +335,60 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
                               label={c.revealed ? 'REVEALED' : 'PENDING REVEAL'}
                               className="text-[10px]"
                             />
-                            <span className="text-[#8D9BB3] text-[10px] font-mono-num">
+                            <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] font-mono-num">
                               {new Date(c.createdAt).toLocaleDateString()} {new Date(c.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                             </span>
                           </div>
                         </div>
 
                         {/* Middle stats */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#8D9BB3] bg-[#0B1221] p-2.5 rounded-lg border border-white/[0.06]">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#475569] dark:text-[#8FA3C2] bg-slate-100 dark:bg-[#050B18] p-2.5 rounded-lg border border-slate-200 dark:border-[#1B2945]">
                           <div>
                             <span className="text-[10px] block">PREDICTED PRICE:</span>
-                            <span className="text-[#F1F5FF] font-mono-num font-semibold text-sm">
+                            <span className="text-[#0B1324] dark:text-[#F1F5FF] font-mono-num font-semibold text-sm">
                               ${c.predictedPriceUsd} USD
                             </span>
                           </div>
                           <div>
                             <span className="text-[10px] block">LOCKED STAKE:</span>
-                            <span className="text-[#F1F5FF] font-mono-num font-semibold text-sm inline-flex items-center gap-1.5">
+                            <span className="text-[#0B1324] dark:text-[#F1F5FF] font-mono-num font-semibold text-sm inline-flex items-center gap-1.5">
                               <span>{c.stakeAmount ? (Number(BigInt(c.stakeAmount)) / 1e18).toLocaleString() : '1,000'}</span>
-                              <HBZWithLogo size="2xs" energized textClassName="text-xs font-semibold text-[#32DDED]" />
+                              <HBZWithLogo size="2xs" energized textClassName="text-xs font-semibold text-[#0369A1] dark:text-[#35D6E8]" />
                             </span>
                           </div>
                         </div>
 
                         {/* Secret Salt Bar */}
                         <div className="space-y-1">
-                          <div className="flex items-center justify-between text-[10px] text-[#8D9BB3]">
+                          <div className="flex items-center justify-between text-[10px] text-[#475569] dark:text-[#8FA3C2]">
                             <span className="flex items-center gap-1">
-                              <HBZIcon name="vault" size={12} className="text-[#6F85FF]" />
+                              <HBZIcon name="vault" size={12} className="text-[#3730A3] dark:text-[#6F85FF]" />
                               32-BYTE SECRET SALT:
                             </span>
                             <button
+                              type="button"
                               onClick={() => toggleSaltVisibility(cardId)}
-                              className="text-[#6F85FF] hover:underline flex items-center gap-1"
+                              className="text-[#3730A3] dark:text-[#6F85FF] hover:underline flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] px-1"
                             >
                               <HBZIcon name={isSaltShown ? 'eye-off' : 'eye'} size={12} />
                               {isSaltShown ? 'Hide' : 'Reveal'}
                             </button>
                           </div>
-                          <div className="p-2 bg-[#050914] border border-subtle rounded-lg font-mono-num text-[11px] text-[#6F85FF] break-all select-all flex items-center justify-between gap-2">
+                          <div className="p-2 bg-slate-50 dark:bg-[#050B18] border border-subtle rounded-lg font-mono-num text-[11px] text-[#3730A3] dark:text-[#6F85FF] break-all select-all flex items-center justify-between gap-2">
                             <span className="min-w-0">
                               {isSaltShown
                                 ? c.salt
                                 : `${c.salt.slice(0, 10)}••••••••••••••••••••${c.salt.slice(-6)}`}
                             </span>
                             <button
+                              type="button"
                               onClick={() => handleCopyText(c.salt, `salt_${cardId}`)}
-                              className="text-[#8D9BB3] hover:text-[#32DDED] p-1 shrink-0"
+                              aria-label="Copy Salt"
+                              className="text-[#475569] dark:text-[#8FA3C2] hover:text-[#0369A1] dark:hover:text-[#35D6E8] min-h-[32px] min-w-[32px] flex items-center justify-center rounded shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                               title="Copy Salt"
                             >
                               {copiedId === `salt_${cardId}` ? (
-                                <HBZIcon name="check" size={14} className="text-[#34D399]" />
+                                <HBZIcon name="check" size={14} className="text-[#047857] dark:text-[#34D399]" />
                               ) : (
                                 <HBZIcon name="copy" size={14} />
                               )}
@@ -400,20 +399,22 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
                         {/* Actions for this individual commitment */}
                         <div className="flex flex-wrap items-center justify-end gap-2 pt-1.5 border-t border-subtle/50 text-[11px]">
                           <button
+                            type="button"
                             onClick={() => setQrCommitment(c)}
-                            className="px-2.5 py-1.5 min-h-[34px] bg-[#0B1221] hover:bg-[#32DDED]/10 text-[#32DDED] border border-subtle hover:border-[#32DDED]/40 rounded-lg flex items-center gap-1.5 transition-colors"
+                            className="px-2.5 py-1.5 min-h-[40px] sm:min-h-[34px] bg-slate-100 dark:bg-[#0B1426] hover:bg-sky-50 dark:hover:bg-[#35D6E8]/10 text-[#0369A1] dark:text-[#35D6E8] border border-subtle hover:border-sky-400 dark:hover:border-[#35D6E8]/40 rounded-lg flex items-center gap-1.5 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                           >
                             <HBZIcon name="qr-code" size={12} />
                             QR Device Transfer
                           </button>
                           <button
+                            type="button"
                             onClick={() =>
                               handleCopyText(
                                 formatCommitmentCliCommand(c, c.contractAddress || contractAddress || '0x...'),
                                 `cli_${cardId}`
                               )
                             }
-                            className="px-2.5 py-1.5 min-h-[34px] bg-[#0B1221] hover:bg-white/5 text-[#8D9BB3] hover:text-[#F1F5FF] border border-subtle rounded-lg flex items-center gap-1.5 transition-colors"
+                            className="px-2.5 py-1.5 min-h-[40px] sm:min-h-[34px] bg-slate-100 dark:bg-[#0B1426] hover:bg-slate-200 dark:hover:bg-[#101B33] text-[#475569] dark:text-[#8FA3C2] hover:text-[#0B1324] dark:hover:text-[#F1F5FF] border border-subtle rounded-lg flex items-center gap-1.5 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                           >
                             <HBZIcon name="terminal" size={12} />
                             {copiedId === `cli_${cardId}` ? 'CLI Copied' : 'Copy CLI Reveal'}
@@ -430,17 +431,17 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
                 <QuantumChamber className="mt-4 p-4 space-y-3">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-2">
-                      <HBZIcon name="lock" size={16} className="text-[#32DDED]" />
-                      <span className="font-semibold text-xs text-[#F1F5FF]">
+                      <HBZIcon name="lock" size={16} className="text-[#0369A1] dark:text-[#35D6E8]" />
+                      <span className="font-semibold text-xs text-[#0B1324] dark:text-[#F1F5FF]">
                         Encrypted Keyfile Export
                       </span>
                     </div>
-                    <label className="flex items-center gap-2 text-xs text-[#8D9BB3] cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs text-[#475569] dark:text-[#8D9BB3] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={useEncryption}
                         onChange={(e) => setUseEncryption(e.target.checked)}
-                        className="rounded border-subtle text-[#32DDED] focus:ring-0 cursor-pointer"
+                        className="rounded border-subtle text-[#0284C7] dark:text-[#35D6E8] focus:ring-0 cursor-pointer"
                       />
                       <span>Encrypt with Password</span>
                     </label>
@@ -448,7 +449,7 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
 
                   {useEncryption ? (
                     <div className="space-y-2 pt-1">
-                      <p className="text-[11px] text-[#8D9BB3]">
+                      <p className="text-[11px] text-[#475569] dark:text-[#8D9BB3]">
                         Vault payload will be secured using <strong>PBKDF2 (100,000 rounds) + AES-GCM 256-bit</strong>. Keep your passphrase safe; without it, exported keys cannot be decrypted.
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -469,25 +470,30 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
                       </div>
                     </div>
                   ) : (
-                    <div className="p-2.5 bg-[#FBBF24]/10 border border-[#FBBF24]/30 rounded-lg text-[11px] text-[#FBBF24] flex items-center gap-2">
+                    <div className="p-2.5 bg-amber-50 dark:bg-[#FBBF24]/10 border border-amber-300 dark:border-[#FBBF24]/30 rounded-lg text-[11px] text-[#B45309] dark:text-[#FBBF24] flex items-center gap-2">
                       <HBZIcon name="alert-circle" size={14} />
                       <span>Warning: Exporting unencrypted JSON leaves raw salts visible in plaintext.</span>
                     </div>
                   )}
 
                   {exportError && (
-                    <div className="p-2.5 bg-[#FB7185]/15 border border-[#FB7185]/30 rounded-lg text-xs text-[#FB7185]">
+                    <div className="p-2.5 bg-rose-50 dark:bg-[#FB7185]/15 border border-rose-300 dark:border-[#FB7185]/30 rounded-lg text-xs text-[#BE123C] dark:text-[#FB7185]">
                       {exportError}
                     </div>
                   )}
 
                   <div className="flex items-center justify-end gap-2 pt-2">
                     <button
+                      type="button"
                       onClick={handleDownloadBackup}
                       disabled={isExporting}
-                      className="px-4 py-2 min-h-[40px] text-xs font-semibold bg-[#32DDED] hover:bg-[#4BE0F0] text-[#050914] rounded-xl flex items-center gap-2 transition-colors disabled:opacity-50"
+                      className="px-4 py-2 min-h-[44px] sm:min-h-[40px] text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white dark:bg-[#35D6E8] dark:hover:bg-[#4BE0F0] dark:text-[#050B18] rounded-xl flex items-center gap-2 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] disabled:opacity-50"
                     >
-                      <HBZIcon name={useEncryption ? 'lock' : 'download'} size={14} />
+                      {isExporting ? (
+                        <HBZIcon name="loader" size={14} spin />
+                      ) : (
+                        <HBZIcon name={useEncryption ? 'lock' : 'download'} size={14} />
+                      )}
                       {isExporting
                         ? 'Encrypting & Packaging...'
                         : copiedId === 'exported'
@@ -504,11 +510,12 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
             /* Tab: Restore & Decrypt */
             <div className="space-y-4">
               <QuantumChamber className="p-3.5 space-y-2">
-                <div className="flex items-center justify-between text-xs text-[#F1F5FF] font-semibold">
+                <div className="flex items-center justify-between text-xs text-[#0B1324] dark:text-[#F1F5FF] font-semibold">
                   <span>Restore from File or Paste JSON</span>
                   <button
+                    type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="text-[#32DDED] hover:underline flex items-center gap-1 text-[11px]"
+                    className="text-[#0369A1] dark:text-[#35D6E8] hover:underline flex items-center gap-1 text-[11px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] px-1 min-h-[32px]"
                   >
                     <HBZIcon name="upload" size={12} />
                     Select .json File
@@ -532,12 +539,12 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
 
               {/* Password prompt if payload is encrypted */}
               {isEncryptedFile && (
-                <QuantumChamber className="p-3.5 border-[#32DDED]/40 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#32DDED]">
+                <QuantumChamber className="p-3.5 border-sky-300 dark:border-[#35D6E8]/40 space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#0369A1] dark:text-[#35D6E8]">
                     <HBZIcon name="lock" size={16} />
                     <span>Password-Protected Vault Detected</span>
                   </div>
-                  <p className="text-[11px] text-[#8D9BB3]">
+                  <p className="text-[11px] text-[#475569] dark:text-[#8FA3C2]">
                     This file is encrypted with AES-GCM 256. Enter the password chosen at export time to decrypt your commitment keys.
                   </p>
                   <input
@@ -555,8 +562,8 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
                 <div
                   className={`p-3 rounded-xl border text-xs flex items-center gap-2 ${
                     importStatus.type === 'success'
-                      ? 'bg-[#34D399]/15 border-[#34D399]/30 text-[#34D399]'
-                      : 'bg-[#FB7185]/15 border-[#FB7185]/30 text-[#FB7185]'
+                      ? 'bg-emerald-50 dark:bg-[#34D399]/15 border-emerald-300 dark:border-[#34D399]/30 text-[#047857] dark:text-[#34D399]'
+                      : 'bg-rose-50 dark:bg-[#FB7185]/15 border-rose-300 dark:border-[#FB7185]/30 text-[#BE123C] dark:text-[#FB7185]'
                   }`}
                 >
                   <HBZIcon name={importStatus.type === 'success' ? 'check' : 'alert-circle'} size={16} />
@@ -566,11 +573,16 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
 
               <div className="flex justify-end pt-2">
                 <button
+                  type="button"
                   onClick={handleRestoreSubmit}
                   disabled={isImporting || !importText.trim()}
-                  className="px-5 py-2.5 min-h-[42px] text-xs font-semibold bg-[#32DDED] hover:bg-[#4BE0F0] text-[#050914] rounded-xl flex items-center gap-2 transition-colors disabled:opacity-50"
+                  className="px-5 py-2.5 min-h-[44px] sm:min-h-[42px] text-xs font-semibold bg-[#0284C7] hover:bg-[#0369A1] text-white dark:bg-[#35D6E8] dark:hover:bg-[#4BE0F0] dark:text-[#050B18] rounded-xl flex items-center gap-2 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] disabled:opacity-50"
                 >
-                  <HBZIcon name={isEncryptedFile ? 'unlock' : 'upload'} size={14} />
+                  {isImporting ? (
+                    <HBZIcon name="loader" size={14} spin />
+                  ) : (
+                    <HBZIcon name={isEncryptedFile ? 'unlock' : 'upload'} size={14} />
+                  )}
                   {isImporting
                     ? 'Decrypting & Merging...'
                     : isEncryptedFile
@@ -584,11 +596,12 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
 
         {/* Individual Commitment QR Modal */}
         {qrCommitment && qrDataUrl && (
-          <div className="absolute inset-0 z-20 bg-black/95 backdrop-blur-md rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center text-center overflow-y-auto">
+          <div className="absolute inset-0 z-20 bg-[#050B18]/95 backdrop-blur-md rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center text-center overflow-y-auto">
             <button
+              type="button"
               onClick={() => setQrCommitment(null)}
               aria-label="Close Commitment QR Overlay"
-              className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 rounded-lg text-[#8D9BB3] hover:text-[#F1F5FF] hover:bg-white/5"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center rounded-lg text-[#8FA3C2] hover:text-[#F1F5FF] hover:bg-[#101B33] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
             >
               <HBZIcon name="close" size={20} />
             </button>
@@ -597,6 +610,7 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
               <img
                 src={qrDataUrl}
                 alt="Commitment QR Code"
+                referrerPolicy="no-referrer"
                 className="w-40 h-40 sm:w-56 sm:h-56 rounded-lg"
               />
             </div>
@@ -604,15 +618,15 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
             <h4 className="font-heading font-bold text-base text-[#F1F5FF]">
               Epoch #{qrCommitment.epochId} Commitment Key
             </h4>
-            <p className="text-xs text-[#8D9BB3] max-w-sm mt-1">
+            <p className="text-xs text-[#8FA3C2] max-w-sm mt-1">
               Scan with your mobile camera or companion dApp to transfer this prediction and secret salt across devices for reveal.
             </p>
 
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-              <span className="text-[11px] font-mono-num text-[#32DDED]">
+              <span className="text-[11px] font-mono-num text-[#35D6E8]">
                 Predicted: ${qrCommitment.predictedPriceUsd} USD
               </span>
-              <span className="text-[#8D9BB3]">·</span>
+              <span className="text-[#8FA3C2]">·</span>
               <span className="text-[11px] font-mono-num text-[#6F85FF]">
                 Salt: {qrCommitment.salt.slice(0, 10)}...{qrCommitment.salt.slice(-6)}
               </span>
@@ -622,14 +636,15 @@ export function VaultBackupModal({ isOpen, onClose }: VaultBackupModalProps) {
               <a
                 href={qrDataUrl}
                 download={`hbz-epoch-${qrCommitment.epochId}-qr.png`}
-                className="px-4 py-2 min-h-[40px] text-xs font-semibold bg-[#32DDED] hover:bg-[#4BE0F0] text-[#050914] rounded-xl flex items-center gap-2 transition-colors"
+                className="px-4 py-2 min-h-[44px] sm:min-h-[40px] text-xs font-semibold bg-[#35D6E8] hover:bg-[#4BE0F0] text-[#050B18] rounded-xl flex items-center gap-2 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
               >
                 <HBZIcon name="download" size={14} />
                 Download QR Image (PNG)
               </a>
               <button
+                type="button"
                 onClick={() => setQrCommitment(null)}
-                className="px-4 py-2 min-h-[40px] text-xs font-medium bg-[#0B1221] border border-subtle hover:border-[#32DDED]/40 rounded-xl text-[#F1F5FF]"
+                className="px-4 py-2 min-h-[44px] sm:min-h-[40px] text-xs font-medium bg-[#0B1426] border border-subtle hover:border-[#35D6E8]/40 rounded-xl text-[#F1F5FF] transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
               >
                 Close
               </button>

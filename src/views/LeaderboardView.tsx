@@ -1,7 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { HBZIcon } from '../components/icons';
 import { OctagonalMotif } from '../components/QuantumOrnaments';
-import { QuantumPanel, QuantumChamber, QuantumModuleHeader, QuantumStatusIndicator, HBZWithLogo } from '../components/QuantumUI';
+import { QuantumPanel, QuantumChamber, QuantumModuleHeader, QuantumStatusIndicator, QuantumTabStrip, HBZWithLogo } from '../components/QuantumUI';
 import { useProtocol } from '../context/ProtocolContext';
 import { useWallet } from '../context/WalletContext';
 import { formatScaledPriceToUsd } from '../utils/crypto';
@@ -84,18 +84,19 @@ export function LeaderboardView() {
           title="Mining Leaderboard & Oracle Precision"
           icon="analytics"
           rightSlot={
-            <QuantumChamber className="flex items-center justify-between sm:justify-start gap-2 px-3 py-2 text-xs w-full sm:w-auto bg-[#0A1020]/90">
+            <QuantumChamber className="flex items-center justify-between sm:justify-start gap-2 px-3 py-1.5 text-xs w-full sm:w-auto bg-white/95 dark:bg-[#0B1426]/90">
               <div className="flex items-center gap-2">
-                <HBZIcon name="filter" size={14} className="text-[#8D9BB3]" />
-                <span className="text-[#B8C5D9]">Epoch:</span>
+                <HBZIcon name="filter" size={14} className="text-[#475569] dark:text-[#8FA3C2]" />
+                <span className="text-[#334155] dark:text-[#B8C7DE]">Epoch:</span>
               </div>
               <select
+                aria-label="Select Epoch"
                 value={Number(selectedEpochId)}
                 onChange={(e) => setSelectedEpochId(BigInt(e.target.value))}
-                className="bg-transparent text-[#32DDED] font-mono-num font-bold focus:outline-none cursor-pointer min-h-[28px]"
+                className="bg-transparent text-[#0369A1] dark:text-[#35D6E8] font-mono-num font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] rounded px-1 cursor-pointer min-h-[38px] sm:min-h-[32px]"
               >
                 {Array.from({ length: Number(currentEpoch) }, (_, i) => i + 1).map((ep) => (
-                  <option key={ep} value={ep} className="bg-[#0A1020] text-[#F1F5FF]">
+                  <option key={ep} value={ep} className="bg-white text-[#0B1324] dark:bg-[#050B18] dark:text-[#F1F5FF]">
                     Epoch #{ep} {ep === Number(currentEpoch) ? '(Current)' : ''}
                   </option>
                 ))}
@@ -105,33 +106,15 @@ export function LeaderboardView() {
         />
 
       {/* View Switcher: Active Epoch vs Historical Accuracy Analytics */}
-      <div className="grid grid-cols-1 sm:inline-flex sm:w-fit w-full gap-1.5 sm:gap-2 p-1.5 quantum-chamber rounded-xl bg-[#0A1020]/90 border border-white/[0.08]">
-        <button
-          onClick={() => setActiveTab('leaderboard')}
-          className={`relative px-3.5 sm:px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-semibold rounded-lg transition-all flex items-center justify-center sm:justify-start gap-2 ${
-            activeTab === 'leaderboard'
-              ? 'bg-[#10182A] text-[#32DDED] border border-[#32DDED]/40 shadow-[0_0_16px_-6px_rgba(50,221,237,0.4)]'
-              : 'text-[#B8C5D9] hover:text-[#F1F5FF]'
-          }`}
-        >
-          <HBZIcon name="leaderboard" size={14} active={activeTab === 'leaderboard'} />
-          <span>Active Epoch Leaderboard</span>
-        </button>
-        <button
-          onClick={() => setActiveTab('analytics')}
-          className={`relative px-3.5 sm:px-4 py-2.5 sm:py-2 min-h-[42px] sm:min-h-0 text-xs font-semibold rounded-lg transition-all flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 ${
-            activeTab === 'analytics'
-              ? 'bg-[#10182A] text-[#32DDED] border border-[#32DDED]/40 shadow-[0_0_16px_-6px_rgba(50,221,237,0.4)]'
-              : 'text-[#B8C5D9] hover:text-[#F1F5FF]'
-          }`}
-        >
-          <HBZIcon name="analytics" size={14} active={activeTab === 'analytics'} />
-          <span>Historical Accuracy &amp; Oracle Precision</span>
-          <span className="text-[10px] text-[#34D399] font-mono-num font-semibold shrink-0">
-            · ±2% Band
-          </span>
-        </button>
-      </div>
+      <QuantumTabStrip<'leaderboard' | 'analytics'>
+        value={activeTab}
+        onChange={setActiveTab}
+        fullWidthOnMobile
+        options={[
+          { id: 'leaderboard', label: 'Active Epoch Leaderboard', icon: 'leaderboard' },
+          { id: 'analytics', label: 'Historical Accuracy · ±2% Band', icon: 'analytics' },
+        ]}
+      />
 
       {activeTab === 'analytics' ? (
         <HistoricalAnalytics />
@@ -140,36 +123,40 @@ export function LeaderboardView() {
           {/* Top 3 Podium Unified Hairline Matrix */}
           {top3.length === 0 ? (
             <QuantumPanel className="p-6 text-center space-y-1.5 quantum-card-elevated">
-              <p className="text-sm font-heading font-semibold text-[#F1F5FF]">
+              <p className="text-sm font-heading font-semibold text-[#0B1324] dark:text-[#F1F5FF]">
                 No Committed Miners in Epoch #{selectedEpochId.toString()} Yet
               </p>
-              <p className="text-xs text-[#8D9BB3]">
+              <p className="text-xs text-[#475569] dark:text-[#8FA3C2]">
                 {isLiveOnChain
                   ? 'On-chain miners will appear here once predictions are committed or revealed.'
                   : 'Submit a commitment in Mining (DEMO) or settle epochs to populate ranked positions.'}
               </p>
             </QuantumPanel>
           ) : (
-            <div className="rounded-2xl border border-[#1D2A40] bg-[#060B17]/95 overflow-hidden">
-              <div className="px-4 py-2.5 border-b border-white/[0.08] bg-[#091021]/90 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-num text-[11px] uppercase tracking-[0.12em] text-[#9FB0C8] font-semibold">
+            <div className="rounded-2xl border border-slate-200 dark:border-[#1B2945] bg-white dark:bg-[#0B1426]/90 overflow-hidden shadow-sm dark:shadow-[0_14px_34px_-24px_rgba(0,0,0,0.9)]">
+              <div className="px-4 py-2.5 border-b border-slate-200 dark:border-[#1B2945] bg-slate-50 dark:bg-[#050B18]/85 flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono-num text-[11px] uppercase tracking-[0.12em] text-[#334155] dark:text-[#B8C7DE] font-semibold">
                   Top 3 Precision Podium · Epoch #{selectedEpochId.toString()}
                 </span>
-                <span className="font-mono-num text-[11px] text-[#8D9BB3]">
+                <span className="font-mono-num text-[11px] text-[#475569] dark:text-[#8FA3C2]">
                   60% Main Pool Split (3/6 · 2/6 · 1/6)
                 </span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
+              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-[#1B2945]">
                 {top3.map((m, idx) => {
                   const topBar =
                     idx === 0
-                      ? 'border-t-2 border-t-[#EC00FF]/75'
+                      ? 'border-t-2 border-t-[#A21CAF]/75 dark:border-t-[#E81CFF]/75'
                       : idx === 1
-                      ? 'border-t-2 border-t-[#32DDED]/75'
-                      : 'border-t-2 border-t-[#6F85FF]/75';
+                      ? 'border-t-2 border-t-[#0284C7]/75 dark:border-t-[#35D6E8]/75'
+                      : 'border-t-2 border-t-[#4F46E5]/75 dark:border-t-[#6F85FF]/75';
 
                   const trophyColor =
-                    idx === 0 ? 'text-[#EC00FF]' : idx === 1 ? 'text-[#32DDED]' : 'text-[#6F85FF]';
+                    idx === 0
+                      ? 'text-[#A21CAF] dark:text-[#E81CFF]'
+                      : idx === 1
+                      ? 'text-[#0369A1] dark:text-[#35D6E8]'
+                      : 'text-[#3730A3] dark:text-[#6F85FF]';
                   const label =
                     idx === 0
                       ? 'Rank 1 · 3/6 Pool'
@@ -180,7 +167,7 @@ export function LeaderboardView() {
                   return (
                     <div key={m.miner} className={`p-4 sm:p-5 min-w-0 ${topBar}`}>
                       <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
-                        <span className="flex items-center gap-1.5 font-mono-num font-bold text-[#F1F5FF] whitespace-nowrap">
+                        <span className="flex items-center gap-1.5 font-mono-num font-bold text-[#0B1324] dark:text-[#F1F5FF] whitespace-nowrap">
                           <HBZIcon name="leaderboard" size={15} className={trophyColor} />
                           {label}
                         </span>
@@ -196,36 +183,36 @@ export function LeaderboardView() {
                           href={`${explorerUrl}/address/${m.miner}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="font-mono-num text-xs text-[#32DDED] hover:underline flex items-center gap-1 truncate"
+                          className="font-mono-num text-xs font-medium text-[#0369A1] dark:text-[#35D6E8] hover:underline inline-flex items-center gap-1 truncate rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                         >
                           <span className="truncate">{m.miner.slice(0, 10)}...{m.miner.slice(-8)}</span>
-                          <HBZIcon name="external-link" size={12} className="text-[#8D9BB3] shrink-0" />
+                          <HBZIcon name="external-link" size={12} className="text-[#475569] dark:text-[#8FA3C2] shrink-0" />
                         </a>
                       </div>
 
-                      <div className="mt-3 pt-3 border-t border-white/[0.08] grid grid-cols-2 gap-2.5 text-xs">
+                      <div className="mt-3 pt-3 border-t border-slate-200 dark:border-[#1B2945] grid grid-cols-2 gap-2.5 text-xs">
                         <div>
-                          <span className="text-[#8D9BB3] block text-[10px]">PREDICTED</span>
-                          <span className="font-mono-num tabular-nums font-semibold text-[#F1F5FF]">
+                          <span className="text-[#475569] dark:text-[#8FA3C2] block text-[10px]">PREDICTED</span>
+                          <span className="font-mono-num tabular-nums font-semibold text-[#0B1324] dark:text-[#F1F5FF]">
                             {m.revealed ? formatScaledPriceToUsd(m.prediction) : 'Hidden / Unrevealed'}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#8D9BB3] block text-[10px]">ALLOCATED REWARD</span>
-                          <span className="font-mono-num tabular-nums font-bold text-[#34D399] inline-flex items-center gap-1.5">
+                          <span className="text-[#475569] dark:text-[#8FA3C2] block text-[10px]">ALLOCATED REWARD</span>
+                          <span className="font-mono-num tabular-nums font-bold text-[#047857] dark:text-[#34D399] inline-flex items-center gap-1.5">
                             <span>{(Number(m.rewardOwed) / 1e18).toLocaleString()}</span>
-                            <HBZWithLogo size="2xs" energized textClassName="text-[#34D399]" />
+                            <HBZWithLogo size="2xs" energized textClassName="text-[#047857] dark:text-[#34D399]" />
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#8D9BB3] block text-[10px]">DELTA ERROR</span>
-                          <span className="font-mono-num tabular-nums text-[#B8C5D9]">
+                          <span className="text-[#475569] dark:text-[#8FA3C2] block text-[10px]">DELTA ERROR</span>
+                          <span className="font-mono-num tabular-nums text-[#334155] dark:text-[#B8C7DE]">
                             {m.revealed ? formatDeltaAndBps(m.predictionError) : '10% Burned'}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[#8D9BB3] block text-[10px]">STAKE LOCKED</span>
-                          <span className="font-mono-num tabular-nums text-[#F1F5FF] inline-flex items-center gap-1.5">
+                          <span className="text-[#475569] dark:text-[#8FA3C2] block text-[10px]">STAKE LOCKED</span>
+                          <span className="font-mono-num tabular-nums text-[#0B1324] dark:text-[#F1F5FF] inline-flex items-center gap-1.5">
                             <span>{(Number(m.stake) / 1e18).toLocaleString()}</span>
                             <HBZWithLogo size="2xs" energized />
                           </span>
@@ -239,16 +226,16 @@ export function LeaderboardView() {
           )}
 
           {/* Deterministic Ranking Rules Note Strip */}
-          <div className="rounded-xl border border-[#1D2A40] bg-[#060B17]/80 px-4 py-3 flex items-start gap-3 text-xs text-[#B8C5D9]">
+          <div className="rounded-xl border border-slate-200 dark:border-[#1B2945] bg-slate-50 dark:bg-[#0B1426]/80 px-4 py-3 flex items-start gap-3 text-xs text-[#334155] dark:text-[#B8C7DE]">
             <OctagonalMotif size={15} variant="cyan" className="mt-0.5 shrink-0" />
             <div className="space-y-0.5">
-              <strong className="text-[#F1F5FF] block font-semibold">
+              <strong className="text-[#0B1324] dark:text-[#F1F5FF] block font-semibold">
                 Deterministic Smart Contract Tie-Breaking Rules
               </strong>
-              <p className="leading-relaxed text-[#B8C5D9]">
+              <p className="leading-relaxed text-[#334155] dark:text-[#B8C7DE]">
                 1. Smallest absolute prediction error against settled Chainlink oracle price ·{' '}
-                2. Earlier on-chain reveal timestamp (<code className="text-[#32DDED]">revealedAt</code>) if error is identical (anti-gas-war) ·{' '}
-                3. Lowest numerical address (<code className="text-[#32DDED]">uint160(candidate) &lt; uint160(existing)</code>) on same-second ties.
+                2. Earlier on-chain reveal timestamp (<code className="text-[#0369A1] dark:text-[#35D6E8] font-semibold">revealedAt</code>) if error is identical (anti-gas-war) ·{' '}
+                3. Lowest numerical address (<code className="text-[#0369A1] dark:text-[#35D6E8] font-semibold">uint160(candidate) &lt; uint160(existing)</code>) on same-second ties.
               </p>
             </div>
           </div>
@@ -256,7 +243,7 @@ export function LeaderboardView() {
       {/* Search & Controls */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="relative w-full sm:w-80">
-          <HBZIcon name="search" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#8D9BB3]" />
+          <HBZIcon name="search" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#475569] dark:text-[#8FA3C2]" />
           <input
             type="text"
             value={searchQuery}
@@ -265,11 +252,11 @@ export function LeaderboardView() {
               setCurrentPage(1);
             }}
             placeholder="Search wallet address (0x...)"
-            className="quantum-input-field w-full rounded-xl pl-9 pr-4 py-2.5 text-xs font-mono-num"
+            className="quantum-input-field w-full rounded-xl pl-9 pr-4 py-2.5 min-h-[44px] sm:min-h-[40px] text-xs font-mono-num"
           />
         </div>
 
-        <div className="text-xs text-[#B8C5D9]">
+        <div className="text-xs text-[#334155] dark:text-[#B8C7DE]">
           Showing {paginatedMiners.length} of {sortedMiners.length} miners
         </div>
       </div>
@@ -277,9 +264,9 @@ export function LeaderboardView() {
       {/* Main Container */}
       <QuantumPanel className="overflow-hidden quantum-card-elevated">
         {/* Mobile View: High-Density Responsive Miner Cards */}
-        <div className="block sm:hidden divide-y divide-white/[0.06]">
+        <div className="block sm:hidden divide-y divide-slate-200 dark:divide-[#1B2945]">
           {paginatedMiners.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#8D9BB3]">
+            <div className="py-8 text-center text-xs text-[#475569] dark:text-[#8FA3C2]">
               No miners found matching your search.
             </div>
           ) : (
@@ -290,12 +277,12 @@ export function LeaderboardView() {
                     <span
                       className={`font-mono-num text-xs font-bold ${
                         m.rank === 1
-                          ? 'text-[#EC00FF]'
+                          ? 'text-[#A21CAF] dark:text-[#E81CFF]'
                           : m.rank === 2
-                          ? 'text-[#32DDED]'
+                          ? 'text-[#0369A1] dark:text-[#35D6E8]'
                           : m.rank === 3
-                          ? 'text-[#6F85FF]'
-                          : 'text-[#F1F5FF]'
+                          ? 'text-[#3730A3] dark:text-[#6F85FF]'
+                          : 'text-[#0B1324] dark:text-[#F1F5FF]'
                       }`}
                     >
                       #{m.rank}
@@ -304,10 +291,10 @@ export function LeaderboardView() {
                       href={`${explorerUrl}/address/${m.miner}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-mono-num text-xs text-[#32DDED] hover:underline flex items-center gap-1 truncate"
+                      className="font-mono-num text-xs font-medium text-[#0369A1] dark:text-[#35D6E8] hover:underline flex items-center gap-1 truncate min-h-[36px] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                     >
                       <span>{m.miner.slice(0, 8)}...{m.miner.slice(-6)}</span>
-                      <HBZIcon name="external-link" size={12} className="text-[#8D9BB3]" />
+                      <HBZIcon name="external-link" size={12} className="text-[#475569] dark:text-[#8FA3C2]" />
                     </a>
                   </div>
                   <QuantumStatusIndicator
@@ -319,25 +306,25 @@ export function LeaderboardView() {
 
                 <div className="grid grid-cols-2 gap-2 text-xs font-mono-num pt-1">
                   <div>
-                    <span className="text-[#8D9BB3] text-[10px] block">Predicted Price</span>
-                    <span className="text-[#F1F5FF]">{m.revealed ? formatScaledPriceToUsd(m.prediction) : 'Unrevealed'}</span>
+                    <span className="text-[#475569] dark:text-[#8FA3C2] text-[10px] block">Predicted Price</span>
+                    <span className="text-[#0B1324] dark:text-[#F1F5FF]">{m.revealed ? formatScaledPriceToUsd(m.prediction) : 'Unrevealed'}</span>
                   </div>
                   <div>
-                    <span className="text-[#8D9BB3] text-[10px] block">Delta Error</span>
-                    <span className="text-[#B8C5D9]">{m.revealed ? formatDeltaAndBps(m.predictionError) : 'Slashed 10%'}</span>
+                    <span className="text-[#475569] dark:text-[#8FA3C2] text-[10px] block">Delta Error</span>
+                    <span className="text-[#334155] dark:text-[#B8C7DE]">{m.revealed ? formatDeltaAndBps(m.predictionError) : 'Slashed 10%'}</span>
                   </div>
                   <div>
-                    <span className="text-[#8D9BB3] text-[10px] block">Locked Stake</span>
-                    <span className="text-[#F1F5FF] inline-flex items-center gap-1">
+                    <span className="text-[#475569] dark:text-[#8FA3C2] text-[10px] block">Locked Stake</span>
+                    <span className="text-[#0B1324] dark:text-[#F1F5FF] inline-flex items-center gap-1">
                       <span>{(Number(m.stake) / 1e18).toLocaleString()}</span>
                       <HBZWithLogo size="2xs" energized />
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#8D9BB3] text-[10px] block">Allocated Reward</span>
-                    <span className="text-[#34D399] font-bold inline-flex items-center gap-1">
+                    <span className="text-[#475569] dark:text-[#8FA3C2] text-[10px] block">Allocated Reward</span>
+                    <span className="text-[#047857] dark:text-[#34D399] font-bold inline-flex items-center gap-1">
                       <span>{(Number(m.rewardOwed) / 1e18).toLocaleString()}</span>
-                      <HBZWithLogo size="2xs" energized textClassName="text-[#34D399]" />
+                      <HBZWithLogo size="2xs" energized textClassName="text-[#047857] dark:text-[#34D399]" />
                     </span>
                   </div>
                 </div>
@@ -350,55 +337,59 @@ export function LeaderboardView() {
         <div className="hidden sm:block overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#0A1020]/90 border-b border-white/[0.08] text-[#B8C5D9] uppercase tracking-wider text-[10px]">
-                <th
-                  onClick={() => toggleSort('rank')}
-                  className="py-3.5 px-4 cursor-pointer hover:text-[#F1F5FF]"
-                >
-                  <div className="flex items-center gap-1">
+              <tr className="bg-slate-50 dark:bg-[#050B18]/85 border-b border-slate-200 dark:border-[#1B2945] text-[#334155] dark:text-[#B8C7DE] uppercase tracking-wider text-[10px]">
+                <th className="py-3 px-4">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('rank')}
+                    className="flex items-center gap-1 uppercase tracking-wider hover:text-[#0B1324] dark:hover:text-[#F1F5FF] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
+                  >
                     <span>Rank</span>
                     <HBZIcon name="sort" size={12} />
-                  </div>
+                  </button>
                 </th>
-                <th className="py-3.5 px-4">Miner Address</th>
-                <th className="py-3.5 px-4 font-mono-num">Predicted Price</th>
-                <th className="py-3.5 px-4 font-mono-num">Actual Price</th>
-                <th
-                  onClick={() => toggleSort('error')}
-                  className="py-3.5 px-4 cursor-pointer hover:text-[#F1F5FF] font-mono-num"
-                >
-                  <div className="flex items-center gap-1">
+                <th className="py-3 px-4">Miner Address</th>
+                <th className="py-3 px-4 font-mono-num">Predicted Price</th>
+                <th className="py-3 px-4 font-mono-num">Actual Price</th>
+                <th className="py-3 px-4 font-mono-num">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('error')}
+                    className="flex items-center gap-1 uppercase tracking-wider hover:text-[#0B1324] dark:hover:text-[#F1F5FF] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
+                  >
                     <span>Delta Error</span>
                     <HBZIcon name="sort" size={12} />
-                  </div>
+                  </button>
                 </th>
-                <th
-                  onClick={() => toggleSort('stake')}
-                  className="py-3.5 px-4 cursor-pointer hover:text-[#F1F5FF] font-mono-num"
-                >
-                  <div className="flex items-center gap-1.5">
+                <th className="py-3 px-4 font-mono-num">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('stake')}
+                    className="flex items-center gap-1.5 uppercase tracking-wider hover:text-[#0B1324] dark:hover:text-[#F1F5FF] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
+                  >
                     <span>Stake</span>
                     <HBZWithLogo size="2xs" />
                     <HBZIcon name="sort" size={12} />
-                  </div>
+                  </button>
                 </th>
-                <th
-                  onClick={() => toggleSort('reward')}
-                  className="py-3.5 px-4 cursor-pointer hover:text-[#F1F5FF] font-mono-num"
-                >
-                  <div className="flex items-center gap-1.5">
+                <th className="py-3 px-4 font-mono-num">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('reward')}
+                    className="flex items-center gap-1.5 uppercase tracking-wider hover:text-[#0B1324] dark:hover:text-[#F1F5FF] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
+                  >
                     <span>Reward</span>
                     <HBZWithLogo size="2xs" />
                     <HBZIcon name="sort" size={12} />
-                  </div>
+                  </button>
                 </th>
-                <th className="py-3.5 px-4 text-center">Status</th>
+                <th className="py-3 px-4 text-center">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06]">
+            <tbody className="divide-y divide-slate-200 dark:divide-[#1B2945]">
               {paginatedMiners.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="py-8 text-center text-xs text-[#8D9BB3]">
+                  <td colSpan={8} className="py-8 text-center text-xs text-[#475569] dark:text-[#8FA3C2]">
                     No miners found matching your search.
                   </td>
                 </tr>
@@ -407,17 +398,17 @@ export function LeaderboardView() {
                   return (
                     <tr
                       key={m.miner}
-                      className="hover:bg-white/[0.03] transition-colors font-mono-num"
+                      className="hover:bg-slate-50 dark:hover:bg-white/[0.025] transition-colors font-mono-num"
                     >
                       <td
                         className={`py-3.5 px-4 font-bold ${
                           m.rank === 1
-                            ? 'text-[#EC00FF]'
+                            ? 'text-[#A21CAF] dark:text-[#E81CFF]'
                             : m.rank === 2
-                            ? 'text-[#32DDED]'
+                            ? 'text-[#0369A1] dark:text-[#35D6E8]'
                             : m.rank === 3
-                            ? 'text-[#6F85FF]'
-                            : 'text-[#F1F5FF]'
+                            ? 'text-[#3730A3] dark:text-[#6F85FF]'
+                            : 'text-[#0B1324] dark:text-[#F1F5FF]'
                         }`}
                       >
                         #{m.rank}
@@ -427,31 +418,31 @@ export function LeaderboardView() {
                           href={`${explorerUrl}/address/${m.miner}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-[#32DDED] hover:underline flex items-center gap-1"
+                          className="font-medium text-[#0369A1] dark:text-[#35D6E8] hover:underline inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                         >
                           <span>{m.miner.slice(0, 8)}...{m.miner.slice(-6)}</span>
-                          <HBZIcon name="external-link" size={12} className="text-[#8D9BB3]" />
+                          <HBZIcon name="external-link" size={12} className="text-[#475569] dark:text-[#8FA3C2]" />
                         </a>
                       </td>
-                      <td className="py-3.5 px-4 text-[#F1F5FF]">
+                      <td className="py-3.5 px-4 text-[#0B1324] dark:text-[#F1F5FF]">
                         {m.revealed ? formatScaledPriceToUsd(m.prediction) : 'Unrevealed'}
                       </td>
-                      <td className="py-3.5 px-4 text-[#B8C5D9]">
+                      <td className="py-3.5 px-4 text-[#334155] dark:text-[#B8C7DE]">
                         {actualPriceFormatted}
                       </td>
-                      <td className="py-3.5 px-4 text-[#B8C5D9]">
+                      <td className="py-3.5 px-4 text-[#334155] dark:text-[#B8C7DE]">
                         {m.revealed ? formatDeltaAndBps(m.predictionError) : '10% Burned'}
                       </td>
-                      <td className="py-3.5 px-4 text-[#F1F5FF]">
+                      <td className="py-3.5 px-4 text-[#0B1324] dark:text-[#F1F5FF]">
                         <span className="inline-flex items-center gap-1">
                           <span>{(Number(m.stake) / 1e18).toLocaleString()}</span>
                           <HBZWithLogo size="2xs" energized />
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 font-bold text-[#34D399]">
+                      <td className="py-3.5 px-4 font-bold text-[#047857] dark:text-[#34D399]">
                         <span className="inline-flex items-center gap-1">
                           <span>{(Number(m.rewardOwed) / 1e18).toLocaleString()}</span>
-                          <HBZWithLogo size="2xs" energized textClassName="text-[#34D399]" />
+                          <HBZWithLogo size="2xs" energized textClassName="text-[#047857] dark:text-[#34D399]" />
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-center">
@@ -470,22 +461,26 @@ export function LeaderboardView() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="p-4 bg-[#0A1020]/90 border-t border-white/[0.08] flex items-center justify-between text-xs text-[#B8C5D9]">
+        <div className="p-4 bg-slate-50 dark:bg-[#050B18]/85 border-t border-slate-200 dark:border-[#1B2945] flex items-center justify-between text-xs text-[#334155] dark:text-[#B8C7DE]">
           <span className="font-mono-num">
             Page {currentPage} of {totalPages}
           </span>
           <div className="flex items-center gap-2">
             <button
+              type="button"
+              aria-label="Previous page"
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="p-1.5 rounded-lg border border-white/[0.08] bg-[#10182A] text-[#B8C5D9] disabled:opacity-40 hover:text-[#F1F5FF] hover:bg-white/5 transition-colors"
+              className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg border border-slate-300 dark:border-[#1B2945] bg-white dark:bg-[#0B1426] text-[#334155] dark:text-[#B8C7DE] disabled:opacity-40 hover:text-[#0B1324] dark:hover:text-[#F1F5FF] hover:bg-slate-100 dark:hover:bg-[#101B33] transition-all duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
             >
               <HBZIcon name="chevron-left" size={16} />
             </button>
             <button
+              type="button"
+              aria-label="Next page"
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="p-1.5 rounded-lg border border-white/[0.08] bg-[#10182A] text-[#B8C5D9] disabled:opacity-40 hover:text-[#F1F5FF] hover:bg-white/5 transition-colors"
+              className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg border border-slate-300 dark:border-[#1B2945] bg-white dark:bg-[#0B1426] text-[#334155] dark:text-[#B8C7DE] disabled:opacity-40 hover:text-[#0B1324] dark:hover:text-[#F1F5FF] hover:bg-slate-100 dark:hover:bg-[#101B33] transition-all duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
             >
               <HBZIcon name="chevron-right" size={16} />
             </button>

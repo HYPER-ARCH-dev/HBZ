@@ -197,7 +197,7 @@ export function QuantumWaveBackground({
         className="absolute inset-0 hbz-wave-layer hbz-wave-drift"
         style={{
           background:
-            'radial-gradient(circle at 75% 24%, rgba(236, 72, 153, 0.22) 0%, rgba(139, 92, 246, 0.16) 36%, rgba(34, 211, 238, 0.12) 64%, transparent 82%)',
+            'radial-gradient(circle at 75% 24%, rgba(232, 28, 255, 0.14) 0%, rgba(139, 92, 246, 0.12) 36%, rgba(53, 214, 232, 0.11) 64%, transparent 82%)',
         }}
       />
 
@@ -271,11 +271,11 @@ export function QuantumWaveBackground({
 
         {/* Centered HBZ Octagon Brand Core inside the Inner Aperture Opening */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-[36%] h-[36%] flex items-center justify-center hbz-core-logo">
+          <div className="w-[36%] h-[36%] flex items-center justify-center hbz-core-logo rounded-full bg-[#060C1E] dark:bg-transparent">
             <img
               src={HBZ_BRAND_LOGO_SRC}
               alt=""
-              className="w-full h-full object-contain mix-blend-screen hbz-core-spin-ccw"
+              className="w-full h-full object-contain dark:mix-blend-screen hbz-core-spin-ccw"
               style={{
                 maskImage:
                   'radial-gradient(circle closest-side, rgba(0,0,0,1) 46%, rgba(0,0,0,0.85) 54%, rgba(0,0,0,0) 70%)',

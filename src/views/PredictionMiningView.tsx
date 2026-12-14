@@ -28,13 +28,11 @@ import {
 
 interface PredictionMiningViewProps {
   onOpenVault: () => void;
-  onNavigateToLeaderboard: () => void;
   onNavigateToRewards: () => void;
 }
 
 export function PredictionMiningView({
   onOpenVault,
-  onNavigateToLeaderboard,
   onNavigateToRewards,
 }: PredictionMiningViewProps) {
   const {
@@ -198,10 +196,10 @@ export function PredictionMiningView({
   const currentPhaseIndex = phases.findIndex((p) => p.id === epochPhase);
   const phaseAccentHex =
     epochPhase === 'COMMIT_PHASE'
-      ? '#EC00FF'
+      ? '#E81CFF'
       : epochPhase === 'REVEAL_PHASE'
       ? '#6F85FF'
-      : '#32DDED';
+      : '#35D6E8';
 
   // Pre-Transaction Confirmation Modal State
   const [confirmModal, setConfirmModal] = useState<{
@@ -373,9 +371,6 @@ export function PredictionMiningView({
       : null;
 
   const userEligible = userMinerData?.eligible || false;
-  const actualPriceFormatted = epochData?.actualPrice
-    ? formatScaledPriceToUsd(epochData.actualPrice)
-    : '$0.00';
   const userPredictionFormatted = userMinerData?.prediction
     ? formatScaledPriceToUsd(userMinerData.prediction)
     : '$0.00';
@@ -432,8 +427,8 @@ export function PredictionMiningView({
         <QuantumWaveBackground variant="terminal" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="min-w-0 space-y-1">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#B8C5D9]">
-              <span className="inline-flex items-center gap-1.5 font-mono-num font-semibold text-[#32DDED]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#334155] dark:text-[#B8C5D9]">
+              <span className="inline-flex items-center gap-1.5 font-mono-num font-semibold text-[#0369A1] dark:text-[#35D6E8]">
                 <OctagonalMotif size={13} variant="cyan" />
                 <span>QUANTUM PREDICTION ENGINE · EPOCH #{currentEpoch.toString()}</span>
               </span>
@@ -442,9 +437,9 @@ export function PredictionMiningView({
               <span aria-hidden="true">·</span>
               <QuantumStatusIndicator kind={protocolSource} />
             </div>
-            <h1 className="font-heading font-bold text-xl sm:text-3xl text-[#F1F5FF] tracking-tight text-balance flex flex-wrap items-center gap-2.5">
+            <h1 className="font-heading font-bold text-xl sm:text-3xl text-[#0B1324] dark:text-[#F1F5FF] tracking-tight text-balance flex flex-wrap items-center gap-2.5">
               <span>Prediction Mining Terminal</span>
-              <HBZWithLogo size="xs" className="text-sm sm:text-base text-[#32DDED]" />
+              <HBZWithLogo size="xs" className="text-sm sm:text-base text-[#0369A1] dark:text-[#35D6E8]" />
             </h1>
           </div>
 
@@ -460,7 +455,7 @@ export function PredictionMiningView({
                 dotOpacity={0.9}
               />
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-wider text-[#8D9BB3] font-semibold truncate">
+                <div className="text-[10px] uppercase tracking-wider text-[#475569] dark:text-[#8D9BB3] font-semibold truncate">
                   {epochPhase.replace(/_/g, ' ')}
                 </div>
                 <div className="text-xl sm:text-2xl font-mono-num font-bold leading-tight" style={{ color: phaseAccentHex }}>
@@ -472,14 +467,14 @@ export function PredictionMiningView({
                 </div>
               </div>
             </div>
-            <div className="pl-4 border-l border-white/10 text-right shrink-0 min-w-[92px]">
-              <span className="text-[10px] text-[#8D9BB3] block font-mono-num">CAPACITY</span>
-              <span className="text-sm font-bold font-mono-num text-[#F1F5FF]">
+            <div className="pl-4 border-l border-slate-200 dark:border-white/10 text-right shrink-0 min-w-[92px]">
+              <span className="text-[10px] text-[#475569] dark:text-[#8D9BB3] block font-mono-num">CAPACITY</span>
+              <span className="text-sm font-bold font-mono-num text-[#0B1324] dark:text-[#F1F5FF]">
                 {epochData?.minerCount || 0} / 100
               </span>
-              <div className="mt-1 h-1 w-full rounded-full bg-white/[0.08] overflow-hidden">
+              <div className="mt-1 h-1 w-full rounded-full bg-slate-200 dark:bg-white/[0.08] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#6F85FF] to-[#32DDED] transition-all duration-300"
+                  className="h-full rounded-full bg-gradient-to-r from-[#4F46E5] to-[#0284C7] dark:from-[#6F85FF] dark:to-[#35D6E8] transition-all duration-300"
                   style={{ width: `${Math.min(100, Math.max(0, epochData?.minerCount || 0))}%` }}
                 />
               </div>
@@ -492,21 +487,24 @@ export function PredictionMiningView({
           {phases.map((p, idx) => {
             const isCurrent = epochPhase === p.id;
             const isCompleted = currentPhaseIndex > idx || epochPhase === 'SETTLED';
-            const stepAccent =
-              p.id === 'COMMIT_PHASE'
-                ? '#EC00FF'
+            const stepTitleClass = isCurrent
+              ? p.id === 'COMMIT_PHASE'
+                ? 'text-[#A21CAF] dark:text-[#E81CFF]'
                 : p.id === 'REVEAL_PHASE'
-                ? '#6F85FF'
-                : '#32DDED';
+                ? 'text-[#3730A3] dark:text-[#6F85FF]'
+                : 'text-[#0369A1] dark:text-[#35D6E8]'
+              : isCompleted
+              ? 'text-[#047857] dark:text-[#34D399]'
+              : 'text-[#475569] dark:text-[#8D9BB3]';
             const stepCardTone = isCurrent
               ? p.id === 'COMMIT_PHASE'
-                ? 'bg-[#160D20]/95 border-[#EC00FF]/45 text-[#F1F5FF]'
+                ? 'bg-fuchsia-50 border-fuchsia-300 text-[#0B1324] dark:bg-[#160D20]/95 dark:border-[#E81CFF]/45 dark:text-[#F1F5FF]'
                 : p.id === 'REVEAL_PHASE'
-                ? 'bg-[#0D1328]/95 border-[#3545FF]/45 text-[#F1F5FF]'
-                : 'bg-[#0A1822]/95 border-[#32DDED]/45 text-[#F1F5FF]'
+                ? 'bg-indigo-50 border-indigo-300 text-[#0B1324] dark:bg-[#0D1328]/95 dark:border-[#3545FF]/45 dark:text-[#F1F5FF]'
+                : 'bg-sky-50 border-sky-300 text-[#0B1324] dark:bg-[#0A1822]/95 dark:border-[#35D6E8]/45 dark:text-[#F1F5FF]'
               : isCompleted
-              ? 'bg-[#09111F]/80 border-[#34D399]/30 text-[#B8C5D9]'
-              : 'bg-[#070C18]/75 border-white/[0.06] text-[#8D9BB3]/70';
+              ? 'bg-emerald-50/85 border-emerald-300 text-[#334155] dark:bg-[#09111F]/80 dark:border-[#34D399]/30 dark:text-[#B8C5D9]'
+              : 'bg-slate-50 border-slate-200 text-[#475569] dark:bg-[#070C18]/75 dark:border-white/[0.06] dark:text-[#8D9BB3]/70';
 
             return (
               <div
@@ -514,24 +512,18 @@ export function PredictionMiningView({
                 className={`px-3.5 py-2.5 rounded-xl border text-xs flex items-center justify-between transition-colors ${stepCardTone}`}
               >
                 <div>
-                  <div
-                    className="font-mono-num font-semibold"
-                    style={{
-                      color: isCurrent ? stepAccent : isCompleted ? '#34D399' : undefined,
-                    }}
-                  >
+                  <div className={`font-mono-num font-semibold ${stepTitleClass}`}>
                     {p.label}
                   </div>
-                  <div className="text-[10px] text-[#8D9BB3]">
+                  <div className="text-[10px] text-[#475569] dark:text-[#8D9BB3]">
                     {p.eigenstate} · {p.desc}
                   </div>
                 </div>
                 {isCompleted ? (
-                  <HBZIcon name="check-circle" size={15} className="text-[#34D399]" />
+                  <HBZIcon name="check-circle" size={15} className="text-[#047857] dark:text-[#34D399]" />
                 ) : isCurrent ? (
                   <span
-                    className="text-[10px] font-mono-num font-semibold"
-                    style={{ color: stepAccent }}
+                    className={`text-[10px] font-mono-num font-semibold ${stepTitleClass}`}
                   >
                     <LiveWindowPercentText
                       epochData={epochData}
@@ -541,7 +533,7 @@ export function PredictionMiningView({
                     />
                   </span>
                 ) : (
-                  <HBZIcon name="clock" size={14} className="text-[#8D9BB3]/40" />
+                  <HBZIcon name="clock" size={14} className="text-[#475569] dark:text-[#8D9BB3]/40" />
                 )}
               </div>
             );
@@ -555,13 +547,13 @@ export function PredictionMiningView({
             if (epochPhase === 'COMMIT_PHASE') {
               if (!userMinerData?.committed) {
                 return {
-                  tone: 'text-[#32DDED] border-[#32DDED]/25 bg-[#32DDED]/10',
+                  tone: 'text-[#0369A1] border-sky-300 bg-sky-50 dark:text-[#35D6E8] dark:border-[#35D6E8]/25 dark:bg-[#35D6E8]/10',
                   text: 'Next Step: Lock your ETH/USD prediction & HBZ stake before Phase 2 starts.',
                   cta: activeMiningTab !== 'commit' ? { label: 'Go to Commit', tab: 'commit' as const } : null,
                 };
               }
               return {
-                tone: 'text-[#34D399] border-[#34D399]/25 bg-[#34D399]/10',
+                tone: 'text-[#047857] border-emerald-300 bg-emerald-50 dark:text-[#34D399] dark:border-[#34D399]/25 dark:bg-[#34D399]/10',
                 text: 'Position Committed: Hold until Phase 2 (Reveal) opens; you may top up stake now.',
                 cta: null,
               };
@@ -569,33 +561,33 @@ export function PredictionMiningView({
             if (epochPhase === 'REVEAL_PHASE') {
               if (userMinerData?.committed && !userMinerData?.revealed) {
                 return {
-                  tone: 'text-[#FBBF24] border-[#FBBF24]/35 bg-[#FBBF24]/10',
+                  tone: 'text-[#B45309] border-amber-300 bg-amber-50 dark:text-[#FBBF24] dark:border-[#FBBF24]/35 dark:bg-[#FBBF24]/10',
                   text: 'Action Required: Submit revealPrediction() with your salt now to avoid 10% burn.',
                   cta: activeMiningTab !== 'reveal' ? { label: 'Go to Reveal', tab: 'reveal' as const } : null,
                 };
               }
               if (userMinerData?.revealed) {
                 return {
-                  tone: 'text-[#34D399] border-[#34D399]/25 bg-[#34D399]/10',
+                  tone: 'text-[#047857] border-emerald-300 bg-emerald-50 dark:text-[#34D399] dark:border-[#34D399]/25 dark:bg-[#34D399]/10',
                   text: 'Revealed On-Chain: Awaiting endTime countdown for Chainlink snapshot settlement.',
                   cta: null,
                 };
               }
               return {
-                tone: 'text-[#8D9BB3] border-white/10 bg-[#0A1020]',
+                tone: 'text-[#475569] dark:text-[#8D9BB3] border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#0A1020]',
                 text: 'Reveal Window Active: Committed miners are revealing secret predictions.',
                 cta: null,
               };
             }
             if (epochPhase === 'READY_FOR_SETTLEMENT') {
               return {
-                tone: 'text-[#34D399] border-[#34D399]/30 bg-[#34D399]/10',
+                tone: 'text-[#047857] border-emerald-300 bg-emerald-50 dark:text-[#34D399] dark:border-[#34D399]/30 dark:bg-[#34D399]/10',
                 text: 'Settlement Open: Anyone can call settleQuantumEpoch() and earn +2% Keeper Reward.',
                 cta: activeMiningTab !== 'settlement' ? { label: 'Go to Settle', tab: 'settlement' as const } : null,
               };
             }
             return {
-              tone: 'text-[#8D9BB3] border-white/10 bg-[#0A1020]',
+              tone: 'text-[#475569] dark:text-[#8D9BB3] border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#0A1020]',
               text: 'Epoch Finalized: Proceed to Mining Rewards to claim principal stake & rewards.',
               cta: null,
             };
@@ -619,7 +611,7 @@ export function PredictionMiningView({
                   <button
                     type="button"
                     onClick={() => setActiveMiningTab(actionCue.cta!.tab)}
-                    className="min-h-[34px] px-3 py-1 rounded-md bg-[#050914]/75 hover:bg-[#050914] border border-current/30 font-semibold text-[11px] shrink-0 transition-colors"
+                    className="min-h-[38px] sm:min-h-[34px] px-3 py-1 rounded-md bg-white hover:bg-slate-50 dark:bg-[#050B18]/85 dark:hover:bg-[#050B18] border border-current/30 font-semibold text-[11px] shrink-0 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                   >
                     {actionCue.cta.label} →
                   </button>
@@ -631,7 +623,7 @@ export function PredictionMiningView({
 
         {/* Unbacked Salt Warning Banner */}
         {unbackedSaltWarning && (
-          <div className="relative z-10 px-3.5 py-2.5 bg-[#FBBF24]/10 border border-[#FBBF24]/35 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#FBBF24]">
+          <div className="relative z-10 px-3.5 py-2.5 bg-amber-50 dark:bg-[#FBBF24]/10 border border-amber-300 dark:border-[#FBBF24]/35 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#92400E] dark:text-[#FBBF24]">
             <span className="flex items-start sm:items-center gap-2">
               <HBZIcon name="alert-triangle" size={16} className="shrink-0 mt-0.5 sm:mt-0" />
               <span>
@@ -641,7 +633,7 @@ export function PredictionMiningView({
             <button
               type="button"
               onClick={onOpenVault}
-              className="min-h-[38px] px-3.5 py-1.5 bg-[#FBBF24] hover:brightness-110 text-[#050914] font-semibold rounded-lg text-[11px] shrink-0 self-start sm:self-auto"
+              className="min-h-[42px] sm:min-h-[38px] px-3.5 py-1.5 bg-[#D97706] hover:bg-[#B45309] dark:bg-[#FBBF24] dark:hover:brightness-110 text-white dark:text-[#050B18] font-semibold rounded-lg text-[11px] shrink-0 self-start sm:self-auto transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
             >
               Backup Salt Vault
             </button>
@@ -650,15 +642,15 @@ export function PredictionMiningView({
 
         {/* Sandbox Phase Stepper Bar */}
         {!isLiveOnChain && (
-          <div className="relative z-10 px-3.5 py-2.5 bg-[#0A1020] border border-white/[0.07] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-            <span className="text-[#8D9BB3] flex items-center gap-2">
-              <HBZIcon name="settings" size={14} className="text-[#32DDED] shrink-0" />
+          <div className="relative z-10 px-3.5 py-2.5 bg-slate-100 dark:bg-[#050B18]/85 border border-slate-200 dark:border-[#1B2945] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+            <span className="text-[#475569] dark:text-[#8FA3C2] flex items-center gap-2">
+              <HBZIcon name="settings" size={14} className="text-[#0284C7] dark:text-[#35D6E8] shrink-0" />
               <span>DEMO Simulation: Fast-forward epoch phases to test Reveal & Atomic Settlement.</span>
             </span>
             <button
               type="button"
               onClick={advanceSimulationPhase}
-              className="min-h-[38px] px-3.5 py-1.5 bg-[#10182A] hover:bg-[#1A2540] border border-[#32DDED]/35 text-[#32DDED] font-semibold rounded-lg text-[11px] flex items-center gap-1 self-start sm:self-auto transition-colors"
+              className="min-h-[42px] sm:min-h-[38px] px-3.5 py-1.5 bg-sky-50 hover:bg-sky-100 border border-sky-600/35 text-[#0369A1] dark:bg-[#0B1426] dark:hover:bg-[#101B33] dark:border-[#35D6E8]/35 dark:text-[#35D6E8] font-semibold rounded-lg text-[11px] flex items-center gap-1 self-start sm:self-auto transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
             >
               <span>Advance Phase</span>
               <HBZIcon name="chevron-right" size={14} />
@@ -682,27 +674,56 @@ export function PredictionMiningView({
           } rounded-2xl overflow-hidden transition-all duration-300`}
         >
           {/* Segmented Tabs with Luminous Focus Horizon */}
-          <div className="p-1.5 sm:p-2 bg-[#080E1B] border-b border-white/[0.08] grid grid-cols-4 gap-1">
+          <div className="p-1.5 sm:p-2 bg-slate-100 dark:bg-[#050B18] border-b border-slate-200 dark:border-[#1B2945] grid grid-cols-4 gap-1">
             {(
               [
-                { id: 'commit', label: 'Commit', icon: 'lock', accent: '#EC00FF', activeBg: 'bg-[#EC00FF]/15 border-[#EC00FF]/40 text-[#EC00FF] shadow-[0_0_18px_-4px_rgba(236,0,255,0.45)]' },
-                { id: 'add_stake', label: 'Add Stake', icon: 'coins', accent: '#32DDED', activeBg: 'bg-[#32DDED]/15 border-[#32DDED]/40 text-[#32DDED] shadow-[0_0_18px_-4px_rgba(50,221,237,0.45)]' },
-                { id: 'reveal', label: 'Reveal', icon: 'unlock', accent: '#6F85FF', activeBg: 'bg-[#3545FF]/15 border-[#3545FF]/40 text-[#6F85FF] shadow-[0_0_18px_-4px_rgba(53,69,255,0.45)]' },
-                { id: 'settlement', label: 'Settle', icon: 'settlement', accent: '#32DDED', activeBg: 'bg-[#32DDED]/15 border-[#32DDED]/40 text-[#32DDED] shadow-[0_0_18px_-4px_rgba(50,221,237,0.45)]' },
+                {
+                  id: 'commit',
+                  label: 'Commit',
+                  icon: 'lock',
+                  accent: '#E81CFF',
+                  activeBg:
+                    'bg-fuchsia-100/90 border border-fuchsia-300 text-[#A21CAF] dark:bg-[#E81CFF]/15 dark:border-[#E81CFF]/40 dark:text-[#E81CFF] dark:shadow-[0_0_18px_-4px_rgba(232,28,255,0.45)]',
+                },
+                {
+                  id: 'add_stake',
+                  label: 'Add Stake',
+                  icon: 'coins',
+                  accent: '#35D6E8',
+                  activeBg:
+                    'bg-sky-100/90 border border-sky-300 text-[#0369A1] dark:bg-[#35D6E8]/15 dark:border-[#35D6E8]/40 dark:text-[#35D6E8] dark:shadow-[0_0_18px_-4px_rgba(53,214,232,0.45)]',
+                },
+                {
+                  id: 'reveal',
+                  label: 'Reveal',
+                  icon: 'unlock',
+                  accent: '#6F85FF',
+                  activeBg:
+                    'bg-indigo-100/90 border border-indigo-300 text-[#3730A3] dark:bg-[#3545FF]/15 dark:border-[#3545FF]/40 dark:text-[#6F85FF] dark:shadow-[0_0_18px_-4px_rgba(53,69,255,0.45)]',
+                },
+                {
+                  id: 'settlement',
+                  label: 'Settle',
+                  icon: 'settlement',
+                  accent: '#35D6E8',
+                  activeBg:
+                    'bg-sky-100/90 border border-sky-300 text-[#0369A1] dark:bg-[#35D6E8]/15 dark:border-[#35D6E8]/40 dark:text-[#35D6E8] dark:shadow-[0_0_18px_-4px_rgba(53,214,232,0.45)]',
+                },
               ] as const
             ).map((tab) => {
               const active = activeMiningTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  type="button"
                   onClick={() => {
                     setFormError(null);
                     setActiveMiningTab(tab.id);
                   }}
-                  className={`relative py-2 px-1 sm:px-2 min-h-[44px] sm:min-h-[40px] rounded-lg text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 transition-all min-w-0 ${
+                  className={`relative py-2 px-1 sm:px-2 min-h-[44px] sm:min-h-[40px] rounded-lg text-[11px] sm:text-xs font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] min-w-0 ${
                     active
                       ? tab.activeBg
-                      : 'text-[#B8C5D9] hover:text-[#F1F5FF] hover:bg-white/[0.04]'
+                      : 'text-[#475569] hover:text-[#0B1324] hover:bg-white/75 dark:text-[#B8C7DE] dark:hover:text-[#F1F5FF] dark:hover:bg-white/[0.04]'
                   }`}
                 >
                   <HBZIcon name={tab.icon as HBZIconName} size={14} active={active} showAccent={false} />
@@ -731,11 +752,11 @@ export function PredictionMiningView({
             <form onSubmit={handleCommitSubmit} className="p-4 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
                 <div>
-                  <h2 className="font-heading font-semibold text-base sm:text-lg text-[#F1F5FF] flex items-center gap-2">
+                  <h2 className="font-heading font-semibold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
                     <OctagonalMotif size={14} variant="magenta" />
                     <span>Submit Price Prediction</span>
                   </h2>
-                  <p className="text-[11px] text-[#B8C5D9] mt-0.5 flex flex-wrap items-center gap-1">
+                  <p className="text-[11px] text-[#334155] dark:text-[#B8C5D9] mt-0.5 flex flex-wrap items-center gap-1">
                     <span>Target ETH/USD settlement price and lock</span>
                     <HBZWithLogo size="2xs" />
                     <span>stake inside Epoch #{currentEpoch.toString()}</span>
@@ -752,10 +773,10 @@ export function PredictionMiningView({
                 className={`dapp-well rounded-xl p-3.5 sm:p-4 space-y-3 transition-all ${
                   commitPriceInvalid
                     ? 'border-[#FB7185]/55'
-                    : 'focus-within:border-[#EC00FF]/60 focus-within:shadow-[0_0_24px_-12px_rgba(236,0,255,0.45)]'
+                    : 'focus-within:border-[#E81CFF]/60 focus-within:shadow-[0_0_24px_-12px_rgba(232,28,255,0.45)]'
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-[#B8C5D9]">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-[#334155] dark:text-[#B8C5D9]">
                   <span className="font-medium">Target ETH / USD Price</span>
                   <div className="flex flex-wrap items-center gap-2 font-mono-num text-[11px]">
                     {spotUsd !== null && (
@@ -763,33 +784,33 @@ export function PredictionMiningView({
                         type="button"
                         disabled={epochPhase !== 'COMMIT_PHASE'}
                         onClick={() => setPredictedPriceInput(spotUsd.toFixed(2))}
-                        className="text-[#32DDED] hover:underline disabled:text-[#8D9BB3] disabled:no-underline"
+                        className="text-[#0369A1] dark:text-[#35D6E8] hover:underline disabled:text-slate-400 dark:disabled:text-[#8D9BB3] disabled:no-underline"
                       >
                         Spot ${spotUsd.toFixed(2)}
                       </button>
                     )}
                     {chainlinkUsd !== null && (
                       <>
-                        {spotUsd !== null && <span className="text-white/20" aria-hidden="true">·</span>}
+                        {spotUsd !== null && <span className="text-slate-400 dark:text-white/20" aria-hidden="true">·</span>}
                         <button
                           type="button"
                           disabled={epochPhase !== 'COMMIT_PHASE'}
                           onClick={() => setPredictedPriceInput(chainlinkUsd.toFixed(2))}
-                          className="text-[#6F85FF] hover:underline disabled:text-[#8D9BB3] disabled:no-underline"
+                          className="text-[#4338CA] dark:text-[#6F85FF] hover:underline disabled:text-slate-400 dark:disabled:text-[#8D9BB3] disabled:no-underline"
                         >
                           Chainlink ${chainlinkUsd.toFixed(2)}
                         </button>
                       </>
                     )}
                     {spotUsd === null && chainlinkUsd === null && (
-                      <span className="text-[#8D9BB3]">Reference Feed Unavailable</span>
+                      <span className="text-[#475569] dark:text-[#8D9BB3]">Reference Feed Unavailable</span>
                     )}
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2.5">
                   <div className="flex items-baseline gap-1.5 flex-1 min-w-0">
-                    <span className="text-lg sm:text-2xl font-mono-num font-bold text-[#8D9BB3] select-none">$</span>
+                    <span className="text-lg sm:text-2xl font-mono-num font-bold text-[#475569] dark:text-[#8D9BB3] select-none">$</span>
                     <input
                       type="number"
                       step="0.01"
@@ -802,11 +823,11 @@ export function PredictionMiningView({
                         setPredictedPriceInput(e.target.value);
                       }}
                       disabled={epochPhase !== 'COMMIT_PHASE'}
-                      className="w-full min-w-0 bg-transparent text-2xl sm:text-3xl tracking-tight font-mono-num font-bold text-[#F1F5FF] focus:outline-none disabled:opacity-50"
+                      className="w-full min-w-0 bg-transparent text-2xl sm:text-3xl tracking-tight font-mono-num font-bold text-[#0B1324] dark:text-[#F1F5FF] focus:outline-none disabled:opacity-50"
                       placeholder="3245.50"
                     />
                   </div>
-                  <div className="px-3 py-1.5 rounded-lg bg-[#10182A] border border-white/10 text-xs font-mono-num font-semibold text-[#F1F5FF] shrink-0">
+                  <div className="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-mono-num font-semibold text-[#0B1324] dark:bg-[#10182A] dark:border-white/10 dark:text-[#F1F5FF] shrink-0">
                     USD
                   </div>
                 </div>
@@ -814,15 +835,15 @@ export function PredictionMiningView({
                 {/* Live Inline BPS & Corridor Eligibility Feedback */}
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-num">
                   {commitPriceInvalid ? (
-                    <span className="text-[#FB7185]">Enter a positive ETH/USD price above $0.00.</span>
+                    <span className="text-[#BE123C] dark:text-[#FB7185]">Enter a positive ETH/USD price above $0.00.</span>
                   ) : commitBpsDiff !== null ? (
-                    <span className={commitWithinBand ? 'text-[#34D399]' : 'text-[#FBBF24]'}>
+                    <span className={commitWithinBand ? 'text-[#047857] dark:text-[#34D399]' : 'text-[#B45309] dark:text-[#FBBF24]'}>
                       {commitBpsDiff >= 0 ? '+' : ''}
                       {commitBpsDiff} BPS vs {chainlinkUsd !== null ? 'Chainlink' : 'Spot'} ·{' '}
                       {commitWithinBand ? 'Within ±2.00% Corridor' : 'Outside ±2% (Fairness Share)'}
                     </span>
                   ) : (
-                    <span className="text-[#8D9BB3]">Sealed off-chain until Reveal Phase</span>
+                    <span className="text-[#475569] dark:text-[#8D9BB3]">Sealed off-chain until Reveal Phase</span>
                   )}
                 </div>
 
@@ -839,7 +860,7 @@ export function PredictionMiningView({
                       type="button"
                       disabled={epochPhase !== 'COMMIT_PHASE'}
                       onClick={() => handleApplySpotDelta(chip.delta)}
-                      className="min-h-[38px] px-3 py-1 rounded-md bg-[#10182A] hover:bg-[#1B2740] border border-white/[0.08] text-[11px] font-mono-num text-[#B8C5D9] hover:text-[#F1F5FF] transition-colors disabled:opacity-40"
+                      className="min-h-[38px] px-3 py-1 rounded-md bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-mono-num text-[#334155] hover:text-[#0B1324] dark:bg-[#10182A] dark:hover:bg-[#1B2740] dark:border-white/[0.08] dark:text-[#B8C5D9] dark:hover:text-[#F1F5FF] transition-colors disabled:opacity-40"
                     >
                       {chip.label}
                     </button>
@@ -852,10 +873,10 @@ export function PredictionMiningView({
                 className={`dapp-well rounded-xl p-3.5 sm:p-4 space-y-3 transition-all ${
                   commitStakeOutOfBounds || commitStakeExceedsBalance
                     ? 'border-[#FB7185]/55'
-                    : 'focus-within:border-[#EC00FF]/60 focus-within:shadow-[0_0_24px_-12px_rgba(236,0,255,0.45)]'
+                    : 'focus-within:border-[#E81CFF]/60 focus-within:shadow-[0_0_24px_-12px_rgba(232,28,255,0.45)]'
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-[#B8C5D9]">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-[#334155] dark:text-[#B8C5D9]">
                   <span className="font-medium inline-flex items-center gap-1">
                     <span>Stake Weight (1K – 50K</span>
                     <HBZWithLogo size="2xs" energized />
@@ -863,7 +884,7 @@ export function PredictionMiningView({
                   </span>
                   <span className="font-mono-num text-[11px] inline-flex items-center gap-1">
                     <span>Balance:</span>
-                    <span className="text-[#F1F5FF] font-semibold">{hbzBalance}</span>
+                    <span className="text-[#0B1324] dark:text-[#F1F5FF] font-semibold">{hbzBalance}</span>
                     <HBZWithLogo size="2xs" energized />
                   </span>
                 </div>
@@ -881,16 +902,16 @@ export function PredictionMiningView({
                       setStakeInput(e.target.value);
                     }}
                     disabled={epochPhase !== 'COMMIT_PHASE'}
-                    className="w-full min-w-0 bg-transparent text-2xl sm:text-3xl tracking-tight font-mono-num font-bold text-[#F1F5FF] focus:outline-none disabled:opacity-50"
+                    className="w-full min-w-0 bg-transparent text-2xl sm:text-3xl tracking-tight font-mono-num font-bold text-[#0B1324] dark:text-[#F1F5FF] focus:outline-none disabled:opacity-50"
                     placeholder="5000"
                   />
-                  <div className="flex items-center px-2.5 py-1.5 rounded-lg bg-[#10182A] border border-white/10 text-xs font-semibold text-[#F1F5FF] shrink-0">
-                    <HBZWithLogo size="xs" energized textClassName="font-semibold text-[#32DDED]" />
+                  <div className="flex items-center px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-semibold text-[#0B1324] dark:bg-[#10182A] dark:border-white/10 dark:text-[#F1F5FF] shrink-0">
+                    <HBZWithLogo size="xs" energized textClassName="font-semibold text-[#0369A1] dark:text-[#35D6E8]" />
                   </div>
                 </div>
 
                 {(commitStakeOutOfBounds || commitStakeExceedsBalance) && (
-                  <div className="text-[11px] font-mono-num text-[#FB7185]">
+                  <div className="text-[11px] font-mono-num text-[#BE123C] dark:text-[#FB7185]">
                     {commitStakeOutOfBounds
                       ? 'Stake must stay within 1,000 – 50,000 HBZ.'
                       : `Exceeds available wallet balance (${hbzBalance} HBZ).`}
@@ -898,13 +919,13 @@ export function PredictionMiningView({
                 )}
 
                 <div className="space-y-1.5 pt-0.5">
-                  <div className="h-1.5 rounded-full bg-[#060A14] border border-white/[0.06] overflow-hidden">
+                  <div className="h-1.5 rounded-full bg-slate-200 dark:bg-[#060A14] border border-slate-300 dark:border-white/[0.06] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#EC00FF] via-[#3545FF] to-[#32DDED] transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-[#E81CFF] via-[#3545FF] to-[#35D6E8] transition-all duration-300"
                       style={{ width: `${stakeCapPct}%` }}
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[9px] font-mono-num text-[#8D9BB3] px-0.5">
+                  <div className="flex items-center justify-between text-[9px] font-mono-num text-[#475569] dark:text-[#8D9BB3] px-0.5">
                     <span>1K MIN</span>
                     <span>15K</span>
                     <span>35K</span>
@@ -928,15 +949,15 @@ export function PredictionMiningView({
                           }}
                           className={`min-h-[38px] px-3 py-1 rounded-md border text-[11px] font-mono-num transition-colors disabled:opacity-40 ${
                             stakeInput === preset.val
-                              ? 'bg-[#EC00FF]/15 border-[#EC00FF]/45 text-[#EC00FF] font-semibold'
-                              : 'bg-[#10182A] hover:bg-[#1B2740] border-white/[0.08] text-[#B8C5D9] hover:text-[#F1F5FF]'
+                              ? 'bg-fuchsia-100 border-fuchsia-400 text-[#A21CAF] dark:bg-[#E81CFF]/15 dark:border-[#E81CFF]/45 dark:text-[#E81CFF] font-semibold'
+                              : 'bg-white hover:bg-slate-100 border-slate-300 text-[#334155] hover:text-[#0B1324] dark:bg-[#10182A] dark:hover:bg-[#1B2740] dark:border-white/[0.08] dark:text-[#B8C5D9] dark:hover:text-[#F1F5FF]'
                           }`}
                         >
                           {preset.label}
                         </button>
                       ))}
                     </div>
-                    <span className="text-[10px] font-mono-num text-[#8D9BB3] hidden sm:inline">
+                    <span className="text-[10px] font-mono-num text-[#475569] dark:text-[#8D9BB3] hidden sm:inline">
                       {Math.round(stakeCapPct)}% cap
                     </span>
                   </div>
@@ -944,27 +965,27 @@ export function PredictionMiningView({
               </div>
 
               {/* Security Intelligence Matrix (Hairline 2x2 Grid) */}
-              <div className="rounded-xl border border-white/[0.08] bg-[#060B16]/75 overflow-hidden text-xs">
-                <div className="px-3.5 py-2 border-b border-white/[0.07] flex items-center justify-between text-[10px] font-mono-num uppercase tracking-wider text-[#8D9BB3]">
+              <div className="rounded-xl border border-slate-200 dark:border-[#1B2945] bg-white dark:bg-[#050B18]/80 overflow-hidden text-xs">
+                <div className="px-3.5 py-2 border-b border-slate-200 dark:border-[#1B2945] flex items-center justify-between text-[10px] font-mono-num uppercase tracking-wider text-[#475569] dark:text-[#8FA3C2]">
                   <span>Security Intelligence</span>
-                  <span className="text-[#32DDED]">Deterministic Guards</span>
+                  <span className="text-[#0369A1] dark:text-[#35D6E8]">Deterministic Guards</span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 border-white/[0.07]">
-                  <div className="p-3 sm:border-r sm:border-b border-white/[0.07] flex sm:flex-col justify-between gap-1">
-                    <span className="text-[11px] text-[#8D9BB3]">Accuracy Band</span>
-                    <span className="font-mono-num font-semibold text-[#34D399]">±2.00% (200 BPS)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 border-slate-200 dark:border-[#1B2945]">
+                  <div className="p-3 sm:border-r sm:border-b border-slate-200 dark:border-[#1B2945] flex sm:flex-col justify-between gap-1">
+                    <span className="text-[11px] text-[#475569] dark:text-[#8FA3C2]">Accuracy Band</span>
+                    <span className="font-mono-num font-semibold text-[#047857] dark:text-[#34D399]">±2.00% (200 BPS)</span>
                   </div>
-                  <div className="p-3 sm:border-b border-white/[0.07] flex sm:flex-col justify-between gap-1">
-                    <span className="text-[11px] text-[#8D9BB3]">Principal Safety</span>
-                    <span className="font-mono-num font-semibold text-[#34D399]">0% Slash (100% Returnable)</span>
+                  <div className="p-3 sm:border-b border-slate-200 dark:border-[#1B2945] flex sm:flex-col justify-between gap-1">
+                    <span className="text-[11px] text-[#475569] dark:text-[#8FA3C2]">Principal Safety</span>
+                    <span className="font-mono-num font-semibold text-[#047857] dark:text-[#34D399]">0% Slash (100% Returnable)</span>
                   </div>
-                  <div className="p-3 sm:border-r border-white/[0.07] flex sm:flex-col justify-between gap-1">
-                    <span className="text-[11px] text-[#8D9BB3]">Non-Reveal Penalty</span>
-                    <span className="font-mono-num font-semibold text-[#FB7185]">10% Burned (1,000 BPS)</span>
+                  <div className="p-3 sm:border-r border-slate-200 dark:border-[#1B2945] flex sm:flex-col justify-between gap-1">
+                    <span className="text-[11px] text-[#475569] dark:text-[#8FA3C2]">Non-Reveal Penalty</span>
+                    <span className="font-mono-num font-semibold text-[#BE123C] dark:text-[#FB7185]">10% Burned (1,000 BPS)</span>
                   </div>
                   <div className="p-3 flex sm:flex-col justify-between gap-1">
-                    <span className="text-[11px] text-[#8D9BB3]">Secret Salt Storage</span>
-                    <span className="font-mono-num font-semibold text-[#32DDED]">Local Browser Vault Only</span>
+                    <span className="text-[11px] text-[#475569] dark:text-[#8FA3C2]">Secret Salt Storage</span>
+                    <span className="font-mono-num font-semibold text-[#0369A1] dark:text-[#35D6E8]">Local Browser Vault Only</span>
                   </div>
                 </div>
               </div>
@@ -974,7 +995,7 @@ export function PredictionMiningView({
                 <button
                   type="button"
                   onClick={openConnectModal}
-                  className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#32DDED] to-[#34D399] hover:brightness-110 text-[#050914] font-heading font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
+                  className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#059669] dark:from-[#35D6E8] dark:to-[#34D399] hover:brightness-110 text-white dark:text-[#050B18] font-heading font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                 >
                   <HBZIcon name="wallet" size={16} />
                   <span>Connect Wallet to Commit</span>
@@ -990,20 +1011,20 @@ export function PredictionMiningView({
                     commitStakeOutOfBounds ||
                     commitStakeExceedsBalance
                   }
-                  className={`w-full min-h-[48px] py-3.5 px-4 rounded-xl font-heading font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+                  className={`w-full min-h-[48px] py-3.5 px-4 rounded-xl font-heading font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] ${
                     userMinerData?.committed
-                      ? 'bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30 cursor-default'
+                      ? 'bg-emerald-100 dark:bg-[#34D399]/15 text-[#047857] dark:text-[#34D399] border border-emerald-300 dark:border-[#34D399]/30 cursor-default'
                       : isTxPending
-                      ? 'bg-[#32DDED]/25 text-[#32DDED] border border-[#32DDED]/40 cursor-wait'
+                      ? 'bg-sky-100 dark:bg-[#35D6E8]/20 text-[#0369A1] dark:text-[#35D6E8] border border-sky-300 dark:border-[#35D6E8]/40 cursor-wait'
                       : epochPhase !== 'COMMIT_PHASE' ||
                         commitPriceInvalid ||
                         commitStakeOutOfBounds ||
                         commitStakeExceedsBalance
-                      ? 'bg-white/5 text-[#8D9BB3] border border-white/[0.06] cursor-not-allowed'
-                      : 'bg-gradient-to-r from-[#EC00FF] to-[#BD00CC] hover:brightness-110 text-white shadow-[0_8px_28px_-10px_rgba(236,0,255,0.7)]'
+                      ? 'bg-slate-200 dark:bg-white/5 text-slate-500 dark:text-[#8FA3C2] border border-slate-300 dark:border-[#1B2945] cursor-not-allowed'
+                      : 'bg-gradient-to-r from-[#C026D3] to-[#A21CAF] dark:from-[#E81CFF] dark:to-[#BD00CC] hover:brightness-110 text-white shadow-[0_8px_28px_-10px_rgba(232,28,255,0.65)]'
                   }`}
                 >
-                  <HBZIcon name="lock" size={16} />
+                  {isTxPending ? <HBZIcon name="loader" size={16} spin /> : <HBZIcon name="lock" size={16} />}
                   <span className="inline-flex items-center gap-1.5">
                     {userMinerData?.committed ? (
                       'Committed for This Epoch'
@@ -1030,21 +1051,21 @@ export function PredictionMiningView({
           {activeMiningTab === 'add_stake' && (
             <form onSubmit={handleAddStakeSubmit} className="p-4 sm:p-6 space-y-4">
               <div>
-                <h2 className="font-heading font-semibold text-base sm:text-lg text-[#F1F5FF] flex items-center gap-2">
+                <h2 className="font-heading font-semibold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
                   <OctagonalMotif size={14} variant="cyan" />
                   <span>Increase Epoch Stake</span>
                 </h2>
-                <p className="text-xs text-[#B8C5D9] mt-0.5">
+                <p className="text-xs text-[#334155] dark:text-[#B8C7DE] mt-0.5">
                   Add weight to your existing commitment without modifying your predicted price hash.
                 </p>
               </div>
 
-              <div className="dapp-well rounded-xl p-3.5 sm:p-4 space-y-2.5 focus-within:border-[#32DDED]/60 transition-colors">
-                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-[#B8C5D9]">
+              <div className="dapp-well rounded-xl p-3.5 sm:p-4 space-y-2.5 focus-within:border-[#35D6E8]/60 transition-colors">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs text-[#334155] dark:text-[#B8C7DE]">
                   <span>Additional Stake Amount</span>
                   <span className="font-mono-num inline-flex items-center gap-1">
                     <span>Current:</span>
-                    <span className="text-[#F1F5FF] font-semibold">
+                    <span className="text-[#0B1324] dark:text-[#F1F5FF] font-semibold">
                       {userMinerData?.committed
                         ? (Number(userMinerData.stake) / 1e18).toLocaleString()
                         : '0'}
@@ -1062,15 +1083,15 @@ export function PredictionMiningView({
                     value={additionalStakeInput}
                     onChange={(e) => setAdditionalStakeInput(e.target.value)}
                     disabled={epochPhase !== 'COMMIT_PHASE' || !userMinerData?.committed || isTxPending}
-                    className="w-full min-w-0 bg-transparent text-2xl sm:text-3xl tracking-tight font-mono-num font-bold text-[#F1F5FF] focus:outline-none disabled:opacity-50"
+                    className="w-full min-w-0 bg-transparent text-2xl sm:text-3xl tracking-tight font-mono-num font-bold text-[#0B1324] dark:text-[#F1F5FF] focus:outline-none disabled:opacity-50"
                     placeholder="5000"
                   />
-                  <div className="flex items-center px-2.5 py-1.5 rounded-lg bg-[#10182A] border border-white/10 text-xs font-semibold text-[#F1F5FF] shrink-0">
-                    <HBZWithLogo size="xs" energized textClassName="font-semibold text-[#32DDED]" />
+                  <div className="flex items-center px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-semibold text-[#0B1324] dark:bg-[#0B1426] dark:border-[#1B2945] dark:text-[#F1F5FF] shrink-0">
+                    <HBZWithLogo size="xs" energized textClassName="font-semibold text-[#0369A1] dark:text-[#35D6E8]" />
                   </div>
                 </div>
 
-                <div className="flex justify-between text-[11px] font-mono-num text-[#8D9BB3] pt-1">
+                <div className="flex justify-between text-[11px] font-mono-num text-[#475569] dark:text-[#8FA3C2] pt-1">
                   <span className="inline-flex items-center gap-1">
                     <span>Max Combined Stake: 50,000</span>
                     <HBZWithLogo size="2xs" energized />
@@ -1081,9 +1102,9 @@ export function PredictionMiningView({
               <button
                 type="submit"
                 disabled={epochPhase !== 'COMMIT_PHASE' || !userMinerData?.committed || isTxPending}
-                className="w-full min-h-[48px] py-3.5 px-4 bg-gradient-to-r from-[#32DDED] to-[#34D399] hover:brightness-110 disabled:bg-white/5 disabled:from-transparent disabled:to-transparent disabled:text-[#8D9BB3] disabled:cursor-not-allowed text-[#050914] font-heading font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-all"
+                className="w-full min-h-[48px] py-3.5 px-4 bg-gradient-to-r from-[#0284C7] to-[#059669] dark:from-[#35D6E8] dark:to-[#34D399] hover:brightness-110 disabled:bg-slate-200 dark:disabled:bg-white/5 disabled:from-transparent disabled:to-transparent disabled:text-slate-500 dark:disabled:text-[#8FA3C2] disabled:border disabled:border-slate-300 dark:disabled:border-[#1B2945] disabled:cursor-not-allowed text-white dark:text-[#050B18] font-heading font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] shadow-md"
               >
-                <HBZIcon name="coins" size={16} />
+                {isTxPending ? <HBZIcon name="loader" size={16} spin /> : <HBZIcon name="coins" size={16} />}
                 <span>
                   {isTxPending
                     ? 'Transaction Pending...'
@@ -1100,11 +1121,11 @@ export function PredictionMiningView({
             <form onSubmit={handleRevealSubmit} className="p-4 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="font-heading font-semibold text-base sm:text-lg text-[#F1F5FF] flex items-center gap-2">
+                  <h2 className="font-heading font-semibold text-base sm:text-lg text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
                     <OctagonalMotif size={14} variant="cobalt" />
                     <span>Reveal Secret Prediction</span>
                   </h2>
-                  <p className="text-xs text-[#8D9BB3] mt-0.5">
+                  <p className="text-xs text-[#475569] dark:text-[#8D9BB3] mt-0.5">
                     Submit your clear ETH/USD prediction and 32-byte salt during Phase 2.
                   </p>
                 </div>
@@ -1115,7 +1136,7 @@ export function PredictionMiningView({
               </div>
 
               {userMinerData?.revealed ? (
-                <div className="p-3.5 bg-[#34D399]/10 border border-[#34D399]/30 rounded-xl flex items-center gap-3 text-xs text-[#34D399]">
+                <div className="p-3.5 bg-emerald-50 dark:bg-[#34D399]/10 border border-emerald-300 dark:border-[#34D399]/30 rounded-xl flex items-center gap-3 text-xs text-[#047857] dark:text-[#34D399]">
                   <HBZIcon name="check-circle" size={20} />
                   <div>
                     <strong className="block font-semibold">Prediction Revealed On-Chain</strong>
@@ -1125,32 +1146,32 @@ export function PredictionMiningView({
               ) : localCommitment ? (
                 <div className="p-3.5 dapp-well rounded-xl text-xs space-y-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[#34D399] font-semibold flex items-center gap-1.5">
+                    <span className="text-[#047857] dark:text-[#34D399] font-semibold flex items-center gap-1.5">
                       <HBZIcon name="check-circle" size={14} />
                       Auto-loaded from Local Vault
                     </span>
                     <button
                       type="button"
                       onClick={onOpenVault}
-                      className="text-[11px] text-[#32DDED] hover:underline min-h-[28px] px-1"
+                      className="text-[11px] text-[#0369A1] dark:text-[#35D6E8] hover:underline min-h-[28px] px-1"
                     >
                       Open Vault
                     </button>
                   </div>
-                  <div className="text-[#8D9BB3]">
+                  <div className="text-[#475569] dark:text-[#8D9BB3]">
                     Committed Price:{' '}
-                    <span className="text-[#F1F5FF] font-mono-num font-semibold">
+                    <span className="text-[#0B1324] dark:text-[#F1F5FF] font-mono-num font-semibold">
                       ${localCommitment.predictedPriceUsd} USD
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="p-3.5 dapp-well border-[#FBBF24]/30 rounded-xl text-xs text-[#FBBF24] flex flex-wrap items-center justify-between gap-2">
+                <div className="p-3.5 dapp-well border-amber-300 dark:border-[#FBBF24]/30 rounded-xl text-xs text-[#B45309] dark:text-[#FBBF24] flex flex-wrap items-center justify-between gap-2">
                   <span>No local salt found for Epoch #{currentEpoch.toString()}.</span>
                   <button
                     type="button"
                     onClick={onOpenVault}
-                    className="underline text-[#F1F5FF] hover:text-[#32DDED] min-h-[28px] px-1"
+                    className="underline text-[#0B1324] dark:text-[#F1F5FF] hover:text-[#0369A1] dark:hover:text-[#35D6E8] min-h-[28px] px-1"
                   >
                     Restore Backup
                   </button>
@@ -1159,7 +1180,7 @@ export function PredictionMiningView({
 
               <div className="space-y-3">
                 <div className="quantum-input-field rounded-xl p-3.5">
-                  <label className="block text-[11px] text-[#8D9BB3] mb-1">
+                  <label className="block text-[11px] text-[#475569] dark:text-[#8D9BB3] mb-1">
                     Predicted Price (USD)
                   </label>
                   <input
@@ -1168,13 +1189,13 @@ export function PredictionMiningView({
                     value={manualPriceInput}
                     onChange={(e) => setManualPriceInput(e.target.value)}
                     disabled={epochPhase !== 'REVEAL_PHASE' || userMinerData?.revealed || isTxPending}
-                    className="w-full bg-transparent text-xl font-mono-num font-bold text-[#F1F5FF] focus:outline-none disabled:opacity-50"
+                    className="w-full bg-transparent text-xl font-mono-num font-bold text-[#0B1324] dark:text-[#F1F5FF] focus:outline-none disabled:opacity-50"
                     placeholder="2750.00"
                   />
                 </div>
 
                 <div className="quantum-input-field rounded-xl p-3.5">
-                  <label className="block text-[11px] text-[#8D9BB3] mb-1">
+                  <label className="block text-[11px] text-[#475569] dark:text-[#8D9BB3] mb-1">
                     Secret 32-Byte Salt (0x...)
                   </label>
                   <input
@@ -1183,7 +1204,7 @@ export function PredictionMiningView({
                     value={manualSaltInput}
                     onChange={(e) => setManualSaltInput(e.target.value)}
                     disabled={epochPhase !== 'REVEAL_PHASE' || userMinerData?.revealed || isTxPending}
-                    className="w-full bg-transparent text-xs font-mono-num text-[#F1F5FF] focus:outline-none disabled:opacity-50"
+                    className="w-full bg-transparent text-xs font-mono-num text-[#0B1324] dark:text-[#F1F5FF] focus:outline-none disabled:opacity-50"
                     placeholder="0x..."
                   />
                 </div>
@@ -1191,18 +1212,18 @@ export function PredictionMiningView({
 
               {/* Live Cryptographic Hash Parity Verification */}
               {revealHashParity && !userMinerData?.revealed && (
-                <div className="p-3 rounded-xl border border-white/[0.08] bg-[#050914]/75 text-[11px] space-y-1">
+                <div className="p-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#050914]/75 text-[11px] space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#8D9BB3]">Commitment Hash Parity Check</span>
+                    <span className="text-[#475569] dark:text-[#8D9BB3]">Commitment Hash Parity Check</span>
                     {revealHashParity.matches === true ? (
                       <QuantumStatusIndicator kind="ON-CHAIN" label="HASH MATCH VERIFIED" />
                     ) : revealHashParity.matches === false ? (
                       <QuantumStatusIndicator kind="SLASHED" label="HASH MISMATCH" />
                     ) : (
-                      <span className="font-mono-num text-[#32DDED]">HASH COMPUTED</span>
+                      <span className="font-mono-num text-[#35D6E8]">HASH COMPUTED</span>
                     )}
                   </div>
-                  <div className="font-mono-num text-[10px] text-[#8D9BB3] truncate">
+                  <div className="font-mono-num text-[10px] text-[#475569] dark:text-[#8D9BB3] truncate">
                     {revealHashParity.computed}
                   </div>
                 </div>
@@ -1211,9 +1232,9 @@ export function PredictionMiningView({
               <button
                 type="submit"
                 disabled={epochPhase !== 'REVEAL_PHASE' || userMinerData?.revealed || isTxPending}
-                className="w-full min-h-[48px] py-3.5 px-4 bg-gradient-to-r from-[#3545FF] to-[#6F85FF] hover:brightness-110 shadow-[0_8px_28px_-10px_rgba(53,69,255,0.7)] disabled:bg-white/5 disabled:text-[#8D9BB3] disabled:cursor-not-allowed disabled:shadow-none text-[#F1F5FF] font-heading font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-all"
+                className="w-full min-h-[48px] py-3.5 px-4 bg-gradient-to-r from-[#3545FF] to-[#6F85FF] hover:brightness-110 shadow-[0_8px_28px_-10px_rgba(53,69,255,0.7)] disabled:bg-slate-200 dark:disabled:bg-white/5 disabled:from-transparent disabled:to-transparent disabled:text-slate-500 dark:disabled:text-[#8FA3C2] disabled:border disabled:border-slate-300 dark:disabled:border-[#1B2945] disabled:cursor-not-allowed disabled:shadow-none text-white font-heading font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
               >
-                <HBZIcon name="unlock" size={16} />
+                {isTxPending ? <HBZIcon name="loader" size={16} spin /> : <HBZIcon name="unlock" size={16} />}
                 <span>
                   {userMinerData?.revealed
                     ? 'Already Revealed'
@@ -1230,9 +1251,9 @@ export function PredictionMiningView({
           {/* TAB 4: ATOMIC ORACLE SETTLEMENT & FAILSAFE */}
           {activeMiningTab === 'settlement' && (
             <div className="p-4 sm:p-6 space-y-4">
-              <div className="p-4 rounded-xl border border-white/[0.08] bg-[#060B16]/70 space-y-3">
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#060B16]/70 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-heading font-semibold text-sm text-[#F1F5FF] flex items-center gap-2">
+                  <span className="font-heading font-semibold text-sm text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
                     <OctagonalMotif size={14} variant="cyan" />
                     <HBZIcon name="settlement" size={16} className="text-[#34D399]" />
                     <span>Atomic Oracle Snapshot &amp; Settlement</span>
@@ -1252,20 +1273,20 @@ export function PredictionMiningView({
                     }
                   />
                 </div>
-                <p className="text-xs text-[#B8C5D9] leading-relaxed">
-                  Calling <code className="text-[#32DDED]">settleQuantumEpoch()</code> executes Base Sequencer verification, captures the First Valid Chainlink round (<code>updatedAt &gt;= endTime</code> within 1h), burns 10% on non-reveals, allocates Top 10 + Fairness, and pays <strong className="text-[#34D399]">2% Keeper Reward</strong>.
+                <p className="text-xs text-[#334155] dark:text-[#B8C5D9] leading-relaxed">
+                  Calling <code className="text-[#0369A1] dark:text-[#35D6E8]">settleQuantumEpoch()</code> executes Base Sequencer verification, captures the First Valid Chainlink round (<code>updatedAt &gt;= endTime</code> within 1h), burns 10% on non-reveals, allocates Top 10 + Fairness, and pays <strong className="text-[#047857] dark:text-[#34D399]">2% Keeper Reward</strong>.
                 </p>
 
-                <div className="p-3 rounded-lg bg-[#0A101D] border border-white/[0.06] text-[11px] space-y-1.5 text-[#B8C5D9]">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#0A101D] border border-slate-200 dark:border-white/[0.06] text-[11px] space-y-1.5 text-[#334155] dark:text-[#B8C5D9]">
                   <div className="flex flex-wrap justify-between gap-1">
                     <span>On-Chain Sequencer Check (<code>isSequencerReady()</code>):</span>
                     <span
                       className={`font-mono-num font-semibold ${
                         sequencerReadyOnChain === true || chainlinkData?.sequencerGracePassed
-                          ? 'text-[#34D399]'
+                          ? 'text-[#047857] dark:text-[#34D399]'
                           : sequencerReadyOnChain === false || chainlinkData?.sequencerUp === false
-                          ? 'text-[#FB7185]'
-                          : 'text-[#FBBF24]'
+                          ? 'text-[#BE123C] dark:text-[#FB7185]'
+                          : 'text-[#B45309] dark:text-[#FBBF24]'
                       }`}
                     >
                       {sequencerReadyOnChain === true
@@ -1290,10 +1311,10 @@ export function PredictionMiningView({
                       <span
                         className={`font-mono-num font-semibold ${
                           epochSnapshotPreview.status === 0
-                            ? 'text-[#34D399]'
+                            ? 'text-[#047857] dark:text-[#34D399]'
                             : epochSnapshotPreview.status === 1
-                            ? 'text-[#FBBF24]'
-                            : 'text-[#8D9BB3]'
+                            ? 'text-[#B45309] dark:text-[#FBBF24]'
+                            : 'text-[#475569] dark:text-[#8D9BB3]'
                         }`}
                       >
                         {epochSnapshotPreview.status === 0
@@ -1307,7 +1328,7 @@ export function PredictionMiningView({
 
                   <div className="flex flex-wrap justify-between gap-1">
                     <span>Keeper Incentive (KEEPER_REWARD_BPS):</span>
-                    <span className="text-[#34D399] font-mono-num font-semibold">2.00% (200 BPS)</span>
+                    <span className="text-[#047857] dark:text-[#34D399] font-mono-num font-semibold">2.00% (200 BPS)</span>
                   </div>
                 </div>
 
@@ -1316,14 +1337,14 @@ export function PredictionMiningView({
                   <button
                     type="button"
                     onClick={() => setShowHintInput((v) => !v)}
-                    className="text-[11px] font-mono-num text-[#32DDED] hover:underline flex items-center gap-1"
+                    className="text-[11px] font-mono-num text-[#0369A1] dark:text-[#35D6E8] hover:underline flex items-center gap-1"
                   >
                     <HBZIcon name="settings" size={12} />
                     <span>{showHintInput ? 'Hide uint80 Hint Round ID' : 'Advanced: Supply O(1) Hint Round ID (uint80)'}</span>
                   </button>
                   {showHintInput && (
-                    <div className="p-2.5 rounded-lg bg-[#0A101D] border border-[#32DDED]/25 space-y-1.5">
-                      <label className="block text-[10px] text-[#8D9BB3] font-mono-num">
+                    <div className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#0A101D] border border-sky-300 dark:border-[#35D6E8]/25 space-y-1.5">
+                      <label className="block text-[10px] text-[#475569] dark:text-[#8D9BB3] font-mono-num">
                         Optional Chainlink Proxy Round ID (for &gt;100 rounds lookback via WithHint)
                       </label>
                       <input
@@ -1331,18 +1352,19 @@ export function PredictionMiningView({
                         value={hintRoundInput}
                         onChange={(e) => setHintRoundInput(e.target.value)}
                         placeholder="e.g. 18446744073709556815"
-                        className="quantum-input-field w-full px-3 py-1.5 rounded-md text-xs font-mono-num text-[#F1F5FF]"
+                        className="quantum-input-field w-full px-3 py-1.5 rounded-md text-xs font-mono-num text-[#0B1324] dark:text-[#F1F5FF]"
                       />
                     </div>
                   )}
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => settleQuantumEpoch(parsedHintRoundId)}
                   disabled={epochPhase !== 'READY_FOR_SETTLEMENT' || isTxPending}
-                  className="w-full min-h-[46px] py-3 px-4 bg-gradient-to-r from-[#32DDED] to-[#34D399] hover:brightness-110 shadow-[0_8px_28px_-10px_rgba(50,221,237,0.7)] disabled:bg-white/5 disabled:from-transparent disabled:to-transparent disabled:text-[#8D9BB3] disabled:cursor-not-allowed disabled:shadow-none text-[#050914] font-heading font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-all"
+                  className="w-full min-h-[46px] py-3 px-4 bg-gradient-to-r from-[#0284C7] to-[#059669] dark:from-[#35D6E8] dark:to-[#34D399] hover:brightness-110 shadow-[0_8px_28px_-10px_rgba(53,214,232,0.7)] disabled:bg-slate-200 dark:disabled:bg-white/5 disabled:from-transparent disabled:to-transparent disabled:text-slate-500 dark:disabled:text-[#8FA3C2] disabled:border disabled:border-slate-300 dark:disabled:border-[#1B2945] disabled:cursor-not-allowed disabled:shadow-none text-white dark:text-[#050B18] font-heading font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                 >
-                  <HBZIcon name="settlement" size={14} showAccent={false} />
+                  {isTxPending ? <HBZIcon name="loader" size={15} spin /> : <HBZIcon name="settlement" size={14} showAccent={false} />}
                   <span>
                     {isTxPending
                       ? 'Transaction Pending...'
@@ -1357,9 +1379,9 @@ export function PredictionMiningView({
                 </button>
               </div>
 
-              <div className="p-4 rounded-xl border border-[#FBBF24]/25 bg-[#060B16]/70 space-y-3">
+              <div className="p-4 rounded-xl border border-[#FBBF24]/25 bg-white dark:bg-[#050B18]/80 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-heading font-semibold text-sm text-[#F1F5FF] flex items-center gap-2">
+                  <span className="font-heading font-semibold text-sm text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
                     <OctagonalMotif size={14} variant="gold" />
                     <HBZIcon name="radio" size={16} className="text-[#FBBF24]" />
                     <span>Oracle Failure Failsafe &amp; Escape Hatch</span>
@@ -1370,18 +1392,19 @@ export function PredictionMiningView({
                     className="text-[10px]"
                   />
                 </div>
-                <p className="text-xs text-[#B8C5D9] leading-relaxed">
+                <p className="text-xs text-[#334155] dark:text-[#B8C7DE] leading-relaxed">
                   After <code>endTime + 6 hours</code>, anyone can call{' '}
                   <code className="text-[#FBBF24]">cancelEpochAfterOracleFailure()</code> when snapshot status is <code>DEFINITIVELY_NOT_FOUND</code>. If oracle state stays <code>UNKNOWN</code> past <strong>3 days</strong> (<code>EMERGENCY_DELAY</code>),{' '}
                   <code className="text-[#FB7185]">emergencyCancelStuckEpoch()</code> unlocks 100% principal refund.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button
+                    type="button"
                     onClick={() => cancelEpochAfterOracleFailure(parsedHintRoundId)}
                     disabled={epochPhase !== 'CANCELLABLE' || isTxPending}
-                    className="w-full min-h-[44px] py-2.5 px-3 bg-[#FBBF24] hover:bg-[#FCD34D] disabled:bg-white/5 disabled:text-[#8D9BB3] disabled:cursor-not-allowed text-[#050914] font-heading font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors"
+                    className="w-full min-h-[44px] py-2.5 px-3 bg-[#D97706] hover:bg-[#B45309] dark:bg-[#FBBF24] dark:hover:bg-[#FCD34D] disabled:bg-slate-200 dark:disabled:bg-white/5 disabled:text-slate-500 dark:disabled:text-[#8FA3C2] disabled:border disabled:border-slate-300 dark:disabled:border-[#1B2945] disabled:cursor-not-allowed text-white dark:text-[#050B18] font-heading font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                   >
-                    <HBZIcon name="radio" size={14} />
+                    {isTxPending ? <HBZIcon name="loader" size={14} spin /> : <HBZIcon name="radio" size={14} />}
                     <span>
                       {isTxPending
                         ? 'Pending...'
@@ -1401,11 +1424,12 @@ export function PredictionMiningView({
                     </span>
                   </button>
                   <button
+                    type="button"
                     onClick={() => emergencyCancelStuckEpoch()}
                     disabled={!emergencyDelayElapsed || isTxPending || epochPhase === 'SETTLED' || epochPhase === 'CANCELLED'}
-                    className="w-full min-h-[44px] py-2.5 px-3 bg-[#FB7185]/15 hover:bg-[#FB7185]/25 border border-[#FB7185]/40 disabled:bg-white/5 disabled:border-white/[0.06] disabled:text-[#8D9BB3] disabled:cursor-not-allowed text-[#FB7185] font-heading font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors"
+                    className="w-full min-h-[44px] py-2.5 px-3 bg-[#BE123C]/10 dark:bg-[#FB7185]/15 hover:bg-[#BE123C]/20 dark:hover:bg-[#FB7185]/25 border border-[#BE123C]/30 dark:border-[#FB7185]/40 disabled:bg-slate-200 dark:disabled:bg-white/5 disabled:border-slate-300 dark:disabled:border-[#1B2945] disabled:text-slate-500 dark:disabled:text-[#8FA3C2] disabled:cursor-not-allowed text-[#BE123C] dark:text-[#FB7185] font-heading font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                   >
-                    <HBZIcon name="alert-triangle" size={14} />
+                    {isTxPending ? <HBZIcon name="loader" size={14} spin /> : <HBZIcon name="alert-triangle" size={14} />}
                     <span>
                       {emergencyDelayElapsed ? 'Emergency Escape (3d)' : 'Escape Hatch (3d Delay)'}
                     </span>
@@ -1420,8 +1444,8 @@ export function PredictionMiningView({
         <div className="lg:col-span-5 space-y-4">
           {/* Your Epoch Position (Hairline-Divided Matrix) */}
           <QuantumPanel className="overflow-hidden">
-            <div className="px-4 sm:px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-2">
-              <h3 className="font-heading font-semibold text-sm text-[#F1F5FF] flex items-center gap-2">
+            <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-2">
+              <h3 className="font-heading font-semibold text-sm text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
                 <OctagonalMotif size={13} variant="cyan" />
                 <span>Your Epoch #{currentEpoch.toString()} Position</span>
               </h3>
@@ -1443,10 +1467,10 @@ export function PredictionMiningView({
               />
             </div>
 
-            <div className="grid grid-cols-2 divide-x divide-white/[0.08] text-xs">
+            <div className="grid grid-cols-2 divide-x divide-slate-200 dark:divide-white/[0.08] text-xs">
               <div className="p-4">
-                <span className="text-[10px] text-[#8D9BB3] block">Locked Stake</span>
-                <span className="font-mono-num font-bold text-sm sm:text-base text-[#F1F5FF] mt-0.5 inline-flex items-center gap-1.5 flex-wrap">
+                <span className="text-[10px] text-[#475569] dark:text-[#8D9BB3] block">Locked Stake</span>
+                <span className="font-mono-num font-bold text-sm sm:text-base text-[#0B1324] dark:text-[#F1F5FF] mt-0.5 inline-flex items-center gap-1.5 flex-wrap">
                   <span>
                     {userMinerData?.committed
                       ? (Number(userMinerData.stake) / 1e18).toLocaleString()
@@ -1456,8 +1480,8 @@ export function PredictionMiningView({
                 </span>
               </div>
               <div className="p-4">
-                <span className="text-[10px] text-[#8D9BB3] block">Predicted Price</span>
-                <span className="font-mono-num font-bold text-sm sm:text-base text-[#32DDED] mt-0.5 block">
+                <span className="text-[10px] text-[#475569] dark:text-[#8D9BB3] block">Predicted Price</span>
+                <span className="font-mono-num font-bold text-sm sm:text-base text-[#0369A1] dark:text-[#35D6E8] mt-0.5 block">
                   {localCommitment
                     ? `$${localCommitment.predictedPriceUsd}`
                     : userMinerData?.revealed
@@ -1468,16 +1492,16 @@ export function PredictionMiningView({
             </div>
 
             {epochData?.statusCalculated && (
-              <div className="px-4 sm:px-5 py-3 border-t border-white/[0.08] flex items-center justify-between text-xs bg-[#050914]/55">
-                <span className="text-[#8D9BB3]">
+              <div className="px-4 sm:px-5 py-3 border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-between text-xs bg-white dark:bg-[#050914]/55">
+                <span className="text-[#475569] dark:text-[#8D9BB3]">
                   Status:{' '}
-                  <strong className={userEligible ? 'text-[#34D399]' : 'text-[#FBBF24]'}>
+                  <strong className={userEligible ? 'text-[#047857] dark:text-[#34D399]' : 'text-[#B45309] dark:text-[#FBBF24]'}>
                     {userEligible ? 'Eligible (≤ 2%)' : 'Fairness Share'}
                   </strong>
                 </span>
                 <button
                   onClick={onNavigateToRewards}
-                  className="text-[#34D399] font-semibold hover:underline flex items-center gap-1 min-h-[32px]"
+                  className="text-[#047857] dark:text-[#34D399] font-semibold hover:underline flex items-center gap-1 min-h-[32px]"
                 >
                   <span>Claim Rewards</span>
                   <HBZIcon name="arrow-right" size={14} />
@@ -1488,17 +1512,17 @@ export function PredictionMiningView({
 
           {/* Oracle Reference & Tolerance Corridor */}
           <QuantumPanel className="overflow-hidden">
-            <div className="px-4 sm:px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-2 text-xs">
-              <span className="font-heading font-semibold text-sm text-[#F1F5FF] flex items-center gap-2">
+            <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-2 text-xs">
+              <span className="font-heading font-semibold text-sm text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-2">
                 <OctagonalMotif size={13} variant="cobalt" />
-                <HBZIcon name="oracle" size={16} className="text-[#6F85FF]" />
+                <HBZIcon name="oracle" size={16} className="text-[#3730A3] dark:text-[#6F85FF]" />
                 <span>Oracle Tolerance Corridor</span>
               </span>
-              <span className="text-[10px] font-mono-num text-[#34D399]">±2.00% Band</span>
+              <span className="text-[10px] font-mono-num text-[#047857] dark:text-[#34D399]">±2.00% Band</span>
             </div>
 
-            <div className="divide-y divide-white/[0.07] text-xs">
-              <div className="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-1 text-[#8D9BB3]">
+            <div className="divide-y divide-slate-200 dark:divide-white/[0.07] text-xs">
+              <div className="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-1 text-[#475569] dark:text-[#8D9BB3]">
                 <span className="flex items-center gap-1.5">
                   <span>Chainlink ETH/USD</span>
                   <span aria-hidden="true">·</span>
@@ -1520,13 +1544,13 @@ export function PredictionMiningView({
                     className="text-[10px]"
                   />
                 </span>
-                <span className="font-mono-num font-semibold text-[#6F85FF]">
+                <span className="font-mono-num font-semibold text-[#3730A3] dark:text-[#6F85FF]">
                   {chainlinkUsd !== null
                     ? `$${chainlinkUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                     : 'UNAVAILABLE'}
                 </span>
               </div>
-              <div className="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-1 text-[#8D9BB3]">
+              <div className="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-1 text-[#475569] dark:text-[#8D9BB3]">
                 <span className="flex items-center gap-1.5">
                   <span>Off-Chain Spot</span>
                   <span aria-hidden="true">·</span>
@@ -1535,22 +1559,22 @@ export function PredictionMiningView({
                     className="text-[10px]"
                   />
                 </span>
-                <span className="font-mono-num text-[#F1F5FF]">
+                <span className="font-mono-num text-[#0B1324] dark:text-[#F1F5FF]">
                   {spotUsd !== null
                     ? `$${spotUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                     : 'UNAVAILABLE'}
                 </span>
               </div>
-              <div className="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-1 text-[#8D9BB3]">
+              <div className="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-1 text-[#475569] dark:text-[#8D9BB3]">
                 <span>Eligible Target Range:</span>
-                <span className="font-mono-num font-semibold text-[#34D399]">
+                <span className="font-mono-num font-semibold text-[#047857] dark:text-[#34D399]">
                   {corridorLower && corridorUpper ? `$${corridorLower} – $${corridorUpper}` : 'UNAVAILABLE'}
                 </span>
               </div>
             </div>
 
             {/* Interactive Corridor & Tolerance Gauge (-3% to +3%, ±2.00% Eligible Zone) */}
-            <div className="p-4 sm:px-5 border-t border-white/[0.08] bg-[#050914]/55">
+            <div className="p-4 sm:px-5 border-t border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#050914]/55">
               {(() => {
                 const parsedPrediction = Number(predictedPriceInput);
                 const hasValidRef = corridorReference !== null && corridorReference > 0;
@@ -1558,7 +1582,7 @@ export function PredictionMiningView({
 
                 if (!hasValidRef) {
                   return (
-                    <div className="text-[11px] text-[#8D9BB3]">
+                    <div className="text-[11px] text-[#475569] dark:text-[#8D9BB3]">
                       Corridor gauge awaits a valid Chainlink or Spot reference price.
                     </div>
                   );
@@ -1575,59 +1599,59 @@ export function PredictionMiningView({
                 return (
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="text-[#8D9BB3]">
+                      <span className="text-[#475569] dark:text-[#8D9BB3]">
                         Input vs {chainlinkUsd !== null ? 'Chainlink' : 'Spot Ref'}
                       </span>
                       {hasValidInput ? (
                         <span
                           className={`font-mono-num font-semibold ${
-                            withinBand ? 'text-[#34D399]' : 'text-[#FBBF24]'
+                            withinBand ? 'text-[#047857] dark:text-[#34D399]' : 'text-[#B45309] dark:text-[#FBBF24]'
                           }`}
                         >
                           {usdDiff >= 0 ? '+' : '-'}${Math.abs(usdDiff).toFixed(2)} ({bpsDiff >= 0 ? '+' : ''}
                           {bpsDiff} BPS)
                         </span>
                       ) : (
-                        <span className="text-[#8D9BB3] font-mono-num">Enter price</span>
+                        <span className="text-[#475569] dark:text-[#8D9BB3] font-mono-num">Enter price</span>
                       )}
                     </div>
 
                     {/* Visual Scale Track (-3% to +3%) */}
                     <div className="relative h-6 flex items-center">
-                      <div className="relative w-full h-2 rounded-full bg-[#0A1020] border border-white/10 overflow-hidden">
+                      <div className="relative w-full h-2 rounded-full bg-slate-100 dark:bg-[#0A1020] border border-slate-200 dark:border-white/10 overflow-hidden">
                         <div
-                          className="absolute inset-y-0 bg-[#34D399]/20 border-x border-[#34D399]/50"
+                          className="absolute inset-y-0 bg-emerald-500/20 dark:bg-[#34D399]/20 border-x border-emerald-500/50 dark:border-[#34D399]/50"
                           style={{ left: '16.67%', right: '16.67%' }}
                         />
-                        <div className="absolute inset-y-0 left-1/2 w-px bg-white/40 -translate-x-1/2" />
+                        <div className="absolute inset-y-0 left-1/2 w-px bg-slate-400 dark:bg-white/40 -translate-x-1/2" />
                       </div>
 
                       {hasValidInput && (
                         <div
-                          className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-[#050914] transition-all duration-150 ${
+                          className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-[#050914] transition-all duration-150 ${
                             withinBand
-                              ? 'bg-[#32DDED] shadow-[0_0_10px_rgba(50,221,237,0.75)]'
-                              : 'bg-[#FBBF24] shadow-[0_0_10px_rgba(251,191,36,0.75)]'
+                              ? 'bg-[#0284C7] dark:bg-[#35D6E8] shadow-[0_0_10px_rgba(2,132,199,0.55)] dark:shadow-[0_0_10px_rgba(53,214,232,0.75)]'
+                              : 'bg-[#D97706] dark:bg-[#FBBF24] shadow-[0_0_10px_rgba(217,119,6,0.55)] dark:shadow-[0_0_10px_rgba(251,191,36,0.75)]'
                           }`}
                           style={{ left: `${pointerLeftPct}%` }}
                         />
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between text-[10px] font-mono-num text-[#8D9BB3]">
+                    <div className="flex items-center justify-between text-[10px] font-mono-num text-[#475569] dark:text-[#8D9BB3]">
                       <span>-3%</span>
-                      <span className="text-[#34D399]">-2%</span>
-                      <span className="text-[#F1F5FF]">Ref</span>
-                      <span className="text-[#34D399]">+2%</span>
+                      <span className="text-[#047857] dark:text-[#34D399]">-2%</span>
+                      <span className="text-[#0B1324] dark:text-[#F1F5FF]">Ref</span>
+                      <span className="text-[#047857] dark:text-[#34D399]">+2%</span>
                       <span>+3%</span>
                     </div>
 
                     {hasValidInput && (
-                      <div className="pt-1.5 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono-num">
-                        <span className="text-[#8D9BB3]">Eligibility Projection:</span>
+                      <div className="pt-1.5 border-t border-slate-200 dark:border-white/[0.06] flex items-center justify-between text-[10px] font-mono-num">
+                        <span className="text-[#475569] dark:text-[#8D9BB3]">Eligibility Projection:</span>
                         <span
                           className={`font-mono-num font-semibold ${
-                            withinBand ? 'text-[#34D399]' : 'text-[#FBBF24]'
+                            withinBand ? 'text-[#047857] dark:text-[#34D399]' : 'text-[#B45309] dark:text-[#FBBF24]'
                           }`}
                         >
                           {withinBand ? 'ELIGIBLE TOP-10 BAND' : 'OUTSIDE ±2% (FAIRNESS ONLY)'}
@@ -1643,7 +1667,7 @@ export function PredictionMiningView({
           {/* Cryptographic Proof & Vault Card */}
           <QuantumPanel className="p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-heading font-semibold text-xs text-[#32DDED] uppercase tracking-wider flex items-center gap-1.5">
+              <span className="font-heading font-semibold text-xs text-[#0369A1] dark:text-[#35D6E8] uppercase tracking-wider flex items-center gap-1.5">
                 <OctagonalMotif size={12} variant="cyan" />
                 <HBZIcon name="vault" size={14} />
                 <span>Commitment Hash Preview</span>
@@ -1651,26 +1675,26 @@ export function PredictionMiningView({
               <button
                 type="button"
                 onClick={onOpenVault}
-                className="text-[11px] text-[#32DDED] hover:underline min-h-[28px] px-1"
+                className="text-[11px] text-[#0369A1] dark:text-[#35D6E8] hover:underline min-h-[28px] px-1"
               >
                 Salt Vault →
               </button>
             </div>
 
-            <div className="px-3 py-2 rounded-xl bg-[#050914]/85 border border-white/[0.07] flex items-center justify-between gap-2">
-              <span className="font-mono-num text-[11px] text-[#34D399] truncate">
+            <div className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#050914]/85 border border-slate-200 dark:border-white/[0.07] flex items-center justify-between gap-2">
+              <span className="font-mono-num text-[11px] text-[#047857] dark:text-[#34D399] truncate">
                 {estimatedCommitmentHash || 'Enter valid price to preview hash'}
               </span>
               {estimatedCommitmentHash && (
                 <button
                   type="button"
                   onClick={handleCopyHash}
-                  className="min-h-[34px] min-w-[34px] flex items-center justify-center rounded-md text-[#8D9BB3] hover:text-[#F1F5FF] hover:bg-white/[0.05] shrink-0"
+                  className="min-h-[34px] min-w-[34px] flex items-center justify-center rounded-md text-[#475569] hover:text-[#0B1324] hover:bg-slate-200/70 dark:text-[#8D9BB3] dark:hover:text-[#F1F5FF] dark:hover:bg-white/[0.05] shrink-0"
                   title="Copy hash"
                   aria-label="Copy commitment hash"
                 >
                   {copiedHash ? (
-                    <HBZIcon name="check" size={14} className="text-[#34D399]" />
+                    <HBZIcon name="check" size={14} className="text-[#047857] dark:text-[#34D399]" />
                   ) : (
                     <HBZIcon name="copy" size={14} />
                   )}
@@ -1678,7 +1702,7 @@ export function PredictionMiningView({
               )}
             </div>
 
-            <div className="text-[11px] text-[#8D9BB3] font-mono-num break-all">
+            <div className="text-[11px] text-[#475569] dark:text-[#8D9BB3] font-mono-num break-all">
               keccak256(abi.encode(contract, chainId, epoch, miner, price, salt))
             </div>
           </QuantumPanel>
@@ -1693,19 +1717,19 @@ export function PredictionMiningView({
           aria-label={confirmModal.title}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4"
         >
-          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto quantum-vault-surface rounded-2xl p-4 sm:p-6 text-[#F1F5FF] space-y-4">
-            <div className="flex items-center gap-3 pb-3 border-b border-white/10">
+          <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto quantum-vault-surface rounded-2xl p-4 sm:p-6 text-[#0B1324] dark:text-[#F1F5FF] space-y-4">
+            <div className="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-white/10">
               <OctagonalMotif size={16} variant="magenta" />
               <HBZIcon
                 name={confirmModal.type === 'commit' ? 'lock' : 'unlock'}
                 size={20}
-                className="text-[#32DDED] shrink-0"
+                className="text-[#0369A1] dark:text-[#35D6E8] shrink-0"
               />
               <div className="min-w-0">
-                <h3 className="font-heading font-bold text-base text-[#F1F5FF]">
+                <h3 className="font-heading font-bold text-base text-[#0B1324] dark:text-[#F1F5FF]">
                   {confirmModal.title}
                 </h3>
-                <span className="text-xs text-[#8D9BB3]">
+                <span className="text-xs text-[#475569] dark:text-[#8D9BB3]">
                   Review transaction parameters before signing
                 </span>
               </div>
@@ -1714,8 +1738,8 @@ export function PredictionMiningView({
             <QuantumChamber className="p-3.5 space-y-2 text-xs">
               {confirmModal.details.map((d, i) => (
                 <div key={i} className="flex justify-between items-baseline gap-2 min-w-0">
-                  <span className="text-[#8D9BB3] shrink-0">{d.label}:</span>
-                  <span className="font-mono-num text-[#F1F5FF] text-right truncate min-w-0 inline-flex items-center gap-1 justify-end">
+                  <span className="text-[#475569] dark:text-[#8D9BB3] shrink-0">{d.label}:</span>
+                  <span className="font-mono-num text-[#0B1324] dark:text-[#F1F5FF] text-right truncate min-w-0 inline-flex items-center gap-1 justify-end">
                     {d.label === 'Locked Stake' && d.value.endsWith(' HBZ') ? (
                       <>
                         <span>{d.value.replace(/\s*HBZ$/, '')}</span>
@@ -1729,7 +1753,7 @@ export function PredictionMiningView({
               ))}
             </QuantumChamber>
 
-            <div className="p-3 bg-[#050914] rounded-xl border border-[#FBBF24]/30 text-[11px] text-[#FBBF24] flex items-start gap-2">
+            <div className="p-3 bg-amber-50 dark:bg-[#050914] rounded-xl border border-amber-300 dark:border-[#FBBF24]/30 text-[11px] text-[#92400E] dark:text-[#FBBF24] flex items-start gap-2">
               <HBZIcon name="shield" size={16} className="mt-0.5 shrink-0" />
               <span>
                 {confirmModal.type === 'commit'
@@ -1742,14 +1766,14 @@ export function PredictionMiningView({
               <button
                 type="button"
                 onClick={() => setConfirmModal(null)}
-                className="px-4 py-2.5 rounded-xl border border-white/10 text-xs text-[#8D9BB3] hover:text-[#F1F5FF] hover:bg-white/5 transition-colors"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-[#1B2945] text-xs text-[#475569] hover:text-[#0B1324] hover:bg-slate-100 dark:text-[#8FA3C2] dark:hover:text-[#F1F5FF] dark:hover:bg-[#101B33] transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => confirmModal.onConfirm()}
-                className="px-5 py-2.5 bg-gradient-to-r from-[#EC00FF] via-[#3545FF] to-[#32DDED] hover:brightness-110 text-[#F1F5FF] font-heading font-bold text-xs rounded-xl transition-all flex items-center gap-2 shadow-[0_8px_24px_-8px_rgba(236,0,255,0.55)]"
+                className="min-h-[44px] px-5 py-2.5 bg-gradient-to-r from-[#E81CFF] via-[#3545FF] to-[#35D6E8] hover:brightness-110 text-white font-heading font-bold text-xs rounded-xl transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] flex items-center gap-2 shadow-[0_8px_24px_-8px_rgba(232,28,255,0.55)]"
               >
                 <span>Confirm &amp; Sign</span>
                 <HBZIcon name="arrow-right" size={16} />

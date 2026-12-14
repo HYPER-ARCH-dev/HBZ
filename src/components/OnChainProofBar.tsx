@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { HBZBrandMark, HBZIcon } from './icons';
 import { OctagonalMotif, QuantumChamber, QuantumPanel, QuantumStatusIndicator } from './QuantumUI';
 import { useWallet } from '../context/WalletContext';
@@ -94,62 +94,60 @@ export function OnChainProofBar({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <OctagonalMotif size={14} variant="cyan" />
-          <HBZIcon name="shield-check" size={16} className="text-[#32DDED] shrink-0" />
-          <span className="font-heading font-semibold text-[#F1F5FF]">
+          <HBZIcon name="shield-check" size={16} className="text-[#0369A1] dark:text-[#35D6E8] shrink-0" />
+          <span className="font-heading font-semibold text-[#0B1324] dark:text-[#F1F5FF]">
             Contract &amp; Oracle Proof Registry
           </span>
-          <span className="text-white/25" aria-hidden="true">·</span>
-          <span className="text-[11px] font-mono-num text-[#8D9BB3]">
+          <span className="text-slate-400 dark:text-white/25" aria-hidden="true">·</span>
+          <span className="text-[11px] font-mono-num text-[#475569] dark:text-[#8D9BB3]">
             {activeChain.name} ({activeChain.id})
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <QuantumStatusIndicator
-            kind={contractStateKind}
-            label={contractStateLabel}
-            className="text-[10px]"
-          />
-          <span className="text-white/20 hidden sm:inline" aria-hidden="true">|</span>
-          <span className="text-[11px] font-mono-num text-[#8D9BB3]">
+          <span className="text-[11px] font-mono-num font-medium text-[#475569] dark:text-[#8FA3C2]">
+            {contractStateLabel}
+          </span>
+          <span className="text-slate-300 dark:text-[#1B2945] hidden sm:inline" aria-hidden="true">|</span>
+          <span className="text-[11px] font-mono-num text-[#475569] dark:text-[#8FA3C2]">
             Sandbox:{' '}
-            <strong className={isDemoMode ? 'text-[#FBBF24]' : 'text-[#F1F5FF]'}>
-              {isDemoMode ? 'ON' : 'OFF'}
+            <strong className="text-[#0B1324] dark:text-[#F1F5FF] font-semibold">
+              {isDemoMode ? 'ACTIVE' : 'OFF'}
             </strong>
           </span>
           {onOpenNetworkConfig && (
             <button
               type="button"
               onClick={onOpenNetworkConfig}
-              className="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0A1020] hover:bg-[#10182A] border border-[#1D2A40] hover:border-[#32DDED]/40 text-[11px] font-medium text-[#32DDED] flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+              className="px-3 py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg border border-slate-300 dark:border-[#1B2945] bg-white dark:bg-[#0B1426] hover:bg-slate-100 dark:hover:bg-[#101B33] text-[11px] font-mono-num text-[#0B1324] dark:text-[#F1F5FF] flex items-center gap-1.5 transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
             >
               <HBZIcon name="settings" size={12} />
-              <span>Network &amp; Sandbox</span>
+              <span>Network Config</span>
             </button>
           )}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.08] rounded-xl border border-[#1D2A40] bg-[#050914]/80 overflow-hidden text-xs">
+      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-[#1B2945] rounded-xl border border-slate-200 dark:border-[#1B2945] bg-white dark:bg-[#050B18] overflow-hidden text-xs">
         {/* 1. HBZ Token & Mining Contract (Independent Deployment State) */}
         <div className="p-3.5 flex items-center justify-between gap-2 min-w-0">
           <div className="min-w-0 space-y-0.5">
             <div className="flex items-center gap-1.5">
               <HBZBrandMark size="2xs" />
-              <span className="text-[10px] uppercase tracking-wider text-[#8D9BB3]">
+              <span className="text-[10px] uppercase tracking-wider text-[#475569] dark:text-[#8D9BB3]">
                 HBZ Protocol Contract
               </span>
             </div>
             {contractAddress ? (
-              <span className="font-mono-num text-[#F1F5FF] font-semibold block truncate">
+              <span className="font-mono-num text-[#0B1324] dark:text-[#F1F5FF] font-semibold block truncate">
                 {shorten(contractAddress)}
               </span>
             ) : (
-              <span className="font-mono-num text-[#FBBF24] font-semibold block truncate">
+              <span className="font-mono-num text-[#B45309] dark:text-[#FBBF24] font-semibold block truncate">
                 Pending Deployment
               </span>
             )}
-            <span className="text-[10px] font-mono-num text-[#8D9BB3] block truncate">
+            <span className="text-[10px] font-mono-num text-[#475569] dark:text-[#8D9BB3] block truncate">
               {isDeployed && contractVerified
                 ? 'Verified bytecode on-chain'
                 : isDemoMode
@@ -164,13 +162,13 @@ export function OnChainProofBar({
                   type="button"
                   onClick={() => handleCopy('hbz', contractAddress)}
                   aria-label="Copy contract address"
-                  className="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-[#0A1020] hover:bg-[#10182A] border border-[#1D2A40] text-[#8D9BB3] hover:text-[#F1F5FF] transition-colors"
+                  className="p-2 min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg bg-white hover:bg-slate-100 dark:bg-[#0B1426] dark:hover:bg-[#101B33] border border-slate-200 dark:border-[#1B2945] text-[#475569] dark:text-[#8FA3C2] hover:text-[#0B1324] dark:hover:text-[#F1F5FF] transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                   title="Copy contract address"
                 >
                   <HBZIcon
                     name={copiedKey === 'hbz' ? 'check' : 'copy'}
                     size={13}
-                    className={copiedKey === 'hbz' ? 'text-[#34D399]' : ''}
+                    className={copiedKey === 'hbz' ? 'text-[#047857] dark:text-[#34D399]' : ''}
                   />
                 </button>
                 <a
@@ -178,7 +176,7 @@ export function OnChainProofBar({
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Verify HBZ contract on BaseScan"
-                  className="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-[#0A1020] hover:bg-[#10182A] border border-[#1D2A40] text-[#32DDED] transition-colors"
+                  className="p-2 min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg bg-white hover:bg-slate-100 dark:bg-[#0B1426] dark:hover:bg-[#101B33] border border-slate-200 dark:border-[#1B2945] text-[#0369A1] dark:text-[#35D6E8] transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                   title="Verify on BaseScan"
                 >
                   <HBZIcon name="external-link" size={13} />
@@ -189,7 +187,7 @@ export function OnChainProofBar({
                 <button
                   type="button"
                   onClick={onOpenNetworkConfig}
-                  className="px-2.5 py-1.5 min-h-[36px] rounded-lg bg-[#0A1020] hover:bg-[#10182A] border border-[#1D2A40] text-[11px] font-semibold text-[#32DDED] transition-colors whitespace-nowrap"
+                  className="px-3 py-1.5 min-h-[40px] sm:min-h-[36px] rounded-lg bg-white hover:bg-slate-100 dark:bg-[#0B1426] dark:hover:bg-[#101B33] border border-slate-300 dark:border-[#1B2945] text-[11px] font-semibold text-[#0369A1] dark:text-[#35D6E8] transition-all duration-200 active:scale-[0.98] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                 >
                   Configure
                 </button>
@@ -201,20 +199,18 @@ export function OnChainProofBar({
         {/* 2. Chainlink ETH/USD AggregatorV3 Feed (Independent Oracle Telemetry) */}
         <div className="p-3.5 flex items-center justify-between gap-2 min-w-0">
           <div className="min-w-0 space-y-0.5">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="text-[10px] uppercase tracking-wider text-[#8D9BB3] truncate">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-[10px] uppercase tracking-wider text-[#475569] dark:text-[#8FA3C2] truncate">
                 Chainlink ETH/USD
               </span>
-              <QuantumStatusIndicator
-                kind={oracleFeedKind}
-                label={oracleFeedKind}
-                className="text-[10px]"
-              />
+              <span className="text-[10px] font-mono-num text-[#475569] dark:text-[#8FA3C2]">
+                · {oracleFeedKind}
+              </span>
             </div>
-            <span className="font-mono-num text-[#6F85FF] font-semibold block truncate">
+            <span className="font-mono-num text-[#3730A3] dark:text-[#6F85FF] font-semibold block truncate">
               {shorten(resolvedPriceFeed)}
             </span>
-            <span className="text-[10px] font-mono-num text-[#8D9BB3] block truncate">
+            <span className="text-[10px] font-mono-num text-[#475569] dark:text-[#8FA3C2] block truncate">
               Independent AggregatorV3 feed
             </span>
           </div>
@@ -223,13 +219,13 @@ export function OnChainProofBar({
               type="button"
               onClick={() => handleCopy('oracle', resolvedPriceFeed)}
               aria-label="Copy Chainlink feed address"
-              className="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-[#0A1020] hover:bg-[#10182A] border border-[#1D2A40] text-[#8D9BB3] hover:text-[#F1F5FF] transition-colors"
+              className="p-2 min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg bg-white hover:bg-slate-100 dark:bg-[#0B1426] dark:hover:bg-[#101B33] border border-slate-200 dark:border-[#1B2945] text-[#475569] dark:text-[#8FA3C2] hover:text-[#0B1324] dark:hover:text-[#F1F5FF] transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
               title="Copy Chainlink feed address"
             >
               <HBZIcon
                 name={copiedKey === 'oracle' ? 'check' : 'copy'}
                 size={13}
-                className={copiedKey === 'oracle' ? 'text-[#34D399]' : ''}
+                className={copiedKey === 'oracle' ? 'text-[#047857] dark:text-[#34D399]' : ''}
               />
             </button>
             <a
@@ -237,7 +233,7 @@ export function OnChainProofBar({
               target="_blank"
               rel="noreferrer"
               aria-label="Inspect Chainlink feed on BaseScan"
-              className="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-[#0A1020] hover:bg-[#10182A] border border-[#1D2A40] text-[#32DDED] transition-colors"
+              className="p-2 min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg bg-white hover:bg-slate-100 dark:bg-[#0B1426] dark:hover:bg-[#101B33] border border-slate-200 dark:border-[#1B2945] text-[#0369A1] dark:text-[#35D6E8] transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
               title="Inspect Chainlink Feed on BaseScan"
             >
               <HBZIcon name="external-link" size={13} />
@@ -249,20 +245,20 @@ export function OnChainProofBar({
         <div className="p-3.5 flex items-center justify-between gap-2 min-w-0">
           <div className="min-w-0 space-y-0.5">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-[10px] uppercase tracking-wider text-[#8D9BB3] truncate">
+              <span className="text-[10px] uppercase tracking-wider text-[#475569] dark:text-[#8D9BB3] truncate">
                 L2 Sequencer Uptime
               </span>
             </div>
             {resolvedSequencerFeed !== ZERO_ADDRESS ? (
-              <span className="font-mono-num text-[#34D399] font-semibold block truncate">
+              <span className="font-mono-num text-[#047857] dark:text-[#34D399] font-semibold block truncate">
                 {shorten(resolvedSequencerFeed)}
               </span>
             ) : (
-              <span className="font-mono-num text-[#8D9BB3] font-semibold block truncate">
+              <span className="font-mono-num text-[#475569] dark:text-[#8D9BB3] font-semibold block truncate">
                 Constructor Param (Testnet)
               </span>
             )}
-            <span className="text-[10px] font-mono-num text-[#8D9BB3] block truncate">
+            <span className="text-[10px] font-mono-num text-[#475569] dark:text-[#8D9BB3] block truncate">
               Status: {sequencerStatusText}
             </span>
           </div>
@@ -272,13 +268,13 @@ export function OnChainProofBar({
                 type="button"
                 onClick={() => handleCopy('seq', resolvedSequencerFeed)}
                 aria-label="Copy Sequencer feed address"
-                className="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-[#0A1020] hover:bg-[#10182A] border border-[#1D2A40] text-[#8D9BB3] hover:text-[#F1F5FF] transition-colors"
+                className="p-2 min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg bg-white hover:bg-slate-100 dark:bg-[#0B1426] dark:hover:bg-[#101B33] border border-slate-200 dark:border-[#1B2945] text-[#475569] dark:text-[#8FA3C2] hover:text-[#0B1324] dark:hover:text-[#F1F5FF] transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                 title="Copy Sequencer feed address"
               >
                 <HBZIcon
                   name={copiedKey === 'seq' ? 'check' : 'copy'}
                   size={13}
-                  className={copiedKey === 'seq' ? 'text-[#34D399]' : ''}
+                  className={copiedKey === 'seq' ? 'text-[#047857] dark:text-[#34D399]' : ''}
                 />
               </button>
               <a
@@ -286,7 +282,7 @@ export function OnChainProofBar({
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Inspect Sequencer feed on BaseScan"
-                className="p-2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-[#0A1020] hover:bg-[#10182A] border border-[#1D2A40] text-[#32DDED] transition-colors"
+                className="p-2 min-h-[40px] min-w-[40px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg bg-white hover:bg-slate-100 dark:bg-[#0B1426] dark:hover:bg-[#101B33] border border-slate-200 dark:border-[#1B2945] text-[#0369A1] dark:text-[#35D6E8] transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                 title="Inspect Sequencer Feed on BaseScan"
               >
                 <HBZIcon name="external-link" size={13} />

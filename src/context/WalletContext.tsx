@@ -1,6 +1,6 @@
 /**
  * Web3 Wallet Context for Base Mainnet & Base Sepolia
- * Handles EIP-1193 connections, chain switching, account changes, and transaction states
+ * Handles EIP-1193 & EIP-6963 connections, chain switching, account changes, and transaction states
  */
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
@@ -12,11 +12,78 @@ import { QUANTUM_HEISENBERG_ABI } from '../contracts/abi';
 import { TxStatus } from '../types/protocol';
 
 export type DeploymentStatus = 'NOT_DEPLOYED' | 'TESTNET' | 'MAINNET' | 'WRONG_NETWORK' | 'UNVERIFIED';
+export type WalletOptionId = 'coinbase' | 'metamask' | 'rabby' | 'injected';
 
 export interface RpcHealth {
   status: 'connected' | 'checking' | 'error';
   latencyMs: number;
   blockNumber?: bigint;
+}
+
+export interface EIP1193Provider {
+  request: (args: { method: string; params?: unknown[] | Record<string, unknown> }) => Promise<any>;
+  on?: (event: string, listener: (...args: any[]) => void) => void;
+  removeListener?: (event: string, listener: (...args: any[]) => void) => void;
+  isMetaMask?: boolean;
+  isCoinbaseWallet?: boolean;
+  isRabby?: boolean;
+  providers?: EIP1193Provider[];
+}
+
+export interface DiscoveredWalletProvider {
+  id: WalletOptionId;
+  name: string;
+  rdns?: string;
+  provider: EIP1193Provider;
+}
+
+function safeStorageGet(key: string): string | null {
+  try {
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return null;
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(key: string, value: string): void {
+  try {
+    if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+      window.localStorage.setItem(key, value);
+    }
+  } catch {
+    // Ignore storage write failures in restricted environments
+  }
+}
+
+function safeStorageRemove(key: string): void {
+  try {
+    if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+      window.localStorage.removeItem(key);
+    }
+  } catch {
+    // Ignore storage removal failures in restricted environments
+  }
+}
+
+function classifyProvider(p: EIP1193Provider, rdns?: string, name?: string): WalletOptionId {
+  const r = (rdns || '').toLowerCase();
+  const n = (name || '').toLowerCase();
+  if (p.isCoinbaseWallet || r.includes('coinbase') || n.includes('coinbase')) return 'coinbase';
+  if (p.isRabby || r.includes('rabby') || n.includes('rabby')) return 'rabby';
+  if (p.isMetaMask || r.includes('metamask') || n.includes('metamask')) return 'metamask';
+  return 'injected';
+}
+
+function getFallbackInjectedProvider(): EIP1193Provider | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const eth = (window as any).ethereum as EIP1193Provider | undefined;
+    if (eth && typeof eth.request === 'function') return eth;
+  } catch {
+    return null;
+  }
+  return null;
 }
 
 interface WalletContextType {
@@ -40,7 +107,9 @@ interface WalletContextType {
   isConnectModalOpen: boolean;
   openConnectModal: () => void;
   closeConnectModal: () => void;
-  connectWallet: () => Promise<boolean>;
+  activeProvider: EIP1193Provider | null;
+  detectedWallets: DiscoveredWalletProvider[];
+  connectWallet: (preferredWalletId?: WalletOptionId) => Promise<boolean>;
   disconnectWallet: () => void;
   switchNetwork: (targetChainId: number) => Promise<void>;
   setCustomContractAddress: (addr: `0x${string}` | null) => void;
@@ -62,7 +131,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [address, setAddress] = useState<`0x${string}` | null>(null);
   const [chainId, setChainId] = useState<number | null>(null);
   const [selectedReadChainId, setSelectedReadChainId] = useState<number>(() => {
-    const saved = localStorage.getItem('hbz_read_chain_id');
+    const saved = safeStorageGet('hbz_read_chain_id');
     const parsed = saved ? Number(saved) : 8453;
     return parsed === 84532 ? 84532 : 8453;
   });
@@ -72,25 +141,106 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [hbzBalance, setHbzBalance] = useState<string>('0.00');
   const [rpcHealth, setRpcHealth] = useState<RpcHealth>({ status: 'checking', latencyMs: 0 });
   const [customAddress, setCustomAddress] = useState<`0x${string}` | null>(() => {
-    const saved = localStorage.getItem('hbz_custom_contract');
+    const saved = safeStorageGet('hbz_custom_contract');
     return saved && /^0x[a-fA-F0-9]{40}$/.test(saved) ? (saved as `0x${string}`) : null;
   });
   const [contractVerified, setContractVerified] = useState<boolean>(false);
   const [contractVerificationError, setContractVerificationError] = useState<string | null>(null);
   const [isVerifyingContract, setIsVerifyingContract] = useState<boolean>(false);
-  
+  const [discoveredProviders, setDiscoveredProviders] = useState<DiscoveredWalletProvider[]>([]);
+  const [selectedProvider, setSelectedProvider] = useState<EIP1193Provider | null>(() =>
+    getFallbackInjectedProvider()
+  );
+
   // Interactive Sandbox / Demo mode toggle for pre-deployment exploration;
   // automatically switches OFF when a deployed contract verifies on Base Mainnet/Sepolia.
   const [isDemoMode, setIsDemoMode] = useState<boolean>(() => {
-    const hasContract = Boolean(getEnvContractAddress() || localStorage.getItem('hbz_custom_contract'));
-    const saved = localStorage.getItem('hbz_demo_mode');
+    const hasContract = Boolean(getEnvContractAddress() || safeStorageGet('hbz_custom_contract'));
+    const saved = safeStorageGet('hbz_demo_mode');
     if (saved !== null) return saved === 'true';
     return !hasContract;
   });
-  
+
   const demoAddress: `0x${string}` = '0x8b32A2f590F8eCb9f94F1c0E090F8014E781F39B';
 
   const [txStatus, setTxStatus] = useState<TxStatus>({ state: 'idle' });
+
+  // Discover EIP-6963 wallets + legacy window.ethereum.providers[]
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const collectLegacyProviders = (): DiscoveredWalletProvider[] => {
+      const list: DiscoveredWalletProvider[] = [];
+      const fallback = getFallbackInjectedProvider();
+      if (!fallback) return list;
+
+      const rawList = Array.isArray(fallback.providers) && fallback.providers.length > 0
+        ? fallback.providers
+        : [fallback];
+
+      rawList.forEach((prov) => {
+        if (!prov || typeof prov.request !== 'function') return;
+        const id = classifyProvider(prov);
+        const name =
+          id === 'coinbase'
+            ? 'Coinbase Wallet'
+            : id === 'rabby'
+            ? 'Rabby Wallet'
+            : id === 'metamask'
+            ? 'MetaMask'
+            : 'Browser Wallet (EIP-1193)';
+        if (!list.some((item) => item.provider === prov)) {
+          list.push({ id, name, provider: prov });
+        }
+      });
+      return list;
+    };
+
+    setDiscoveredProviders((prev) => {
+      const merged = [...prev];
+      for (const item of collectLegacyProviders()) {
+        if (!merged.some((m) => m.provider === item.provider)) {
+          merged.push(item);
+        }
+      }
+      return merged;
+    });
+
+    const handleAnnounce = (event: Event) => {
+      const customEvt = event as CustomEvent<{
+        info?: { name?: string; rdns?: string };
+        provider?: EIP1193Provider;
+      }>;
+      const info = customEvt.detail?.info;
+      const provider = customEvt.detail?.provider;
+      if (!provider || typeof provider.request !== 'function') return;
+
+      const id = classifyProvider(provider, info?.rdns, info?.name);
+      const name = info?.name || 'Browser Wallet';
+      setDiscoveredProviders((prev) => {
+        if (prev.some((p) => p.provider === provider || (info?.rdns && p.rdns === info.rdns))) {
+          return prev;
+        }
+        return [...prev, { id, name, rdns: info?.rdns, provider }];
+      });
+      setSelectedProvider((curr) => curr ?? provider);
+    };
+
+    window.addEventListener('eip6963:announceProvider', handleAnnounce);
+    try {
+      window.dispatchEvent(new Event('eip6963:requestProvider'));
+    } catch {
+      // Ignore if custom event dispatch fails
+    }
+
+    return () => {
+      window.removeEventListener('eip6963:announceProvider', handleAnnounce);
+    };
+  }, []);
+
+  const activeProvider = useMemo<EIP1193Provider | null>(() => {
+    return selectedProvider || discoveredProviders[0]?.provider || getFallbackInjectedProvider();
+  }, [selectedProvider, discoveredProviders]);
 
   // Effective contract address: environment variable or custom user override
   const contractAddress = customAddress || getEnvContractAddress();
@@ -108,7 +258,9 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     }
     if (isWrongNetwork) {
       setContractVerified(false);
-      setContractVerificationError(`Unsupported wallet chain ID ${chainId}. Switch to Base (8453) or Base Sepolia (84532).`);
+      setContractVerificationError(
+        `Unsupported wallet chain ID ${chainId}. Switch to Base (8453) or Base Sepolia (84532).`
+      );
       return false;
     }
 
@@ -152,10 +304,10 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
       // Automatically transition out of Sandbox Mode when a newly deployed/configured contract verifies on-chain
       const verifiedKey = `${effectiveTargetChainId}_${contractAddress.toLowerCase()}`;
-      if (localStorage.getItem('hbz_last_verified_contract') !== verifiedKey) {
-        localStorage.setItem('hbz_last_verified_contract', verifiedKey);
+      if (safeStorageGet('hbz_last_verified_contract') !== verifiedKey) {
+        safeStorageSet('hbz_last_verified_contract', verifiedKey);
         setIsDemoMode(false);
-        localStorage.setItem('hbz_demo_mode', 'false');
+        safeStorageSet('hbz_demo_mode', 'false');
       }
       return true;
     } catch (err: any) {
@@ -207,64 +359,67 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const toggleDemoMode = useCallback((enabled: boolean) => {
     setIsDemoMode(enabled);
-    localStorage.setItem('hbz_demo_mode', String(enabled));
+    safeStorageSet('hbz_demo_mode', String(enabled));
   }, []);
 
   const setCustomContractAddress = useCallback((addr: `0x${string}` | null) => {
     setCustomAddress(addr);
     if (addr) {
-      localStorage.setItem('hbz_custom_contract', addr);
-      localStorage.removeItem('hbz_last_verified_contract');
+      safeStorageSet('hbz_custom_contract', addr);
+      safeStorageRemove('hbz_last_verified_contract');
     } else {
-      localStorage.removeItem('hbz_custom_contract');
-      localStorage.removeItem('hbz_last_verified_contract');
+      safeStorageRemove('hbz_custom_contract');
+      safeStorageRemove('hbz_last_verified_contract');
       if (!getEnvContractAddress()) {
         setIsDemoMode(true);
-        localStorage.setItem('hbz_demo_mode', 'true');
+        safeStorageSet('hbz_demo_mode', 'true');
       }
     }
   }, []);
 
   // Update ETH and HBZ balances
-  const refreshBalances = useCallback(async (account: `0x${string}`, currentChainId: number) => {
-    if (!account) return;
-    const isSupported = SUPPORTED_CHAINS.some((c) => c.id === currentChainId);
-    if (!isSupported) {
-      setEthBalance('0.00');
-      setHbzBalance('0.00');
-      return;
-    }
-    try {
-      const client = getSharedPublicClient(currentChainId);
+  const refreshBalances = useCallback(
+    async (account: `0x${string}`, currentChainId: number) => {
+      if (!account) return;
+      const isSupported = SUPPORTED_CHAINS.some((c) => c.id === currentChainId);
+      if (!isSupported) {
+        setEthBalance('0.00');
+        setHbzBalance('0.00');
+        return;
+      }
+      try {
+        const client = getSharedPublicClient(currentChainId);
 
-      const balance = await client.getBalance({ address: account });
-      const formattedEth = parseFloat(formatEther(balance)).toFixed(4);
-      setEthBalance(formattedEth);
+        const balance = await client.getBalance({ address: account });
+        const formattedEth = parseFloat(formatEther(balance)).toFixed(4);
+        setEthBalance(formattedEth);
 
-      // Query HBZ balanceOf ONLY when contract is verified on this supported chain
-      if (contractAddress && contractVerified) {
-        try {
-          const hbzRaw = await client.readContract({
-            address: contractAddress,
-            abi: QUANTUM_HEISENBERG_ABI,
-            functionName: 'balanceOf',
-            args: [account],
-          });
-          const formattedHbz = parseFloat(formatEther(hbzRaw as bigint)).toLocaleString('en-US', {
-            maximumFractionDigits: 2,
-          });
-          setHbzBalance(formattedHbz);
-        } catch (e) {
-          console.warn('Could not read HBZ token balance from contract:', e);
+        // Query HBZ balanceOf ONLY when contract is verified on this supported chain
+        if (contractAddress && contractVerified) {
+          try {
+            const hbzRaw = await client.readContract({
+              address: contractAddress,
+              abi: QUANTUM_HEISENBERG_ABI,
+              functionName: 'balanceOf',
+              args: [account],
+            });
+            const formattedHbz = parseFloat(formatEther(hbzRaw as bigint)).toLocaleString('en-US', {
+              maximumFractionDigits: 2,
+            });
+            setHbzBalance(formattedHbz);
+          } catch (e) {
+            console.warn('Could not read HBZ token balance from contract:', e);
+            setHbzBalance('0.00');
+          }
+        } else if (!isDemoMode) {
           setHbzBalance('0.00');
         }
-      } else if (!isDemoMode) {
-        setHbzBalance('0.00');
+      } catch (err) {
+        console.warn('Error fetching wallet balances:', err);
       }
-    } catch (err) {
-      console.warn('Error fetching wallet balances:', err);
-    }
-  }, [contractAddress, contractVerified, isDemoMode]);
+    },
+    [contractAddress, contractVerified, isDemoMode]
+  );
 
   const refreshWalletBalances = useCallback(async () => {
     if (address && chainId !== null) {
@@ -278,35 +433,62 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     }
   }, [address, chainId, contractVerified, refreshBalances]);
 
-  // Connect wallet via window.ethereum
-  const connectWallet = useCallback(async (): Promise<boolean> => {
-    if (typeof window === 'undefined' || !(window as any).ethereum) {
-      setIsConnectModalOpen(true);
-      return false;
-    }
+  // Resolve target EIP-1193 provider by wallet choice
+  const resolveProviderForWallet = useCallback(
+    (preferredWalletId?: WalletOptionId): EIP1193Provider | null => {
+      if (preferredWalletId && preferredWalletId !== 'injected') {
+        const matched = discoveredProviders.find((w) => w.id === preferredWalletId);
+        if (matched) return matched.provider;
 
-    try {
-      setIsConnecting(true);
-      const ethereum = (window as any).ethereum;
-      const accounts = await ethereum.request({ method: 'eth_requestAccounts' });
-      const rawChainId = await ethereum.request({ method: 'eth_chainId' });
-      const currentChainId = parseInt(rawChainId, 16);
-
-      if (accounts && accounts.length > 0) {
-        const primary = accounts[0] as `0x${string}`;
-        setAddress(primary);
-        setChainId(currentChainId);
-        refreshBalances(primary, currentChainId);
-        return true;
+        const fallback = getFallbackInjectedProvider();
+        if (fallback) {
+          if (preferredWalletId === 'coinbase' && fallback.isCoinbaseWallet) return fallback;
+          if (preferredWalletId === 'metamask' && fallback.isMetaMask && !fallback.isRabby) return fallback;
+          if (preferredWalletId === 'rabby' && fallback.isRabby) return fallback;
+        }
+        return null;
       }
-      return false;
-    } catch (err: any) {
-      console.error('Failed to connect wallet:', err);
-      return false;
-    } finally {
-      setIsConnecting(false);
-    }
-  }, [refreshBalances]);
+
+      return activeProvider || getFallbackInjectedProvider();
+    },
+    [discoveredProviders, activeProvider]
+  );
+
+  // Connect wallet via selected EIP-1193 / EIP-6963 provider
+  const connectWallet = useCallback(
+    async (preferredWalletId?: WalletOptionId): Promise<boolean> => {
+      const targetProvider = resolveProviderForWallet(preferredWalletId);
+      if (!targetProvider) {
+        setIsConnectModalOpen(true);
+        return false;
+      }
+
+      try {
+        setIsConnecting(true);
+        setSelectedProvider(targetProvider);
+        const accounts = await targetProvider.request({ method: 'eth_requestAccounts' });
+        const rawChainId = await targetProvider.request({ method: 'eth_chainId' });
+        const currentChainId = parseInt(String(rawChainId), 16);
+
+        if (Array.isArray(accounts) && accounts.length > 0) {
+          const primary = accounts[0] as `0x${string}`;
+          setAddress(primary);
+          if (!Number.isNaN(currentChainId)) {
+            setChainId(currentChainId);
+            refreshBalances(primary, currentChainId);
+          }
+          return true;
+        }
+        return false;
+      } catch (err: any) {
+        console.error('Failed to connect wallet:', err);
+        return false;
+      } finally {
+        setIsConnecting(false);
+      }
+    },
+    [resolveProviderForWallet, refreshBalances]
+  );
 
   // Disconnect wallet
   const disconnectWallet = useCallback(() => {
@@ -337,7 +519,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         }
 
         if (!isDemoMode) {
-          if (!address || typeof window === 'undefined' || !(window as any).ethereum) {
+          const provider = activeProvider;
+          if (!address || !provider) {
             setFailedTx('Connect an EIP-1193 Base wallet to transfer HBZ.', 'Wallet Not Connected');
             return false;
           }
@@ -356,8 +539,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
             setFailedTx('Switch wallet to Base Mainnet (8453) or Base Sepolia (84532) before transferring.', 'Wrong Network');
             return false;
           }
-          const walletChainHex = await (window as any).ethereum.request({ method: 'eth_chainId' });
-          const walletChainId = parseInt(walletChainHex, 16);
+          const walletChainHex = await provider.request({ method: 'eth_chainId' });
+          const walletChainId = parseInt(String(walletChainHex), 16);
           if (walletChainId !== chainId) {
             setFailedTx(`Wallet network mismatch: expected Chain ID ${chainId}, got ${walletChainId}.`, 'Network Mismatch');
             return false;
@@ -367,7 +550,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
           const walletClient = createWalletClient({
             account: address,
             chain: isSepolia ? baseSepolia : base,
-            transport: custom((window as any).ethereum),
+            transport: custom(provider),
           });
           setPendingTx('Broadcasting HBZ Transfer...', `Transferring ${cleanAmount} HBZ to ${cleanTo}`);
           const txHash = await walletClient.writeContract({
@@ -412,6 +595,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     [
       address,
       chainId,
+      activeProvider,
       contractAddress,
       contractVerified,
       contractVerificationError,
@@ -438,58 +622,61 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, [isDemoMode, hbzBalance, setConfirmedTx]);
 
   // Switch network to Base Mainnet or Base Sepolia
-  const switchNetwork = useCallback(async (targetChainId: number) => {
-    const targetChain = SUPPORTED_CHAINS.find((c) => c.id === targetChainId);
-    if (!targetChain) return;
+  const switchNetwork = useCallback(
+    async (targetChainId: number) => {
+      const targetChain = SUPPORTED_CHAINS.find((c) => c.id === targetChainId);
+      if (!targetChain) return;
 
-    setSelectedReadChainId(targetChainId);
-    localStorage.setItem('hbz_read_chain_id', String(targetChainId));
+      setSelectedReadChainId(targetChainId);
+      safeStorageSet('hbz_read_chain_id', String(targetChainId));
 
-    if (typeof window === 'undefined' || !(window as any).ethereum) return;
-    const ethereum = (window as any).ethereum;
-    const hexChainId = `0x${targetChainId.toString(16)}`;
+      const provider = activeProvider;
+      if (!provider) return;
+      const hexChainId = `0x${targetChainId.toString(16)}`;
 
-    try {
-      await ethereum.request({
-        method: 'wallet_switchEthereumChain',
-        params: [{ chainId: hexChainId }],
-      });
-      setChainId(targetChainId);
-      if (address) refreshBalances(address, targetChainId);
-    } catch (switchError: any) {
-      // 4902: Chain not added to wallet yet
-      if (switchError.code === 4902) {
-        try {
-          await ethereum.request({
-            method: 'wallet_addEthereumChain',
-            params: [
-              {
-                chainId: hexChainId,
-                chainName: targetChain.name,
-                nativeCurrency: targetChain.nativeCurrency,
-                rpcUrls: targetChain.rpcUrls.default.http,
-                blockExplorerUrls: [targetChain.blockExplorers.default.url],
-              },
-            ],
-          });
-          setChainId(targetChainId);
-          if (address) refreshBalances(address, targetChainId);
-        } catch (addError) {
-          console.error('Failed to add chain to wallet:', addError);
+      try {
+        await provider.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: hexChainId }],
+        });
+        setChainId(targetChainId);
+        if (address) refreshBalances(address, targetChainId);
+      } catch (switchError: any) {
+        // 4902: Chain not added to wallet yet
+        if (switchError?.code === 4902) {
+          try {
+            await provider.request({
+              method: 'wallet_addEthereumChain',
+              params: [
+                {
+                  chainId: hexChainId,
+                  chainName: targetChain.name,
+                  nativeCurrency: targetChain.nativeCurrency,
+                  rpcUrls: targetChain.rpcUrls.default.http,
+                  blockExplorerUrls: [targetChain.blockExplorers.default.url],
+                },
+              ],
+            });
+            setChainId(targetChainId);
+            if (address) refreshBalances(address, targetChainId);
+          } catch (addError) {
+            console.error('Failed to add chain to wallet:', addError);
+          }
+        } else {
+          console.error('Failed to switch network:', switchError);
         }
-      } else {
-        console.error('Failed to switch network:', switchError);
       }
-    }
-  }, [address, refreshBalances]);
+    },
+    [activeProvider, address, refreshBalances]
+  );
 
-  // Listen to EIP-1193 events
+  // Listen to EIP-1193 events safely
   useEffect(() => {
-    if (typeof window === 'undefined' || !(window as any).ethereum) return;
-    const ethereum = (window as any).ethereum;
+    const provider = activeProvider;
+    if (!provider) return;
 
     const handleAccountsChanged = (accounts: string[]) => {
-      if (accounts.length === 0) {
+      if (!Array.isArray(accounts) || accounts.length === 0) {
         disconnectWallet();
       } else {
         const next = accounts[0] as `0x${string}`;
@@ -499,37 +686,56 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     };
 
     const handleChainChanged = (newChainIdHex: string) => {
-      const nextChainId = parseInt(newChainIdHex, 16);
-      setChainId(nextChainId);
-      if (address) refreshBalances(address, nextChainId);
-    };
-
-    ethereum.on('accountsChanged', handleAccountsChanged);
-    ethereum.on('chainChanged', handleChainChanged);
-
-    // Initial silent check
-    ethereum
-      .request({ method: 'eth_accounts' })
-      .then((accounts: string[]) => {
-        if (accounts && accounts.length > 0) {
-          const acc = accounts[0] as `0x${string}`;
-          setAddress(acc);
-          ethereum.request({ method: 'eth_chainId' }).then((hex: string) => {
-            const cid = parseInt(hex, 16);
-            setChainId(cid);
-            refreshBalances(acc, cid);
-          });
-        }
-      })
-      .catch(() => {});
-
-    return () => {
-      if (ethereum.removeListener) {
-        ethereum.removeListener('accountsChanged', handleAccountsChanged);
-        ethereum.removeListener('chainChanged', handleChainChanged);
+      const nextChainId = parseInt(String(newChainIdHex), 16);
+      if (!Number.isNaN(nextChainId)) {
+        setChainId(nextChainId);
+        if (address) refreshBalances(address, nextChainId);
       }
     };
-  }, [disconnectWallet, chainId, address, refreshBalances]);
+
+    try {
+      if (typeof provider.on === 'function') {
+        provider.on('accountsChanged', handleAccountsChanged);
+        provider.on('chainChanged', handleChainChanged);
+      }
+    } catch {
+      // Ignore provider event registration failures
+    }
+
+    // Initial silent check
+    if (typeof provider.request === 'function') {
+      provider
+        .request({ method: 'eth_accounts' })
+        .then((accounts: string[]) => {
+          if (Array.isArray(accounts) && accounts.length > 0) {
+            const acc = accounts[0] as `0x${string}`;
+            setAddress(acc);
+            return provider
+              .request({ method: 'eth_chainId' })
+              .then((hex: string) => {
+                const cid = parseInt(String(hex), 16);
+                if (!Number.isNaN(cid)) {
+                  setChainId(cid);
+                  refreshBalances(acc, cid);
+                }
+              })
+              .catch(() => {});
+          }
+        })
+        .catch(() => {});
+    }
+
+    return () => {
+      try {
+        if (typeof provider.removeListener === 'function') {
+          provider.removeListener('accountsChanged', handleAccountsChanged);
+          provider.removeListener('chainChanged', handleChainChanged);
+        }
+      } catch {
+        // Ignore listener cleanup errors
+      }
+    };
+  }, [activeProvider, disconnectWallet, chainId, address, refreshBalances]);
 
   // Independent RPC Health and response latency monitor (paused when browser tab is hidden)
   useEffect(() => {
@@ -581,6 +787,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       isConnectModalOpen,
       openConnectModal,
       closeConnectModal,
+      activeProvider,
+      detectedWallets: discoveredProviders,
       connectWallet,
       disconnectWallet,
       switchNetwork,
@@ -616,6 +824,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       isConnectModalOpen,
       openConnectModal,
       closeConnectModal,
+      activeProvider,
+      discoveredProviders,
       connectWallet,
       disconnectWallet,
       switchNetwork,
@@ -632,11 +842,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     ]
   );
 
-  return (
-    <WalletContext.Provider value={contextValue}>
-      {children}
-    </WalletContext.Provider>
-  );
+  return <WalletContext.Provider value={contextValue}>{children}</WalletContext.Provider>;
 }
 
 export function useWallet() {

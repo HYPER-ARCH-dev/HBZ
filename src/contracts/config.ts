@@ -31,7 +31,14 @@ export const BASE_MAINNET: ChainConfig = {
   nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   rpcUrls: {
     default: { http: ['https://mainnet.base.org'] },
-    public: { http: ['https://mainnet.base.org', 'https://base.llamarpc.com'] },
+    public: {
+      http: [
+        'https://mainnet.base.org',
+        'https://base-rpc.publicnode.com',
+        'https://base.llamarpc.com',
+        'https://1rpc.io/base',
+      ],
+    },
   },
   blockExplorers: {
     default: { name: 'BaseScan', url: 'https://basescan.org' },
@@ -48,7 +55,12 @@ export const BASE_SEPOLIA: ChainConfig = {
   nativeCurrency: { name: 'Sepolia Ether', symbol: 'ETH', decimals: 18 },
   rpcUrls: {
     default: { http: ['https://sepolia.base.org'] },
-    public: { http: ['https://sepolia.base.org'] },
+    public: {
+      http: [
+        'https://sepolia.base.org',
+        'https://base-sepolia-rpc.publicnode.com',
+      ],
+    },
   },
   blockExplorers: {
     default: { name: 'BaseScan Sepolia', url: 'https://sepolia.basescan.org' },
@@ -119,4 +131,26 @@ export function getEnvContractAddress(): `0x${string}` | null {
     return envAddr as `0x${string}`;
   }
   return null;
+}
+
+/**
+ * Resolve ordered RPC endpoint list for a given Base chain, prioritizing optional
+ * dedicated RPC environment variables before failing over across public endpoints.
+ */
+export function getConfiguredRpcUrls(chainId: number = DEFAULT_CHAIN_ID): string[] {
+  const isSepolia = chainId === 84532;
+  const cfg = isSepolia ? BASE_SEPOLIA : BASE_MAINNET;
+  const env = (import.meta as any).env || {};
+  const customRpc = (isSepolia ? env.VITE_BASE_SEPOLIA_RPC_URL : env.VITE_BASE_RPC_URL)?.trim();
+
+  const urls: string[] = [];
+  if (customRpc && /^https?:\/\/.+/.test(customRpc)) {
+    urls.push(customRpc);
+  }
+  for (const url of cfg.rpcUrls.public.http) {
+    if (!urls.includes(url)) {
+      urls.push(url);
+    }
+  }
+  return urls;
 }

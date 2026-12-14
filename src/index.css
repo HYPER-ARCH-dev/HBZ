@@ -1,24 +1,33 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    /* Phase 6 HBZ Core Brand Tokens */
-    --hbz-magenta: #EC00FF;
+    /* Light Mode Institutional Ceramic Tokens */
+    --hbz-magenta: #C026D3;
     --hbz-cobalt: #3545FF;
-    --hbz-cyan: #32DDED;
-    --hbz-obsidian: #050914;
-    --hbz-surface-deep: #0A1020;
-    --hbz-surface-elevated: #10182A;
-    --hbz-border-refined: #1D2A40;
+    --hbz-cyan: #0284C7;
+    --hbz-obsidian: #F3F6FC;
+    --hbz-surface-deep: #E8EEF7;
+    --hbz-surface-elevated: #FFFFFF;
+    --hbz-surface-sub: #F8FAFD;
+    --hbz-border-refined: #CBD5E1;
 
-    /* Phase 6 Global Typography Hierarchy Tokens */
-    --hbz-text-primary: #F1F5FF;
-    --hbz-text-secondary: #B8C5D9;
-    --hbz-text-muted: #8D9BB3;
-    --hbz-cobalt-light: #6F85FF;
-    --hbz-success: #34D399;
-    --hbz-warning: #FBBF24;
-    --hbz-error: #FB7185;
+    /* Light Mode High-Contrast Typography Hierarchy (>= 4.5:1 WCAG AA) */
+    --hbz-text-primary: #0B1324;
+    --hbz-text-secondary: #334155;
+    --hbz-text-muted: #475569;
+    --hbz-cobalt-light: #3730A3;
+    --hbz-success: #047857;
+    --hbz-warning: #B45309;
+    --hbz-error: #BE123C;
+
+    --hbz-cyan-text: #0369A1;
+    --hbz-success-text: #047857;
+    --hbz-cobalt-text: #3730A3;
+    --hbz-warning-text: #B45309;
+    --hbz-error-text: #BE123C;
+    --hbz-magenta-text: #A21CAF;
 
     /* Canonical aliases referencing root tokens */
     --quantum-navy: var(--hbz-obsidian);
@@ -30,19 +39,56 @@
 
     --hbz-deep-navy: var(--hbz-obsidian);
     --hbz-quantum-magenta: var(--hbz-magenta);
-    --hbz-quantum-violet: #8B5CF6;
+    --hbz-quantum-violet: #6D28D9;
     --hbz-precision-cyan: var(--hbz-cyan);
     --hbz-signal-gold: var(--hbz-warning);
     --hbz-nominal-green: var(--hbz-success);
 
-    --hbz-wave-opacity: 0.28;
-    --hbz-core-opacity: 0.56;
+    --hbz-wave-opacity: 0.22;
+    --hbz-core-opacity: 0.34;
+  }
+
+  html.dark {
+    /* Dark Mode Institutional HBZ Navy Tokens */
+    --hbz-magenta: #E81CFF;
+    --hbz-cobalt: #3545FF;
+    --hbz-cyan: #35D6E8;
+    --hbz-obsidian: #050B18;
+    --hbz-surface-deep: #0B1426;
+    --hbz-surface-elevated: #101B33;
+    --hbz-surface-sub: #081022;
+    --hbz-border-refined: #1B2945;
+
+    /* Unified Radius & Elevation Tokens */
+    --hbz-radius-panel: 1rem;
+    --hbz-radius-inner: 0.75rem;
+    --hbz-radius-control: 0.5rem;
+
+    /* Dark Mode Global Typography Hierarchy Tokens */
+    --hbz-text-primary: #F1F5FF;
+    --hbz-text-secondary: #B8C7DE;
+    --hbz-text-muted: #8FA3C2;
+    --hbz-cobalt-light: #6F85FF;
+    --hbz-success: #34D399;
+    --hbz-warning: #FBBF24;
+    --hbz-error: #FB7185;
+
+    --hbz-cyan-text: #35D6E8;
+    --hbz-success-text: #34D399;
+    --hbz-cobalt-text: #6F85FF;
+    --hbz-warning-text: #FBBF24;
+    --hbz-error-text: #FB7185;
+    --hbz-magenta-text: #E81CFF;
+
+    --hbz-quantum-violet: #8B5CF6;
+    --hbz-wave-opacity: 0.24;
+    --hbz-core-opacity: 0.48;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #050914;
-    color: #F1F5FF;
+    background-color: var(--hbz-obsidian);
+    color: var(--hbz-text-primary);
     font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -50,8 +96,8 @@
   }
 
   body {
-    background-color: #050914;
-    color: #F1F5FF;
+    background-color: var(--hbz-obsidian);
+    color: var(--hbz-text-primary);
     overflow-x: clip;
   }
 }
@@ -69,44 +115,76 @@
 
 /* Subtle Quantum Hairline Dividers */
 .border-subtle {
+  border-color: rgba(15, 23, 42, 0.10);
+}
+
+html.dark .border-subtle {
   border-color: rgba(255, 255, 255, 0.08);
 }
 
 .divide-subtle > :not(:last-child) {
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+html.dark .divide-subtle > :not(:last-child) {
   border-color: rgba(255, 255, 255, 0.07);
 }
 
-/* Quantum Cosmic Spatial Canvas */
+/* Institutional DeFi Deep Obsidian Canvas & Ceramic Light Substrate */
 .bg-quantum-grid {
-  background-color: #050914;
+  background-color: #F8FAFC;
   background-image:
-    radial-gradient(ellipse 90% 52% at 50% -6%, rgba(53, 69, 255, 0.11), transparent 68%),
-    radial-gradient(ellipse 60% 42% at 86% 12%, rgba(236, 0, 255, 0.055), transparent 64%),
-    radial-gradient(ellipse 55% 40% at 14% 72%, rgba(50, 221, 237, 0.05), transparent 64%),
-    linear-gradient(to right, rgba(111, 133, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(111, 133, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-  background-position: center top, center top, center bottom, center center, center center;
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(2, 132, 199, 0.04), transparent 70%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  background-position: center top, center center, center center;
 }
 
-/* Phase 4.5 / 6.5: Institutional Holographic Surface Finishing & Layered Depth */
+html.dark .bg-quantum-grid {
+  background-color: #050B18;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -12%, rgba(53, 214, 232, 0.045), transparent 72%),
+    radial-gradient(ellipse 50% 35% at 85% 4%, rgba(232, 28, 255, 0.025), transparent 70%),
+    linear-gradient(to right, rgba(143, 163, 194, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 163, 194, 0.024) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  background-position: center top, center top, center center, center center;
+}
+
+/* Institutional Holographic Surface Finishing & Layered Depth */
 .quantum-panel {
   position: relative;
+  color: var(--hbz-text-primary);
   background: linear-gradient(
     158deg,
-    rgba(13, 21, 40, 0.90) 0%,
-    rgba(7, 12, 24, 0.88) 52%,
-    rgba(12, 20, 38, 0.92) 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(248, 250, 254, 0.94) 52%,
+    rgba(255, 255, 255, 0.98) 100%
   );
-  border: 1px solid rgba(111, 133, 255, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.42);
   box-shadow:
-    0 18px 44px -16px rgba(0, 0, 0, 0.70),
-    inset 0 1px 0 0 rgba(241, 245, 255, 0.07),
-    inset 0 -1px 0 0 rgba(53, 69, 255, 0.08);
+    0 12px 32px -12px rgba(15, 23, 42, 0.09),
+    0 2px 6px -1px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
   transition:
     border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .quantum-panel {
+  background: linear-gradient(
+    158deg,
+    rgba(13, 23, 44, 0.92) 0%,
+    rgba(11, 20, 38, 0.90) 52%,
+    rgba(8, 15, 30, 0.94) 100%
+  );
+  border: 1px solid rgba(143, 163, 194, 0.14);
+  box-shadow:
+    0 18px 44px -18px rgba(2, 6, 16, 0.78),
+    inset 0 1px 0 0 rgba(241, 245, 255, 0.065),
+    inset 0 -1px 0 0 rgba(53, 214, 232, 0.05);
 }
 
 .quantum-panel::before {
@@ -117,56 +195,139 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(236, 0, 255, 0.34) 22%,
-    rgba(139, 92, 246, 0.45) 42%,
-    rgba(53, 69, 255, 0.52) 60%,
-    rgba(50, 221, 237, 0.52) 82%,
+    rgba(192, 38, 211, 0.42) 22%,
+    rgba(109, 40, 217, 0.50) 42%,
+    rgba(53, 69, 255, 0.58) 60%,
+    rgba(2, 132, 199, 0.62) 82%,
     transparent 100%
   );
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 0.78;
   transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+html.dark .quantum-panel::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 28, 255, 0.32) 22%,
+    rgba(139, 92, 246, 0.42) 42%,
+    rgba(53, 69, 255, 0.48) 60%,
+    rgba(53, 214, 232, 0.50) 82%,
+    transparent 100%
+  );
+  opacity: 0.7;
+}
+
 .quantum-panel:hover {
+  border-color: rgba(53, 69, 255, 0.34);
+  box-shadow:
+    0 18px 40px -14px rgba(15, 23, 42, 0.13),
+    0 4px 10px -2px rgba(2, 132, 199, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+html.dark .quantum-panel:hover {
   border-color: rgba(111, 133, 255, 0.32);
   box-shadow:
     0 22px 52px -16px rgba(6, 16, 40, 0.78),
     inset 0 1px 0 0 rgba(241, 245, 255, 0.13),
-    inset 0 -1px 0 0 rgba(50, 221, 237, 0.12);
+    inset 0 -1px 0 0 rgba(53, 214, 232, 0.12);
 }
 
 .quantum-panel:hover::before {
-  opacity: 0.96;
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quantum-panel::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      rgba(2, 132, 199, 0.45),
+      rgba(53, 69, 255, 0.25) 38%,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.dark .quantum-panel::after {
+    background: radial-gradient(
+      260px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      rgba(53, 214, 232, 0.42),
+      rgba(111, 133, 255, 0.24) 38%,
+      transparent 72%
+    );
+  }
+
+  .quantum-panel:hover::after {
+    opacity: 1;
+  }
 }
 
 /* Interactive Focus Illumination for Selected Quantum Module */
 .quantum-panel-active {
-  border-color: rgba(50, 221, 237, 0.40) !important;
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow:
+    0 18px 42px -14px rgba(2, 132, 199, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+html.dark .quantum-panel-active {
+  border-color: rgba(53, 214, 232, 0.40);
   box-shadow:
     0 22px 54px -16px rgba(10, 28, 62, 0.82),
     inset 0 1px 0 0 rgba(241, 245, 255, 0.18),
-    0 0 26px -12px rgba(50, 221, 237, 0.24) !important;
+    0 0 26px -12px rgba(53, 214, 232, 0.24);
 }
 
 .quantum-panel-active::before {
-  opacity: 1 !important;
+  opacity: 1;
 }
 
-/* Phase 5: Obsidian Cryptographic Security Surface (Vault & Modals) */
+/* Cryptographic Security Surface (Vault, Popovers & Modals) */
 .quantum-vault-surface {
   position: relative;
+  color: var(--hbz-text-primary);
   background: linear-gradient(
     162deg,
-    rgba(6, 10, 22, 0.97) 0%,
-    rgba(9, 15, 30, 0.96) 55%,
-    rgba(12, 20, 40, 0.98) 100%
+    rgba(255, 255, 255, 0.99) 0%,
+    rgba(246, 249, 255, 0.98) 55%,
+    rgba(255, 255, 255, 0.99) 100%
   );
-  border: 1px solid rgba(111, 133, 255, 0.24);
+  border: 1px solid rgba(148, 163, 184, 0.48);
   box-shadow:
-    0 28px 64px -16px rgba(0, 0, 0, 0.88),
-    inset 0 1px 0 0 rgba(241, 245, 255, 0.10),
-    inset 0 -1px 0 0 rgba(50, 221, 237, 0.09);
+    0 24px 56px -12px rgba(15, 23, 42, 0.20),
+    0 4px 12px -2px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+html.dark .quantum-vault-surface {
+  background: linear-gradient(
+    162deg,
+    rgba(5, 11, 24, 0.98) 0%,
+    rgba(11, 20, 38, 0.97) 55%,
+    rgba(14, 24, 46, 0.98) 100%
+  );
+  border: 1px solid rgba(143, 163, 194, 0.22);
+  box-shadow:
+    0 28px 64px -16px rgba(2, 5, 14, 0.90),
+    inset 0 1px 0 0 rgba(241, 245, 255, 0.09),
+    inset 0 -1px 0 0 rgba(53, 214, 232, 0.08);
 }
 
 .quantum-vault-surface::before {
@@ -177,12 +338,23 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(236, 0, 255, 0.42) 25%,
-    rgba(111, 133, 255, 0.56) 55%,
-    rgba(50, 221, 237, 0.58) 80%,
+    rgba(192, 38, 211, 0.45) 25%,
+    rgba(53, 69, 255, 0.58) 55%,
+    rgba(2, 132, 199, 0.62) 80%,
     transparent 100%
   );
   pointer-events: none;
+}
+
+html.dark .quantum-vault-surface::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 28, 255, 0.42) 25%,
+    rgba(111, 133, 255, 0.56) 55%,
+    rgba(53, 214, 232, 0.58) 80%,
+    transparent 100%
+  );
 }
 
 .quantum-horizon-divider {
@@ -190,40 +362,74 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(236, 0, 255, 0.26) 22%,
-    rgba(139, 92, 246, 0.30) 42%,
-    rgba(53, 69, 255, 0.34) 62%,
-    rgba(50, 221, 237, 0.38) 82%,
+    rgba(192, 38, 211, 0.30) 22%,
+    rgba(109, 40, 217, 0.34) 42%,
+    rgba(53, 69, 255, 0.38) 62%,
+    rgba(2, 132, 199, 0.42) 82%,
     transparent 100%
   );
 }
 
-/* Phase 6: Subsystem Color Architecture & Distinctive Module Surfaces */
+html.dark .quantum-horizon-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 28, 255, 0.26) 22%,
+    rgba(139, 92, 246, 0.30) 42%,
+    rgba(53, 69, 255, 0.34) 62%,
+    rgba(53, 214, 232, 0.38) 82%,
+    transparent 100%
+  );
+}
+
+/* Subsystem Color Architecture & Distinctive Module Surfaces */
 .quantum-card-elevated {
   position: relative;
-  background: linear-gradient(160deg, #10182A 0%, #0A1020 100%);
-  border: 1px solid #1D2A40;
+  color: var(--hbz-text-primary);
+  background: linear-gradient(160deg, #FFFFFF 0%, #F7FAFF 100%);
+  border: 1px solid #CBD5E1;
   box-shadow:
-    0 16px 36px -12px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(241, 245, 255, 0.06),
-    inset 0 -1px 0 rgba(53, 69, 255, 0.08);
+    0 12px 28px -12px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.quantum-card-elevated:hover {
-  border-color: rgba(50, 221, 237, 0.34);
+html.dark .quantum-card-elevated {
+  background: linear-gradient(160deg, #0E182D 0%, #0B1426 100%);
+  border: 1px solid #1B2945;
   box-shadow:
-    0 20px 48px -12px rgba(5, 9, 20, 0.85),
-    inset 0 1px 0 rgba(50, 221, 237, 0.14),
-    inset 0 -1px 0 rgba(139, 92, 246, 0.10);
+    0 16px 36px -14px rgba(2, 6, 16, 0.72),
+    inset 0 1px 0 rgba(241, 245, 255, 0.06),
+    inset 0 -1px 0 rgba(53, 214, 232, 0.05);
 }
 
-/* Prediction Mining: Commit Phase Surface (Quantum Magenta #EC00FF) */
+.quantum-card-elevated:hover {
+  border-color: rgba(2, 132, 199, 0.42);
+  box-shadow:
+    0 16px 36px -12px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+html.dark .quantum-card-elevated:hover {
+  border-color: rgba(53, 214, 232, 0.34);
+  box-shadow:
+    0 20px 48px -14px rgba(5, 11, 24, 0.86),
+    inset 0 1px 0 rgba(53, 214, 232, 0.14),
+    inset 0 -1px 0 rgba(232, 28, 255, 0.08);
+}
+
+/* Prediction Mining: Commit Phase Surface (Quantum Magenta) */
 .quantum-surface-commit {
   position: relative;
-  background: linear-gradient(160deg, rgba(16, 24, 42, 0.95) 0%, rgba(10, 16, 32, 0.94) 55%, rgba(26, 12, 36, 0.96) 100%);
-  border: 1px solid rgba(236, 0, 255, 0.28);
-  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(236, 0, 255, 0.15);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 246, 255, 0.96) 55%, rgba(250, 240, 255, 0.98) 100%);
+  border: 1px solid rgba(192, 38, 211, 0.30);
+  box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.dark .quantum-surface-commit {
+  background: linear-gradient(160deg, rgba(16, 24, 42, 0.95) 0%, rgba(10, 16, 32, 0.94) 55%, rgba(24, 12, 34, 0.96) 100%);
+  border: 1px solid rgba(232, 28, 255, 0.28);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(232, 28, 255, 0.15);
 }
 
 .quantum-surface-commit::before {
@@ -231,13 +437,23 @@
   position: absolute;
   inset: 0 20% auto 20%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(236, 0, 255, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(192, 38, 211, 0.65), transparent);
   pointer-events: none;
 }
 
-/* Prediction Mining: Reveal Phase Surface (Electric Cobalt Blue #3545FF) */
+html.dark .quantum-surface-commit::before {
+  background: linear-gradient(90deg, transparent, rgba(232, 28, 255, 0.65), transparent);
+}
+
+/* Prediction Mining: Reveal Phase Surface (Electric Cobalt Blue) */
 .quantum-surface-reveal {
   position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 247, 255, 0.96) 55%, rgba(238, 242, 255, 0.98) 100%);
+  border: 1px solid rgba(53, 69, 255, 0.30);
+  box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.dark .quantum-surface-reveal {
   background: linear-gradient(160deg, rgba(16, 24, 42, 0.95) 0%, rgba(10, 16, 32, 0.94) 55%, rgba(12, 20, 52, 0.96) 100%);
   border: 1px solid rgba(53, 69, 255, 0.32);
   box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(111, 133, 255, 0.18);
@@ -248,16 +464,26 @@
   position: absolute;
   inset: 0 20% auto 20%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(111, 133, 255, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(53, 69, 255, 0.65), transparent);
   pointer-events: none;
 }
 
-/* Prediction Mining: Settlement Phase Surface (Quantum Cyan #32DDED) */
+html.dark .quantum-surface-reveal::before {
+  background: linear-gradient(90deg, transparent, rgba(111, 133, 255, 0.7), transparent);
+}
+
+/* Prediction Mining: Settlement Phase Surface (Quantum Cyan) */
 .quantum-surface-settle {
   position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 249, 255, 0.96) 55%, rgba(235, 247, 255, 0.98) 100%);
+  border: 1px solid rgba(2, 132, 199, 0.30);
+  box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.dark .quantum-surface-settle {
   background: linear-gradient(160deg, rgba(16, 24, 42, 0.95) 0%, rgba(10, 16, 32, 0.94) 55%, rgba(10, 28, 44, 0.96) 100%);
-  border: 1px solid rgba(50, 221, 237, 0.3);
-  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(50, 221, 237, 0.16);
+  border: 1px solid rgba(53, 214, 232, 0.3);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(53, 214, 232, 0.16);
 }
 
 .quantum-surface-settle::before {
@@ -265,13 +491,23 @@
   position: absolute;
   inset: 0 20% auto 20%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(50, 221, 237, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(2, 132, 199, 0.65), transparent);
   pointer-events: none;
 }
 
-/* Scientific Visualization & Historical Analytics Surface (Cobalt-to-Cyan) */
+html.dark .quantum-surface-settle::before {
+  background: linear-gradient(90deg, transparent, rgba(53, 214, 232, 0.7), transparent);
+}
+
+/* Scientific Visualization & Historical Analytics Surface */
 .quantum-surface-analytics {
   position: relative;
+  background: linear-gradient(162deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 250, 255, 0.96) 60%, rgba(241, 247, 255, 0.98) 100%);
+  border: 1px solid rgba(53, 69, 255, 0.24);
+  box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.dark .quantum-surface-analytics {
   background: linear-gradient(162deg, rgba(16, 24, 42, 0.94) 0%, rgba(10, 16, 32, 0.92) 60%, rgba(10, 22, 38, 0.95) 100%);
   border: 1px solid rgba(53, 69, 255, 0.24);
   box-shadow: 0 20px 46px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(111, 133, 255, 0.12);
@@ -282,13 +518,19 @@
   position: absolute;
   inset: 0 15% auto 15%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(53, 69, 255, 0.54), rgba(139, 92, 246, 0.44), rgba(50, 221, 237, 0.56), transparent);
+  background: linear-gradient(90deg, transparent, rgba(53, 69, 255, 0.54), rgba(109, 40, 217, 0.44), rgba(2, 132, 199, 0.56), transparent);
   pointer-events: none;
 }
 
 /* Protocol & Tokenomics Blueprint Surface */
 .quantum-surface-protocol {
   position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 248, 255, 0.96) 100%);
+  border: 1px solid rgba(53, 69, 255, 0.24);
+  box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.dark .quantum-surface-protocol {
   background: linear-gradient(160deg, rgba(14, 22, 38, 0.96) 0%, rgba(8, 14, 28, 0.94) 100%);
   border: 1px solid rgba(53, 69, 255, 0.28);
   box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(111, 133, 255, 0.14);
@@ -299,16 +541,22 @@
   position: absolute;
   inset: 0 18% auto 18%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(111, 133, 255, 0.6), transparent);
+  background: linear-gradient(90deg, transparent, rgba(53, 69, 255, 0.58), transparent);
   pointer-events: none;
 }
 
 /* Rewards & Settlement Distribution Surface */
 .quantum-surface-rewards {
   position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 250, 255, 0.96) 55%, rgba(248, 245, 255, 0.98) 100%);
+  border: 1px solid rgba(2, 132, 199, 0.26);
+  box-shadow: 0 14px 36px -14px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.dark .quantum-surface-rewards {
   background: linear-gradient(160deg, rgba(16, 24, 42, 0.95) 0%, rgba(10, 16, 32, 0.94) 55%, rgba(20, 18, 38, 0.96) 100%);
-  border: 1px solid rgba(50, 221, 237, 0.25);
-  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(236, 0, 255, 0.12);
+  border: 1px solid rgba(53, 214, 232, 0.25);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(232, 28, 255, 0.12);
 }
 
 .quantum-surface-rewards::before {
@@ -316,41 +564,69 @@
   position: absolute;
   inset: 0 16% auto 16%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(50, 221, 237, 0.58), rgba(139, 92, 246, 0.45), rgba(236, 0, 255, 0.42), transparent);
+  background: linear-gradient(90deg, transparent, rgba(2, 132, 199, 0.58), rgba(109, 40, 217, 0.45), rgba(192, 38, 211, 0.42), transparent);
   pointer-events: none;
 }
 
 /* High-Contrast Quantum Form Inputs */
 .quantum-input-field {
-  background-color: #0A1020;
-  border: 1px solid #1D2A40;
-  color: #F1F5FF;
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0B1324;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
+html.dark .quantum-input-field {
+  background-color: #081022;
+  border: 1px solid #1B2945;
+  color: #F1F5FF;
+}
+
 .quantum-input-field:focus {
-  border-color: #32DDED;
-  box-shadow: 0 0 0 1px rgba(50, 221, 237, 0.35);
+  border-color: #0284C7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.20);
   outline: none;
 }
 
-.quantum-input-field::placeholder {
-  color: #8D9BB3;
+html.dark .quantum-input-field:focus {
+  border-color: #35D6E8;
+  box-shadow: 0 0 0 2px rgba(53, 214, 232, 0.25);
 }
 
-/* Phase 3 & 4.5: Serene Architectural HUD Panel (Zero backdrop-filter over active WebGL) */
+.quantum-input-field::placeholder {
+  color: #64748B;
+}
+
+html.dark .quantum-input-field::placeholder {
+  color: #8FA3C2;
+}
+
+/* Architectural HUD Panel */
 .holo-hud-panel {
   position: relative;
   background: linear-gradient(
     160deg,
-    rgba(5, 9, 20, 0.92) 0%,
-    rgba(10, 16, 32, 0.89) 60%,
-    rgba(14, 23, 44, 0.91) 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(246, 249, 255, 0.94) 60%,
+    rgba(240, 245, 255, 0.96) 100%
   );
-  border: 1px solid rgba(111, 133, 255, 0.22);
+  border: 1px solid rgba(148, 163, 184, 0.44);
   box-shadow:
-    0 18px 46px -14px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 0 rgba(241, 245, 255, 0.12);
+    0 14px 36px -14px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+html.dark .holo-hud-panel {
+  background: linear-gradient(
+    160deg,
+    rgba(5, 11, 24, 0.94) 0%,
+    rgba(11, 20, 38, 0.91) 60%,
+    rgba(14, 24, 46, 0.93) 100%
+  );
+  border: 1px solid rgba(143, 163, 194, 0.18);
+  box-shadow:
+    0 18px 46px -14px rgba(2, 6, 16, 0.80),
+    inset 0 1px 0 0 rgba(241, 245, 255, 0.10);
 }
 
 .holo-hud-panel::before {
@@ -361,13 +637,25 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(236, 0, 255, 0.44) 24%,
-    rgba(139, 92, 246, 0.52) 44%,
+    rgba(192, 38, 211, 0.44) 24%,
+    rgba(109, 40, 217, 0.52) 44%,
     rgba(53, 69, 255, 0.62) 62%,
-    rgba(50, 221, 237, 0.58) 82%,
+    rgba(2, 132, 199, 0.58) 82%,
     transparent 100%
   );
   pointer-events: none;
+}
+
+html.dark .holo-hud-panel::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 28, 255, 0.44) 24%,
+    rgba(139, 92, 246, 0.52) 44%,
+    rgba(53, 69, 255, 0.62) 62%,
+    rgba(53, 214, 232, 0.58) 82%,
+    transparent 100%
+  );
 }
 
 .holo-hud-panel::after {
@@ -378,7 +666,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(111, 133, 255, 0.3) 50%,
+    rgba(53, 69, 255, 0.25) 50%,
     transparent 100%
   );
   pointer-events: none;
@@ -401,10 +689,19 @@
 /* Recessed Quantum Telemetry Wells & Operational Bays */
 .dapp-well,
 .quantum-chamber {
-  background: linear-gradient(180deg, rgba(6, 10, 21, 0.92) 0%, rgba(10, 16, 32, 0.86) 100%);
-  border: 1px solid rgba(111, 133, 255, 0.12);
+  background: linear-gradient(180deg, #EEF3FA 0%, #F6F9FE 100%);
+  border: 1px solid #CBD5E1;
   box-shadow:
-    inset 0 2px 12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 3px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+html.dark .dapp-well,
+html.dark .quantum-chamber {
+  background: linear-gradient(180deg, rgba(5, 11, 24, 0.94) 0%, rgba(11, 20, 38, 0.88) 100%);
+  border: 1px solid rgba(143, 163, 194, 0.12);
+  box-shadow:
+    inset 0 2px 12px rgba(2, 6, 16, 0.55),
     inset 0 1px 0 rgba(241, 245, 255, 0.04);
 }
 
@@ -445,6 +742,10 @@
 
 /* Atmospheric Quantum Typography Glow */
 .quantum-glow-text {
+  text-shadow: none;
+}
+
+html.dark .quantum-glow-text {
   text-shadow: 0 0 28px rgba(111, 133, 255, 0.30);
 }
 
@@ -622,12 +923,12 @@
     transform: scale(1);
   }
   31% {
-    color: #32DDED;
+    color: #35D6E8;
     opacity: 1;
     transform: scale(1.08);
   }
   46% {
-    color: #32DDED;
+    color: #35D6E8;
     opacity: 0.96;
     transform: scale(1.02);
   }
@@ -829,7 +1130,7 @@
 
 .hbz-logo-core-ignite {
   transform-origin: center;
-  filter: drop-shadow(0 0 4px rgba(50, 221, 237, 0.38));
+  filter: drop-shadow(0 0 4px rgba(53, 214, 232, 0.38));
   will-change: transform, opacity;
   animation: hbz-logo-core-ignite 3.6s ease-in-out infinite;
 }
@@ -854,6 +1155,143 @@
   animation: hbz-spin-ccw 68s linear infinite;
 }
 
+/* Unified Footer 3D Optical Conduit Current Animations */
+@keyframes hbz-footer-flow-stream {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hbz-footer-flow-spark {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hbz-footer-ring-orbit {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hbz-footer-flow-stream {
+  animation: hbz-footer-flow-stream 2.8s linear infinite;
+}
+
+.hbz-footer-flow-spark {
+  animation: hbz-footer-flow-spark 1.85s linear infinite;
+}
+
+.hbz-footer-ring-orbit {
+  animation: hbz-footer-ring-orbit 5.4s linear infinite;
+}
+
+/* Overview, Protocol & Docs 3D Optical Conduit Current Animations */
+@keyframes hbz-hero-flow-stream {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hbz-hero-flow-spark {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hbz-hero-node-pulse {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.98;
+  }
+}
+
+.hbz-hero-flow-stream {
+  animation: hbz-hero-flow-stream 2.35s linear infinite;
+}
+
+.hbz-hero-flow-spark {
+  animation: hbz-hero-flow-spark 1.55s linear infinite;
+}
+
+.hbz-hero-ring-orbit {
+  animation: hbz-footer-ring-orbit 4.8s linear infinite;
+}
+
+.hbz-hero-ring-orbit-rev {
+  animation: hbz-footer-ring-orbit 6.4s linear infinite reverse;
+}
+
+.hbz-hero-node-pulse {
+  animation: hbz-hero-node-pulse 2.8s ease-in-out infinite;
+}
+
+/* Tokenomics Post-Settlement HBZ Coin Transit (Compositor-Only) */
+@keyframes hbz-coin-flow-x {
+  0% {
+    transform: translate3d(-12px, 0, 0) scale(0.86);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(8px, 0, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(68px, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(86px, 0, 0) scale(0.86);
+    opacity: 0;
+  }
+}
+
+@keyframes hbz-coin-flow-y {
+  0% {
+    transform: translate3d(0, -10px, 0) scale(0.86);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0, 6px, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 32px, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 44px, 0) scale(0.86);
+    opacity: 0;
+  }
+}
+
+.hbz-coin-flow-x {
+  animation: hbz-coin-flow-x 3.4s cubic-bezier(0.32, 0.08, 0.24, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.hbz-coin-flow-y {
+  animation: hbz-coin-flow-y 3.4s cubic-bezier(0.32, 0.08, 0.24, 1) infinite;
+  will-change: transform, opacity;
+}
+
 /* Automatic Background Animation Pause When Tab Is Hidden */
 .hbz-tab-hidden * {
   animation-play-state: paused !important;
@@ -865,23 +1303,94 @@
   contain-intrinsic-size: auto 420px;
 }
 
-/* Custom Dark Scrollbar */
+/* Custom Light & Dark Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070B16;
+  background: #E8EEF7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(50, 221, 237, 0.24);
+  background: rgba(15, 23, 42, 0.22);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(50, 221, 237, 0.45);
+  background: rgba(2, 132, 199, 0.48);
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #050B18;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(53, 214, 232, 0.24);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(53, 214, 232, 0.45);
+}
+
+/* HBZ Institutional Floating Glass Navigation */
+.hbz-nav-shell {
+  position: relative;
+  background: linear-gradient(180deg, rgba(11, 20, 38, 0.92) 0%, rgba(5, 11, 24, 0.97) 100%);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    0 18px 42px -12px rgba(2, 6, 18, 0.65),
+    0 4px 14px -4px rgba(5, 11, 24, 0.38),
+    -8px 0 24px -14px rgba(232, 28, 255, 0.22),
+    8px 0 24px -14px rgba(53, 214, 232, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 -1px 0 rgba(53, 214, 232, 0.10);
+}
+
+.hbz-nav-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    96deg,
+    rgba(232, 28, 255, 0.46) 0%,
+    rgba(111, 133, 255, 0.24) 48%,
+    rgba(53, 214, 232, 0.50) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hbz-nav-pill-active {
+  background: linear-gradient(
+    160deg,
+    rgba(232, 28, 255, 0.12) 0%,
+    rgba(11, 26, 52, 0.95) 48%,
+    rgba(53, 214, 232, 0.18) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(53, 214, 232, 0.36),
+    inset 0 0 14px rgba(53, 214, 232, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 4px 16px -6px rgba(53, 214, 232, 0.28);
+}
+
+.hbz-nav-indicator {
+  background: linear-gradient(90deg, #E81CFF 0%, #7C6BFF 50%, #35D6E8 100%);
+  box-shadow:
+    0 0 10px rgba(53, 214, 232, 0.52),
+    0 0 5px rgba(232, 28, 255, 0.32);
 }
 
 /* Reduced Motion Accessibility Compliance */
@@ -893,7 +1402,9 @@
   .quantum-panel,
   .quantum-panel::before,
   .quantum-card-elevated,
-  .quantum-input-field {
+  .quantum-input-field,
+  .hbz-nav-item,
+  .hbz-nav-pill-active {
     transition: none !important;
   }
 
@@ -923,6 +1434,16 @@
   .hbz-card-trace-pulse,
   .hbz-core-oct-orbit,
   .hbz-core-oct-orbit-rev,
+  .hbz-footer-flow-stream,
+  .hbz-footer-flow-spark,
+  .hbz-footer-ring-orbit,
+  .hbz-hero-flow-stream,
+  .hbz-hero-flow-spark,
+  .hbz-hero-ring-orbit,
+  .hbz-hero-ring-orbit-rev,
+  .hbz-hero-node-pulse,
+  .hbz-coin-flow-x,
+  .hbz-coin-flow-y,
   .holo-border-reactive::before {
     animation: none !important;
     transform: none !important;

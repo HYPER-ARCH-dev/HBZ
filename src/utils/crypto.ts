@@ -119,16 +119,25 @@ export function loadAllCommitments(): StoredCommitment[] {
   }
 }
 
+function safeSetVaultStorage(value: string): void {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(LOCAL_STORAGE_KEY, value);
+    }
+  } catch (err) {
+    console.warn('Unable to persist commitment vault to localStorage:', err);
+  }
+}
+
 /**
  * Save a newly created commitment locally (scoped by chainId, contractAddress, epochId, minerAddress)
  */
 export function saveCommitment(commitment: StoredCommitment): void {
-  if (typeof localStorage === 'undefined') return;
   const all = loadAllCommitments();
   const targetKey = getCommitmentKey(commitment);
   const filtered = all.filter((c) => getCommitmentKey(c) !== targetKey);
   filtered.push(commitment);
-  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(filtered));
+  safeSetVaultStorage(JSON.stringify(filtered));
 }
 
 /**
@@ -140,7 +149,6 @@ export function removeCommitment(
   chainId?: number,
   contractAddress?: string
 ): void {
-  if (typeof localStorage === 'undefined') return;
   const all = loadAllCommitments();
   const targetKey = getCommitmentKey({
     epochId,
@@ -149,7 +157,7 @@ export function removeCommitment(
     contractAddress,
   });
   const filtered = all.filter((c) => getCommitmentKey(c) !== targetKey);
-  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(filtered));
+  safeSetVaultStorage(JSON.stringify(filtered));
 }
 
 /**
@@ -186,7 +194,6 @@ export function markCommitmentRevealed(
   chainId?: number,
   contractAddress?: string
 ): void {
-  if (typeof localStorage === 'undefined') return;
   const all = loadAllCommitments();
   const epStr = String(epochId);
   const minerNorm = minerAddress.toLowerCase();
@@ -203,7 +210,7 @@ export function markCommitmentRevealed(
     }
     return c;
   });
-  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
+  safeSetVaultStorage(JSON.stringify(updated));
 }
 
 /**
@@ -224,10 +231,9 @@ export function exportCommitmentsJson(): string {
     backedUp: true,
     backedUpAt: Date.now(),
   }));
-  if (typeof localStorage !== 'undefined') {
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updated));
-  }
-  return JSON.stringify(updated, null, 2);
+  const serialized = JSON.stringify(updated, null, 2);
+  safeSetVaultStorage(JSON.stringify(updated));
+  return serialized;
 }
 
 /**

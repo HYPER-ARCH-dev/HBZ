@@ -1,5 +1,5 @@
-import React from 'react';
 import { EpochData, EpochPhase } from '../types/protocol';
+import { useTheme } from '../context/ThemeContext';
 import { computeEpochRemainingSeconds, useEpochNowSeconds } from '../utils/epochClock';
 import { formatCountdown } from '../utils/formatters';
 
@@ -127,6 +127,7 @@ export function LiveEpochGaugeRing({
   phaseAccentHex: string;
   currentPhaseIdx: number;
 }) {
+  const { isDark } = useTheme();
   const nowSec = useEpochNowSeconds();
   const remaining = computeEpochRemainingSeconds(epochData, epochPhase, nowSec);
   const activeWindowProgressPct = computeActiveWindowProgress(
@@ -161,7 +162,7 @@ export function LiveEpochGaugeRing({
           cy="32"
           r="28.5"
           fill="none"
-          stroke="rgba(148,178,224,0.12)"
+          stroke={isDark ? 'rgba(148,178,224,0.12)' : 'rgba(51,65,85,0.16)'}
           strokeWidth="1"
           strokeDasharray="16 3.9"
         />
@@ -171,7 +172,7 @@ export function LiveEpochGaugeRing({
             cy="32"
             r={ringRadius}
             fill="none"
-            stroke="rgba(255,255,255,0.08)"
+            stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.12)'}
             strokeWidth="4"
           />
           <circle
@@ -188,7 +189,7 @@ export function LiveEpochGaugeRing({
           />
         </g>
       </svg>
-      <span className="absolute text-[10px] font-mono-num font-bold text-[#F1F5FF]">
+      <span className="absolute text-[10px] font-mono-num font-bold text-[#0B1324] dark:text-[#F1F5FF]">
         {Math.round(offline ? 0 : phaseProgressPct)}%
       </span>
     </div>
@@ -212,6 +213,7 @@ export function LiveRoundEngineRing({
   dotRadius?: number;
   dotOpacity?: number;
 }) {
+  const { isDark } = useTheme();
   const nowSec = useEpochNowSeconds();
   const remaining = computeEpochRemainingSeconds(epochData, epochPhase, nowSec);
   const activeWindowProgressPct = computeActiveWindowProgress(
@@ -225,7 +227,14 @@ export function LiveRoundEngineRing({
 
   return (
     <svg viewBox="0 0 44 44" className="w-11 h-11 shrink-0" aria-hidden="true">
-      <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="3" />
+      <circle
+        cx="22"
+        cy="22"
+        r="18"
+        fill="none"
+        stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.12)'}
+        strokeWidth="3"
+      />
       <g className="-rotate-90 origin-center">
         <circle
           cx="22"
@@ -287,17 +296,17 @@ export function LiveEpochStepBars({
           : '0%';
         return (
           <div key={step.id} className="space-y-1.5">
-            <div className="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+            <div className="h-1.5 rounded-full bg-slate-200 dark:bg-white/[0.06] overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-500 ${
                   isDone
-                    ? 'bg-[#34D399]'
+                    ? 'bg-[#059669] dark:bg-[#34D399]'
                     : isActive
                     ? step.id === 'REVEAL_PHASE'
-                      ? 'bg-gradient-to-r from-[#EC00FF] to-[#3545FF]'
+                      ? 'bg-gradient-to-r from-[#C026D3] to-[#3545FF] dark:from-[#E81CFF] dark:to-[#3545FF]'
                       : step.id === 'READY_FOR_SETTLEMENT'
-                      ? 'bg-gradient-to-r from-[#34D399] to-[#32DDED]'
-                      : 'bg-gradient-to-r from-[#6F85FF] to-[#32DDED]'
+                      ? 'bg-gradient-to-r from-[#059669] to-[#0284C7] dark:from-[#34D399] dark:to-[#35D6E8]'
+                      : 'bg-gradient-to-r from-[#3730A3] to-[#0284C7] dark:from-[#6F85FF] dark:to-[#35D6E8]'
                     : ''
                 }`}
                 style={{ width: fillWidth }}
@@ -306,15 +315,15 @@ export function LiveEpochStepBars({
             <span
               className={`block font-mono-num text-[11px] ${
                 isActive
-                  ? 'text-[#F1F5FF] font-semibold'
+                  ? 'text-[#0B1324] dark:text-[#F1F5FF] font-semibold'
                   : isDone
-                  ? 'text-[#34D399]'
-                  : 'text-[#8D9BB3]'
+                  ? 'text-[#047857] dark:text-[#34D399] font-medium'
+                  : 'text-[#475569] dark:text-[#8D9BB3]'
               }`}
             >
               {step.label}
             </span>
-            <span className="block text-[10px] text-[#8D9BB3]/80 font-mono-num">
+            <span className="block text-[10px] text-[#475569] dark:text-[#8D9BB3]/80 font-mono-num">
               {step.desc}
             </span>
           </div>
@@ -361,16 +370,16 @@ export function LiveMiningSegmentTrack({
         const fill = getSegmentFill(idx);
         const isDone = fill >= 100 && (currentPhaseIndex > idx || epochPhase === 'SETTLED');
         const barColor = isDone
-          ? 'bg-[#34D399]'
+          ? 'bg-[#059669] dark:bg-[#34D399]'
           : p.id === 'COMMIT_PHASE'
-          ? 'bg-gradient-to-r from-[#EC00FF] to-[#BD00CC]'
+          ? 'bg-gradient-to-r from-[#C026D3] to-[#9333EA] dark:from-[#E81CFF] dark:to-[#BD00CC]'
           : p.id === 'REVEAL_PHASE'
-          ? 'bg-gradient-to-r from-[#3545FF] to-[#6F85FF]'
-          : 'bg-gradient-to-r from-[#32DDED] to-[#34D399]';
+          ? 'bg-gradient-to-r from-[#3545FF] to-[#4F46E5] dark:from-[#3545FF] dark:to-[#6F85FF]'
+          : 'bg-gradient-to-r from-[#0284C7] to-[#059669] dark:from-[#35D6E8] dark:to-[#34D399]';
         return (
           <div
             key={p.id}
-            className="h-1.5 bg-[#050914] rounded-full overflow-hidden border border-white/[0.06]"
+            className="h-1.5 bg-slate-200 dark:bg-[#050914] rounded-full overflow-hidden border border-slate-300/70 dark:border-white/[0.06]"
           >
             <div
               className={`h-full rounded-full transition-all duration-500 ${barColor}`}

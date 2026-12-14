@@ -9,35 +9,90 @@ import { HBZOutlineIconName } from './hbzIconTypes';
  */
 export function renderHBZOutlineIcon(
   name: HBZOutlineIconName,
-  strokeWidth: number
+  strokeWidth: number,
+  active = false,
+  uid = 'hbz'
 ): React.ReactNode {
+  const activePaint = active ? `url(#hbz-cyan-${uid})` : 'currentColor';
+
   switch (name) {
     case 'overview':
       return (
         <>
-          <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth={strokeWidth} />
-          <rect x="13.5" y="3.5" width="7" height="4.5" rx="1.5" stroke="currentColor" strokeWidth={strokeWidth} />
-          <rect x="13.5" y="10.5" width="7" height="10" rx="1.5" stroke="currentColor" strokeWidth={strokeWidth} />
-          <rect x="3.5" y="13" width="7" height="7.5" rx="1.5" stroke="currentColor" strokeWidth={strokeWidth} />
+          {/* Modern DeFi Sculpted Squircle Bento Hub (Diagonal Primary + Soft Secondary Depth) */}
+          <rect
+            x="3"
+            y="3"
+            width="8.25"
+            height="8.25"
+            rx="2.6"
+            fill={activePaint}
+            fillOpacity={active ? 0.96 : 0.88}
+          />
+          <rect
+            x="12.75"
+            y="3"
+            width="8.25"
+            height="8.25"
+            rx="2.6"
+            fill={activePaint}
+            fillOpacity={active ? 0.42 : 0.34}
+            stroke={activePaint}
+            strokeWidth={1.15}
+            strokeOpacity={0.78}
+          />
+          <rect
+            x="3"
+            y="12.75"
+            width="8.25"
+            height="8.25"
+            rx="2.6"
+            fill={activePaint}
+            fillOpacity={active ? 0.42 : 0.34}
+            stroke={activePaint}
+            strokeWidth={1.15}
+            strokeOpacity={0.78}
+          />
+          <rect
+            x="12.75"
+            y="12.75"
+            width="8.25"
+            height="8.25"
+            rx="2.6"
+            fill={active ? `url(#hbz-prism-${uid})` : 'currentColor'}
+            fillOpacity={active ? 0.95 : 0.88}
+          />
         </>
       );
 
     case 'rewards':
       return (
         <>
-          <circle cx="12" cy="9.5" r="5.5" stroke="currentColor" strokeWidth={strokeWidth} />
+          <defs>
+            <mask id={`hbz-rewards-mask-${uid}`}>
+              <rect width="24" height="24" fill="white" />
+              {/* Crisp 4-Point DeFi Yield Spark Cutout */}
+              <path
+                d="M12 5.9L13.15 8.85L16.1 10L13.15 11.15L12 14.1L10.85 11.15L7.9 10L10.85 8.85L12 5.9Z"
+                fill="black"
+              />
+            </mask>
+          </defs>
+          {/* Tapered Yield Ribbons */}
           <path
-            d="M12 7.25L13.75 9.5L12 11.75L10.25 9.5L12 7.25Z"
-            stroke="currentColor"
-            strokeWidth={strokeWidth}
+            d="M8.5 14.2L7 21.15L12 18.85L17 21.15L15.5 14.2Z"
+            fill={activePaint}
+            fillOpacity={active ? 0.42 : 0.34}
+            stroke={activePaint}
+            strokeWidth={1.2}
             strokeLinejoin="round"
           />
+          {/* Sculpted DeFi Seal Medallion with Transparent Spark Cutout */}
           <path
-            d="M9 14.5L7.75 20.5L12 18.25L16.25 20.5L15 14.5"
-            stroke="currentColor"
-            strokeWidth={strokeWidth}
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            d="M12 2.5L14.2 3.6L16.65 3.9L17.65 6.15L19.4 7.85L18.9 10.25L19.4 12.65L17.65 14.35L16.65 16.6L14.2 16.9L12 18L9.8 16.9L7.35 16.6L6.35 14.35L4.6 12.65L5.1 10.25L4.6 7.85L6.35 6.15L7.35 3.9L9.8 3.6L12 2.5Z"
+            fill={activePaint}
+            fillOpacity={active ? 0.98 : 0.9}
+            mask={`url(#hbz-rewards-mask-${uid})`}
           />
         </>
       );
@@ -45,10 +100,43 @@ export function renderHBZOutlineIcon(
     case 'analytics':
       return (
         <>
-          <path d="M4 19.5H20" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
-          <path d="M7 16V11.5" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
-          <path d="M12 16V6.5" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
-          <path d="M17 16V9.5" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
+          {/* Modern DeFi Sculpted Pill Signal Bars + Baseline */}
+          <rect
+            x="4.25"
+            y="11"
+            width="4.25"
+            height="6.25"
+            rx="2"
+            fill={activePaint}
+            fillOpacity={active ? 0.56 : 0.48}
+          />
+          <rect
+            x="9.85"
+            y="4"
+            width="4.25"
+            height="13.25"
+            rx="2"
+            fill={activePaint}
+            fillOpacity={active ? 0.98 : 0.92}
+          />
+          <rect
+            x="15.5"
+            y="7.75"
+            width="4.25"
+            height="9.5"
+            rx="2"
+            fill={active ? `url(#hbz-prism-${uid})` : 'currentColor'}
+            fillOpacity={active ? 0.9 : 0.72}
+          />
+          <rect
+            x="3.25"
+            y="18.75"
+            width="17.5"
+            height="2.1"
+            rx="1.05"
+            fill={activePaint}
+            fillOpacity={active ? 0.92 : 0.78}
+          />
         </>
       );
 
@@ -151,13 +239,25 @@ export function renderHBZOutlineIcon(
     case 'documentation':
       return (
         <>
+          <defs>
+            <mask id={`hbz-docs-mask-${uid}`}>
+              <rect width="24" height="24" fill="white" />
+              <rect x="7.75" y="11" width="7.75" height="1.8" rx="0.9" fill="black" />
+              <rect x="7.75" y="14.75" width="5.25" height="1.8" rx="0.9" fill="black" />
+            </mask>
+          </defs>
+          {/* Modern Sculpted Protocol Spec Sheet */}
           <path
-            d="M12 6.5C10.5 5.25 8.5 4.75 4 5V17.75C8.5 17.5 10.5 18 12 19.25C13.5 18 15.5 17.5 20 17.75V5C15.5 4.75 13.5 5.25 12 6.5Z"
-            stroke="currentColor"
-            strokeWidth={strokeWidth}
-            strokeLinejoin="round"
+            d="M6.5 3.25H14L19.25 8.5V18.5C19.25 19.74 18.24 20.75 17 20.75H6.5C5.26 20.75 4.25 19.74 4.25 18.5V5.5C4.25 4.26 5.26 3.25 6.5 3.25Z"
+            fill={activePaint}
+            fillOpacity={active ? 0.95 : 0.85}
+            mask={`url(#hbz-docs-mask-${uid})`}
           />
-          <path d="M12 6.5V19.25" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
+          <path
+            d="M14 3.25V7.25C14 7.94 14.56 8.5 15.25 8.5H19.25Z"
+            fill={active ? `url(#hbz-prism-${uid})` : 'currentColor'}
+            fillOpacity={active ? 0.9 : 0.45}
+          />
         </>
       );
 

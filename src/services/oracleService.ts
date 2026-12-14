@@ -67,9 +67,14 @@ export interface PriceChartPoint {
  * Fetch Live Spot Price from public exchange (Coinbase or Binance) - Off-chain Reference
  */
 export async function fetchLiveMarketPrice(): Promise<LiveMarketData> {
+  const makeTimeoutSignal = () =>
+    typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+      ? AbortSignal.timeout(8000)
+      : undefined;
   try {
     const res = await fetch('https://api.coinbase.com/v2/prices/ETH-USD/spot', {
       headers: { Accept: 'application/json' },
+      signal: makeTimeoutSignal(),
     });
     if (!res.ok) throw new Error('Exchange HTTP ' + res.status);
     const json = await res.json();
@@ -87,7 +92,9 @@ export async function fetchLiveMarketPrice(): Promise<LiveMarketData> {
     };
   } catch {
     try {
-      const res2 = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT');
+      const res2 = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT', {
+        signal: makeTimeoutSignal(),
+      });
       if (!res2.ok) throw new Error('Binance HTTP ' + res2.status);
       const json2 = await res2.json();
       const price = parseFloat(json2?.lastPrice);

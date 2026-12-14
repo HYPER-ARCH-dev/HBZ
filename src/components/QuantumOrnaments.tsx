@@ -48,7 +48,7 @@ export function OctagonalQuantumReactor({
         y1: 180 + innerR * Math.sin(rad),
         x2: 180 + outerR * Math.cos(rad),
         y2: 180 + outerR * Math.sin(rad),
-        stroke: isCardinal ? '#32DDED' : isDiagonal ? '#EC00FF' : '#6F85FF',
+        stroke: isCardinal ? '#35D6E8' : isDiagonal ? '#E81CFF' : '#6F85FF',
         strokeWidth: isCardinal ? 1.5 : isDiagonal ? 1.3 : 0.8,
         opacity: isCardinal ? 0.92 : isDiagonal ? 0.8 : 0.5,
         key: `tick-${i}`,
@@ -70,7 +70,7 @@ export function OctagonalQuantumReactor({
         y1: 180 + innerR * Math.sin(rad),
         x2: 180 + outerR * Math.cos(rad),
         y2: 180 + outerR * Math.sin(rad),
-        stroke: isMajor ? '#32DDED' : '#6F85FF',
+        stroke: isMajor ? '#35D6E8' : '#6F85FF',
         strokeWidth: isMajor ? 1.2 : 0.7,
         opacity: isMajor ? 0.85 : 0.4,
         key: `dial-${deg}`,
@@ -82,9 +82,9 @@ export function OctagonalQuantumReactor({
   // 4 Secondary Power-Distribution Nodes positioned at the octagonal diagonal hubs
   const distributionNodes = React.useMemo(
     () => [
-      { cx: 288, cy: 72, delay: '0s', label: 'N1', rim: '#EC00FF', conduit: 'M220,140 L246,114 L268,92 L288,72' },
+      { cx: 288, cy: 72, delay: '0s', label: 'N1', rim: '#E81CFF', conduit: 'M220,140 L246,114 L268,92 L288,72' },
       { cx: 288, cy: 288, delay: '2s', label: 'N2', rim: '#6F85FF', conduit: 'M220,220 L246,246 L268,268 L288,288' },
-      { cx: 72, cy: 288, delay: '4s', label: 'N3', rim: '#EC00FF', conduit: 'M140,220 L114,246 L92,268 L72,288' },
+      { cx: 72, cy: 288, delay: '4s', label: 'N3', rim: '#E81CFF', conduit: 'M140,220 L114,246 L92,268 L72,288' },
       { cx: 72, cy: 72, delay: '6s', label: 'N4', rim: '#6F85FF', conduit: 'M140,140 L114,114 L92,92 L72,72' },
     ],
     []
@@ -93,10 +93,10 @@ export function OctagonalQuantumReactor({
   // 4 Cardinal Optical Bus Terminals linking core to outer octagonal containment
   const cardinalConduits = React.useMemo(
     () => [
-      { d: 'M180,122 L180,22', x: 180, y: 21, delay: '0.5s', color: '#32DDED' },
+      { d: 'M180,122 L180,22', x: 180, y: 21, delay: '0.5s', color: '#35D6E8' },
       { d: 'M238,180 L338,180', x: 339, y: 180, delay: '2.5s', color: '#6F85FF' },
-      { d: 'M180,238 L180,338', x: 180, y: 339, delay: '4.5s', color: '#EC00FF' },
-      { d: 'M122,180 L22,180', x: 21, y: 180, delay: '6.5s', color: '#32DDED' },
+      { d: 'M180,238 L180,338', x: 180, y: 339, delay: '4.5s', color: '#E81CFF' },
+      { d: 'M122,180 L22,180', x: 21, y: 180, delay: '6.5s', color: '#35D6E8' },
     ],
     []
   );
@@ -115,39 +115,39 @@ export function OctagonalQuantumReactor({
     >
       <svg
         viewBox="0 0 360 360"
-        className="w-full h-full overflow-visible drop-shadow-[0_0_18px_rgba(50,221,237,0.16)]"
+        className="w-full h-full overflow-visible drop-shadow-[0_0_18px_rgba(53,214,232,0.16)]"
       >
         <defs>
           {/* Volumetric HBZ Quantum Sphere Core: Cyan -> Quantum Blue -> Electric Magenta -> Obsidian */}
           <radialGradient id={`${id}-reactor-ball`} cx="38%" cy="36%" r="62%">
             <stop offset="0%" stopColor="#F1F5FF" stopOpacity="0.96" />
-            <stop offset="16%" stopColor="#32DDED" stopOpacity="1" />
+            <stop offset="16%" stopColor="#35D6E8" stopOpacity="1" />
             <stop offset="44%" stopColor="#3545FF" stopOpacity="0.96" />
-            <stop offset="74%" stopColor="#EC00FF" stopOpacity="0.86" />
+            <stop offset="74%" stopColor="#E81CFF" stopOpacity="0.86" />
             <stop offset="100%" stopColor="#050914" stopOpacity="0.45" />
           </radialGradient>
 
           {/* Subtle Optical Core Halo */}
           <radialGradient id={`${id}-core-halo`} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#32DDED" stopOpacity="0.34" />
+            <stop offset="0%" stopColor="#35D6E8" stopOpacity="0.34" />
             <stop offset="42%" stopColor="#3545FF" stopOpacity="0.18" />
-            <stop offset="74%" stopColor="#EC00FF" stopOpacity="0.1" />
+            <stop offset="74%" stopColor="#E81CFF" stopOpacity="0.1" />
             <stop offset="100%" stopColor="#050914" stopOpacity="0" />
           </radialGradient>
 
           {/* Primary Electric Magenta Octagonal Containment Rim */}
           <linearGradient id={`${id}-magenta-structural-edge`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#EC00FF" stopOpacity="0.95" />
+            <stop offset="0%" stopColor="#E81CFF" stopOpacity="0.95" />
             <stop offset="35%" stopColor="#6F85FF" stopOpacity="0.82" />
-            <stop offset="70%" stopColor="#32DDED" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#EC00FF" stopOpacity="0.95" />
+            <stop offset="70%" stopColor="#35D6E8" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#E81CFF" stopOpacity="0.95" />
           </linearGradient>
 
           {/* Active Conduit Cyan-Cobalt Gradient */}
           <linearGradient id={`${id}-cyan-glow`} x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#32DDED" stopOpacity="0.9" />
+            <stop offset="0%" stopColor="#35D6E8" stopOpacity="0.9" />
             <stop offset="50%" stopColor="#6F85FF" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#EC00FF" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#E81CFF" stopOpacity="0.78" />
           </linearGradient>
 
           {/* Obsidian-Navy Metallic Armor Plate */}
@@ -167,7 +167,7 @@ export function OctagonalQuantumReactor({
           {/* Specular Glint for Spherical Curvature */}
           <linearGradient id={`${id}-core-specular`} x1="15%" y1="10%" x2="75%" y2="85%">
             <stop offset="0%" stopColor="#F1F5FF" stopOpacity="0.72" />
-            <stop offset="40%" stopColor="#32DDED" stopOpacity="0.28" />
+            <stop offset="40%" stopColor="#35D6E8" stopOpacity="0.28" />
             <stop offset="100%" stopColor="#3545FF" stopOpacity="0" />
           </linearGradient>
 
@@ -206,34 +206,34 @@ export function OctagonalQuantumReactor({
 
         {/* 8 Mechanical Perimeter Containment Plates */}
         <path d="M126,19 L234,19 L231,25 L129,25 Z" fill="#10182A" stroke="#6F85FF" strokeWidth="0.7" />
-        <path d="M251,23 L337,109 L332,114 L246,28 Z" fill="#10182A" stroke="#EC00FF" strokeWidth="0.7" />
+        <path d="M251,23 L337,109 L332,114 L246,28 Z" fill="#10182A" stroke="#E81CFF" strokeWidth="0.7" />
         <path d="M341,126 L341,234 L335,231 L335,129 Z" fill="#10182A" stroke="#6F85FF" strokeWidth="0.7" />
-        <path d="M337,251 L251,337 L246,332 L332,246 Z" fill="#10182A" stroke="#EC00FF" strokeWidth="0.7" />
+        <path d="M337,251 L251,337 L246,332 L332,246 Z" fill="#10182A" stroke="#E81CFF" strokeWidth="0.7" />
         <path d="M234,341 L126,341 L129,335 L231,335 Z" fill="#10182A" stroke="#6F85FF" strokeWidth="0.7" />
-        <path d="M109,337 L23,251 L28,246 L114,332 Z" fill="#10182A" stroke="#EC00FF" strokeWidth="0.7" />
+        <path d="M109,337 L23,251 L28,246 L114,332 Z" fill="#10182A" stroke="#E81CFF" strokeWidth="0.7" />
         <path d="M19,234 L19,126 L25,129 L25,231 Z" fill="#10182A" stroke="#6F85FF" strokeWidth="0.7" />
-        <path d="M23,109 L109,23 L114,28 L28,114 Z" fill="#10182A" stroke="#EC00FF" strokeWidth="0.7" />
+        <path d="M23,109 L109,23 L114,28 L28,114 Z" fill="#10182A" stroke="#E81CFF" strokeWidth="0.7" />
 
         {/* 4 Precision Thermal/Optical Vent Slots */}
-        <rect x="166" y="20.5" width="28" height="2.5" rx="1.25" fill="#32DDED" fillOpacity="0.75" />
-        <rect x="166" y="337" width="28" height="2.5" rx="1.25" fill="#32DDED" fillOpacity="0.75" />
-        <rect x="20.5" y="166" width="2.5" height="28" rx="1.25" fill="#32DDED" fillOpacity="0.75" />
-        <rect x="337" y="166" width="2.5" height="28" rx="1.25" fill="#32DDED" fillOpacity="0.75" />
+        <rect x="166" y="20.5" width="28" height="2.5" rx="1.25" fill="#35D6E8" fillOpacity="0.75" />
+        <rect x="166" y="337" width="28" height="2.5" rx="1.25" fill="#35D6E8" fillOpacity="0.75" />
+        <rect x="20.5" y="166" width="2.5" height="28" rx="1.25" fill="#35D6E8" fillOpacity="0.75" />
+        <rect x="337" y="166" width="2.5" height="28" rx="1.25" fill="#35D6E8" fillOpacity="0.75" />
 
         {/* Microchip PCB Output Pins along South & West Octagonal Edges */}
         <g strokeOpacity="0.8">
-          <line x1="140" y1="342" x2="140" y2="352" stroke="#EC00FF" strokeWidth="1.6" />
-          <circle cx="140" cy="353.5" r="2" fill="#EC00FF" />
+          <line x1="140" y1="342" x2="140" y2="352" stroke="#E81CFF" strokeWidth="1.6" />
+          <circle cx="140" cy="353.5" r="2" fill="#E81CFF" />
           <line x1="162" y1="342" x2="162" y2="352" stroke="#3545FF" strokeWidth="1.6" />
           <circle cx="162" cy="353.5" r="2" fill="#6F85FF" />
           <line x1="198" y1="342" x2="198" y2="352" stroke="#3545FF" strokeWidth="1.6" />
           <circle cx="198" cy="353.5" r="2" fill="#6F85FF" />
-          <line x1="220" y1="342" x2="220" y2="352" stroke="#32DDED" strokeWidth="1.6" />
-          <circle cx="220" cy="353.5" r="2" fill="#32DDED" />
-          <line x1="18" y1="148" x2="8" y2="148" stroke="#EC00FF" strokeWidth="1.5" />
-          <circle cx="6.5" cy="148" r="1.8" fill="#EC00FF" />
-          <line x1="18" y1="212" x2="8" y2="212" stroke="#32DDED" strokeWidth="1.5" />
-          <circle cx="6.5" cy="212" r="1.8" fill="#32DDED" />
+          <line x1="220" y1="342" x2="220" y2="352" stroke="#35D6E8" strokeWidth="1.6" />
+          <circle cx="220" cy="353.5" r="2" fill="#35D6E8" />
+          <line x1="18" y1="148" x2="8" y2="148" stroke="#E81CFF" strokeWidth="1.5" />
+          <circle cx="6.5" cy="148" r="1.8" fill="#E81CFF" />
+          <line x1="18" y1="212" x2="8" y2="212" stroke="#35D6E8" strokeWidth="1.5" />
+          <circle cx="6.5" cy="212" r="1.8" fill="#35D6E8" />
         </g>
 
         {/* ============================================================== */}
@@ -280,7 +280,7 @@ export function OctagonalQuantumReactor({
             transform="rotate(34 180 180)"
             strokeDasharray="150 16 32 16"
           />
-          <circle cx="290" cy="112" r="3.4" fill="#32DDED" />
+          <circle cx="290" cy="112" r="3.4" fill="#35D6E8" />
           <circle cx="290" cy="112" r="1.4" fill="#F1F5FF" />
         </g>
 
@@ -298,7 +298,7 @@ export function OctagonalQuantumReactor({
             strokeDasharray="12 6 36 6"
           />
           <circle cx="264" cy="264" r="3" fill="#6F85FF" />
-          <circle cx="96" cy="96" r="3" fill="#EC00FF" />
+          <circle cx="96" cy="96" r="3" fill="#E81CFF" />
         </g>
 
         {/* ============================================================== */}
@@ -317,7 +317,7 @@ export function OctagonalQuantumReactor({
         <polygon
           points="135,72 225,72 288,135 288,225 225,288 135,288 72,225 72,135"
           fill="rgba(5, 9, 20, 0.86)"
-          stroke="#32DDED"
+          stroke="#35D6E8"
           strokeWidth="1.25"
           strokeDasharray="10 5"
           strokeOpacity="0.75"
@@ -336,7 +336,7 @@ export function OctagonalQuantumReactor({
         <polygon
           points="153.5,116 206.5,116 244,153.5 244,206.5 206.5,244 153.5,244 116,206.5 116,153.5"
           fill="none"
-          stroke="#EC00FF"
+          stroke="#E81CFF"
           strokeWidth="1.6"
           strokeOpacity="0.9"
         />
@@ -364,7 +364,7 @@ export function OctagonalQuantumReactor({
             <path
               d={node.conduit}
               fill="none"
-              stroke="#32DDED"
+              stroke="#35D6E8"
               strokeWidth="1.6"
               strokeDasharray="18 162"
               strokeLinecap="round"
@@ -393,7 +393,7 @@ export function OctagonalQuantumReactor({
             <path
               d={c.d}
               fill="none"
-              stroke="#32DDED"
+              stroke="#35D6E8"
               strokeWidth="1.4"
               strokeDasharray="14 166"
               strokeLinecap="round"
@@ -420,7 +420,7 @@ export function OctagonalQuantumReactor({
             <polygon
               points="-4.5,-7.5 4.5,-7.5 7.5,-4.5 7.5,4.5 4.5,7.5 -4.5,7.5 -7.5,4.5 -7.5,-4.5"
               fill="#050914"
-              stroke="#32DDED"
+              stroke="#35D6E8"
               strokeWidth="0.7"
               strokeOpacity="0.55"
             />
@@ -432,7 +432,7 @@ export function OctagonalQuantumReactor({
               cx="0"
               cy="0"
               r="3.2"
-              fill="#32DDED"
+              fill="#35D6E8"
               className={reducedMotion ? '' : 'hbz-node-seq'}
               style={reducedMotion ? { opacity: 0.85 } : { animationDelay: node.delay }}
             />
@@ -442,20 +442,20 @@ export function OctagonalQuantumReactor({
 
         {/* 4 Cardinal Terminal Connectors on Outer Containment Rim */}
         <g>
-          <polygon points="175,14 185,14 189,18 189,24 185,28 175,28 171,24 171,18" fill="#0A1020" stroke="#32DDED" strokeWidth="1.1" />
-          <circle cx="180" cy="21" r="2.2" fill="#32DDED" />
+          <polygon points="175,14 185,14 189,18 189,24 185,28 175,28 171,24 171,18" fill="#0A1020" stroke="#35D6E8" strokeWidth="1.1" />
+          <circle cx="180" cy="21" r="2.2" fill="#35D6E8" />
         </g>
         <g>
           <polygon points="336,175 346,175 350,179 350,185 346,189 336,189 332,185 332,179" fill="#0A1020" stroke="#6F85FF" strokeWidth="1.1" />
           <circle cx="341" cy="182" r="2.2" fill="#6F85FF" />
         </g>
         <g>
-          <polygon points="175,332 185,332 189,336 189,342 185,346 175,346 171,342 171,336" fill="#0A1020" stroke="#EC00FF" strokeWidth="1.1" />
-          <circle cx="180" cy="339" r="2.2" fill="#EC00FF" />
+          <polygon points="175,332 185,332 189,336 189,342 185,346 175,346 171,342 171,336" fill="#0A1020" stroke="#E81CFF" strokeWidth="1.1" />
+          <circle cx="180" cy="339" r="2.2" fill="#E81CFF" />
         </g>
         <g>
-          <polygon points="14,175 24,175 28,179 28,185 24,189 14,189 10,185 10,179" fill="#0A1020" stroke="#32DDED" strokeWidth="1.1" />
-          <circle cx="19" cy="182" r="2.2" fill="#32DDED" />
+          <polygon points="14,175 24,175 28,179 28,185 24,189 14,189 10,185 10,179" fill="#0A1020" stroke="#35D6E8" strokeWidth="1.1" />
+          <circle cx="19" cy="182" r="2.2" fill="#35D6E8" />
         </g>
 
         {/* ============================================================== */}
@@ -463,20 +463,20 @@ export function OctagonalQuantumReactor({
         {/* ============================================================== */}
         <g>
           <path d="M258,102 L240,120 L234,114 L252,96 Z" fill={`url(#${id}-caliper-gradient)`} stroke="#6F85FF" strokeWidth="0.9" />
-          <line x1="240" y1="120" x2="225" y2="135" stroke="#32DDED" strokeWidth="2" />
-          <circle cx="240" cy="120" r="2.6" fill="#6F85FF" stroke="#32DDED" strokeWidth="0.9" />
+          <line x1="240" y1="120" x2="225" y2="135" stroke="#35D6E8" strokeWidth="2" />
+          <circle cx="240" cy="120" r="2.6" fill="#6F85FF" stroke="#35D6E8" strokeWidth="0.9" />
 
           <path d="M258,258 L240,240 L252,264 L270,246 Z" fill={`url(#${id}-caliper-gradient)`} stroke="#6F85FF" strokeWidth="0.9" />
-          <line x1="240" y1="240" x2="225" y2="225" stroke="#32DDED" strokeWidth="2" />
-          <circle cx="240" cy="240" r="2.6" fill="#6F85FF" stroke="#32DDED" strokeWidth="0.9" />
+          <line x1="240" y1="240" x2="225" y2="225" stroke="#35D6E8" strokeWidth="2" />
+          <circle cx="240" cy="240" r="2.6" fill="#6F85FF" stroke="#35D6E8" strokeWidth="0.9" />
 
           <path d="M102,258 L120,240 L126,246 L108,264 Z" fill={`url(#${id}-caliper-gradient)`} stroke="#6F85FF" strokeWidth="0.9" />
-          <line x1="120" y1="240" x2="135" y2="225" stroke="#32DDED" strokeWidth="2" />
-          <circle cx="120" cy="240" r="2.6" fill="#6F85FF" stroke="#32DDED" strokeWidth="0.9" />
+          <line x1="120" y1="240" x2="135" y2="225" stroke="#35D6E8" strokeWidth="2" />
+          <circle cx="120" cy="240" r="2.6" fill="#6F85FF" stroke="#35D6E8" strokeWidth="0.9" />
 
           <path d="M102,102 L120,120 L114,126 L96,108 Z" fill={`url(#${id}-caliper-gradient)`} stroke="#6F85FF" strokeWidth="0.9" />
-          <line x1="120" y1="120" x2="135" y2="135" stroke="#32DDED" strokeWidth="2" />
-          <circle cx="120" cy="120" r="2.6" fill="#6F85FF" stroke="#32DDED" strokeWidth="0.9" />
+          <line x1="120" y1="120" x2="135" y2="135" stroke="#35D6E8" strokeWidth="2" />
+          <circle cx="120" cy="120" r="2.6" fill="#6F85FF" stroke="#35D6E8" strokeWidth="0.9" />
         </g>
 
         {/* Energy Containment Ring & Radial Telemetry Ticks */}
@@ -485,7 +485,7 @@ export function OctagonalQuantumReactor({
           cy="180"
           r="56"
           fill="none"
-          stroke="#32DDED"
+          stroke="#35D6E8"
           strokeWidth="1.8"
           strokeDasharray="28 8 16 8 40 8"
           filter={`url(#${id}-containment-bloom)`}
@@ -505,10 +505,10 @@ export function OctagonalQuantumReactor({
         ))}
 
         {/* 4 Cardinal Magenta Resonance Anchors */}
-        <circle cx="180" cy="124" r="2.6" fill="#EC00FF" />
-        <circle cx="236" cy="180" r="2.6" fill="#EC00FF" />
-        <circle cx="180" cy="236" r="2.6" fill="#EC00FF" />
-        <circle cx="124" cy="180" r="2.6" fill="#EC00FF" />
+        <circle cx="180" cy="124" r="2.6" fill="#E81CFF" />
+        <circle cx="236" cy="180" r="2.6" fill="#E81CFF" />
+        <circle cx="180" cy="236" r="2.6" fill="#E81CFF" />
+        <circle cx="124" cy="180" r="2.6" fill="#E81CFF" />
 
         {/* ============================================================== */}
         {/* LAYER 8: CENTRAL LUMINOUS SPHERICAL ENERGY CORE                */}
@@ -518,7 +518,7 @@ export function OctagonalQuantumReactor({
           cy="180"
           r="44"
           fill={`url(#${id}-reactor-ball)`}
-          stroke="#32DDED"
+          stroke="#35D6E8"
           strokeWidth="1.8"
           filter={`url(#${id}-containment-bloom)`}
         />
@@ -536,7 +536,7 @@ export function OctagonalQuantumReactor({
         {/* Gentle Central-Core Resonance */}
         <g className={reducedMotion ? '' : 'hbz-core-resonance'}>
           <circle cx="180" cy="180" r="14" fill="#F1F5FF" opacity="0.82" filter={`url(#${id}-containment-bloom)`} />
-          <circle cx="180" cy="180" r="6.8" fill="#32DDED" />
+          <circle cx="180" cy="180" r="6.8" fill="#35D6E8" />
           <circle cx="180" cy="180" r="2.4" fill="#F1F5FF" />
         </g>
 
@@ -556,7 +556,7 @@ export function OctagonalQuantumReactor({
           x="180"
           y="53"
           textAnchor="middle"
-          fill="#32DDED"
+          fill="#35D6E8"
           fontSize="5.2"
           fontFamily="monospace"
           letterSpacing="0.16em"
@@ -597,7 +597,7 @@ export function QuantumOrbitalRing({
           rx="70"
           ry="28"
           fill="none"
-          stroke="#32DDED"
+          stroke="#35D6E8"
           strokeWidth="1.2"
           strokeOpacity="0.7"
           transform="rotate(30 80 80)"
@@ -608,14 +608,14 @@ export function QuantumOrbitalRing({
           rx="70"
           ry="28"
           fill="none"
-          stroke="#EC00FF"
+          stroke="#E81CFF"
           strokeWidth="1.2"
           strokeOpacity="0.7"
           transform="rotate(-30 80 80)"
         />
-        <circle cx="80" cy="80" r="14" fill="#32DDED" fillOpacity="0.25" stroke="#32DDED" strokeWidth="1.5" />
-        <circle cx="150" cy="80" r="3.5" fill="#32DDED" />
-        <circle cx="10" cy="80" r="3.5" fill="#EC00FF" />
+        <circle cx="80" cy="80" r="14" fill="#35D6E8" fillOpacity="0.25" stroke="#35D6E8" strokeWidth="1.5" />
+        <circle cx="150" cy="80" r="3.5" fill="#35D6E8" />
+        <circle cx="10" cy="80" r="3.5" fill="#E81CFF" />
       </svg>
     </div>
   );
@@ -647,14 +647,14 @@ export function OctagonalCircuitArchitecture({
         <path
           d="M70,20 L70,50 M70,90 L70,120 M35,35 L50,50 M105,105 L90,90 M35,105 L50,90 M105,35 L90,50"
           fill="none"
-          stroke="#32DDED"
+          stroke="#35D6E8"
           strokeWidth="1"
           strokeOpacity="0.45"
         />
-        <circle cx="20" cy="70" r="3" fill="#32DDED" />
-        <circle cx="120" cy="70" r="3" fill="#EC00FF" />
+        <circle cx="20" cy="70" r="3" fill="#35D6E8" />
+        <circle cx="120" cy="70" r="3" fill="#E81CFF" />
         <circle cx="70" cy="20" r="2.5" fill="#6F85FF" />
-        <circle cx="70" cy="120" r="2.5" fill="#32DDED" />
+        <circle cx="70" cy="120" r="2.5" fill="#35D6E8" />
       </svg>
     </div>
   );
@@ -675,10 +675,10 @@ export function QuantumEnergyNode({ className = '', size = 36 }: OrnamentProps) 
         <polygon
           points="12,3 24,3 33,12 33,24 24,33 12,33 3,24 3,12"
           fill="rgba(53,214,232,0.12)"
-          stroke="#32DDED"
+          stroke="#35D6E8"
           strokeWidth="1.2"
         />
-        <circle cx="18" cy="18" r="5" fill="#EC00FF" />
+        <circle cx="18" cy="18" r="5" fill="#E81CFF" />
       </svg>
     </div>
   );
@@ -703,7 +703,7 @@ export function LayeredQuantumAperture({
         <polygon
           points="56,10 104,10 150,56 150,104 104,150 56,150 10,104 10,56"
           fill="none"
-          stroke="#EC00FF"
+          stroke="#E81CFF"
           strokeWidth="1"
           strokeOpacity="0.4"
         />
@@ -717,7 +717,7 @@ export function LayeredQuantumAperture({
         <polygon
           points="70,38 90,38 122,70 122,90 90,122 70,122 38,90 38,70"
           fill="none"
-          stroke="#32DDED"
+          stroke="#35D6E8"
           strokeWidth="1.5"
           strokeOpacity="0.85"
         />

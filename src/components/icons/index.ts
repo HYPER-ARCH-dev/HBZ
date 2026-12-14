@@ -4,6 +4,7 @@ export {
   HBZBrandMark,
   HBZ_BRAND_LOGO_SRC,
   BaseNetworkIcon,
+  EthereumNetworkIcon,
   CoinbaseWalletMark,
   MetaMaskMark,
   RabbyWalletMark,

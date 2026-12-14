@@ -3,11 +3,12 @@ import { HBZIcon } from './icons';
 import { OctagonalMotif } from './QuantumOrnaments';
 import { QuantumPanel, QuantumChamber, QuantumMetricDisplay, QuantumStatusIndicator, HBZWithLogo } from './QuantumUI';
 import { useProtocol } from '../context/ProtocolContext';
+import { useTheme } from '../context/ThemeContext';
 import { useWallet } from '../context/WalletContext';
-import { HistoricalEpochRecord } from '../types/protocol';
 import { BASE_MAINNET, BASE_SEPOLIA } from '../contracts/config';
 
 export function HistoricalAnalytics() {
+  const { isDark } = useTheme();
   const { isLiveOnChain, historicalEpochs } = useProtocol();
   const { chainId, isDemoMode } = useWallet();
 
@@ -145,7 +146,7 @@ export function HistoricalAnalytics() {
           label="Protocol Accuracy"
           value={metrics.accuracyRate !== null ? `${metrics.accuracyRate}%` : '—'}
           provenance={metrics.hasData ? provenanceBadge : 'UNAVAILABLE'}
-          valueClassName="text-[#34D399]"
+          valueClassName="text-[#047857] dark:text-[#34D399]"
           sublabel={
             metrics.accuracyRate !== null
               ? 'Within ±2.00% (200 BPS) threshold'
@@ -158,7 +159,7 @@ export function HistoricalAnalytics() {
           value={metrics.maeUsd !== null ? `±$${metrics.maeUsd}` : '—'}
           unit={metrics.maeBps !== null ? `(${metrics.maeBps} BPS)` : undefined}
           provenance={metrics.hasData ? provenanceBadge : 'UNAVAILABLE'}
-          valueClassName="text-[#32DDED]"
+          valueClassName="text-[#0369A1] dark:text-[#35D6E8]"
           sublabel="Average spread vs Chainlink official settlement"
         />
 
@@ -166,7 +167,7 @@ export function HistoricalAnalytics() {
           label="Consensus Efficiency"
           value={metrics.consensusEfficiency !== null ? `${metrics.consensusEfficiency}%` : '—'}
           provenance={metrics.hasData ? provenanceBadge : 'UNAVAILABLE'}
-          valueClassName="text-[#6F85FF]"
+          valueClassName="text-[#3730A3] dark:text-[#6F85FF]"
           sublabel="Revealed miners who met ±2.00% threshold"
         />
 
@@ -181,10 +182,10 @@ export function HistoricalAnalytics() {
 
       {/* Main Interactive Divergence Chart */}
       <QuantumPanel className="p-4 sm:p-6 quantum-surface-analytics">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/[0.08]">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#B8C5D9]">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#32DDED]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#334155] dark:text-[#B8C5D9]">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0369A1] dark:text-[#35D6E8]">
                 <OctagonalMotif size={12} variant="cyan" />
                 <span>Oracle Alignment Matrix</span>
               </span>
@@ -196,23 +197,23 @@ export function HistoricalAnalytics() {
                 label={chartData.length === 0 ? 'UNAVAILABLE' : isLiveOnChain ? 'ON-CHAIN ACTUAL' : 'DEMO SIMULATED'}
               />
             </div>
-            <h3 className="font-heading font-bold text-base sm:text-xl text-[#F1F5FF] mt-0.5">
+            <h3 className="font-heading font-bold text-base sm:text-xl text-[#0B1324] dark:text-[#F1F5FF] mt-0.5">
               Consensus Prediction vs. Chainlink Settlement Price
             </h3>
           </div>
 
           {/* Chart Legends */}
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <div className="flex items-center gap-1.5 text-[#32DDED]">
-              <span className="w-3 h-0.5 bg-[#32DDED] inline-block" />
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
+            <div className="flex items-center gap-1.5 text-[#0369A1] dark:text-[#35D6E8]">
+              <span className="w-3 h-0.5 bg-[#0284C7] dark:bg-[#35D6E8] inline-block" />
               <span>Oracle Price</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[#6F85FF]">
-              <span className="w-3 h-0.5 bg-[#6F85FF] inline-block" />
+            <div className="flex items-center gap-1.5 text-[#3730A3] dark:text-[#6F85FF]">
+              <span className="w-3 h-0.5 bg-[#4338CA] dark:bg-[#6F85FF] inline-block" />
               <span>Avg Prediction</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[#32DDED]/80">
-              <span className="w-3 h-2 bg-[#32DDED]/15 border border-[#32DDED]/40 inline-block rounded-xs" />
+            <div className="flex items-center gap-1.5 text-[#0369A1] dark:text-[#35D6E8]/80">
+              <span className="w-3 h-2 bg-sky-500/15 dark:bg-[#35D6E8]/15 border border-sky-600/40 dark:border-[#35D6E8]/40 inline-block rounded-xs" />
               <span>±2.00% Corridor</span>
             </div>
           </div>
@@ -220,11 +221,11 @@ export function HistoricalAnalytics() {
 
         {/* SVG Multi-Epoch Chart Canvas OR Honest Empty State */}
         {chartData.length === 0 ? (
-          <div className="mt-4 py-10 px-4 rounded-xl bg-[#0A1020] border border-white/[0.06] text-center space-y-1.5">
-            <p className="text-sm font-heading font-semibold text-[#F1F5FF]">
+          <div className="mt-4 py-10 px-4 rounded-xl bg-slate-50 dark:bg-[#050B18] border border-slate-200 dark:border-[#1B2945] text-center space-y-1.5">
+            <p className="text-sm font-heading font-semibold text-[#0B1324] dark:text-[#F1F5FF]">
               No Settled Epochs Recorded Yet
             </p>
-            <p className="text-xs text-[#8D9BB3] max-w-md mx-auto">
+            <p className="text-xs text-[#475569] dark:text-[#8FA3C2] max-w-md mx-auto">
               {isLiveOnChain
                 ? 'Historical settlement data will plot here as soon as on-chain epochs finalize via settleQuantumEpoch().'
                 : 'Advance and settle an epoch in the Mining tab to inspect simulated oracle alignment vs. ±2% corridor.'}
@@ -239,13 +240,13 @@ export function HistoricalAnalytics() {
             >
               <defs>
                 <linearGradient id="corridorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#32DDED" stopOpacity="0.16" />
-                  <stop offset="50%" stopColor="#3545FF" stopOpacity="0.08" />
-                  <stop offset="100%" stopColor="#32DDED" stopOpacity="0.16" />
+                  <stop offset="0%" stopColor={isDark ? '#35D6E8' : '#0284C7'} stopOpacity="0.16" />
+                  <stop offset="50%" stopColor={isDark ? '#3545FF' : '#4338CA'} stopOpacity="0.08" />
+                  <stop offset="100%" stopColor={isDark ? '#35D6E8' : '#0284C7'} stopOpacity="0.16" />
                 </linearGradient>
                 <linearGradient id="oracleAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#32DDED" stopOpacity="0.18" />
-                  <stop offset="100%" stopColor="#32DDED" stopOpacity="0" />
+                  <stop offset="0%" stopColor={isDark ? '#35D6E8' : '#0284C7'} stopOpacity="0.18" />
+                  <stop offset="100%" stopColor={isDark ? '#35D6E8' : '#0284C7'} stopOpacity="0" />
                 </linearGradient>
               </defs>
 
@@ -260,13 +261,13 @@ export function HistoricalAnalytics() {
                       y1={y}
                       x2={chartWidth - paddingX}
                       y2={y}
-                      stroke="#1D2A40"
+                      stroke={isDark ? '#1D2A40' : '#CBD5E1'}
                       strokeDasharray="4 4"
                     />
                     <text
                       x={chartWidth - paddingX + 5}
                       y={y + 3}
-                      fill="#8D9BB3"
+                      fill={isDark ? '#8D9BB3' : '#475569'}
                       fontSize="9"
                       fontFamily="monospace"
                     >
@@ -281,7 +282,7 @@ export function HistoricalAnalytics() {
                 <path
                   d={corridorAreaD}
                   fill="url(#corridorGrad)"
-                  stroke="#32DDED"
+                  stroke={isDark ? '#35D6E8' : '#0284C7'}
                   strokeWidth="0.8"
                   strokeDasharray="3 3"
                   opacity="0.8"
@@ -293,7 +294,7 @@ export function HistoricalAnalytics() {
                 <path
                   d={predictionLineD}
                   fill="none"
-                  stroke="#6F85FF"
+                  stroke={isDark ? '#6F85FF' : '#4338CA'}
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -313,7 +314,7 @@ export function HistoricalAnalytics() {
                 <path
                   d={oracleLineD}
                   fill="none"
-                  stroke="#32DDED"
+                  stroke={isDark ? '#35D6E8' : '#0284C7'}
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -344,7 +345,7 @@ export function HistoricalAnalytics() {
                           y1={paddingY}
                           x2={cx}
                           y2={chartHeight - paddingY}
-                          stroke="rgba(50,221,237,0.4)"
+                          stroke={isDark ? 'rgba(53,214,232,0.4)' : 'rgba(2,132,199,0.45)'}
                           strokeWidth="1"
                         />
                         <line
@@ -352,7 +353,7 @@ export function HistoricalAnalytics() {
                           y1={cyOracle}
                           x2={chartWidth - paddingX}
                           y2={cyOracle}
-                          stroke="rgba(50,221,237,0.25)"
+                          stroke={isDark ? 'rgba(53,214,232,0.25)' : 'rgba(2,132,199,0.3)'}
                           strokeWidth="1"
                           strokeDasharray="3 3"
                         />
@@ -363,8 +364,8 @@ export function HistoricalAnalytics() {
                       y={paddingY}
                       width={36}
                       height={chartHeight - paddingY * 2}
-                      fill={isSelected ? '#32DDED' : 'transparent'}
-                      fillOpacity={isSelected ? 0.08 : 0}
+                      fill={isSelected ? (isDark ? '#35D6E8' : '#0284C7') : 'transparent'}
+                      fillOpacity={isSelected ? 0.09 : 0}
                       rx="4"
                     />
                     <line
@@ -372,7 +373,7 @@ export function HistoricalAnalytics() {
                       y1={cyOracle}
                       x2={cx}
                       y2={cyPred}
-                      stroke="#FBBF24"
+                      stroke={isDark ? '#FBBF24' : '#D97706'}
                       strokeWidth={isSelected ? '2' : '1'}
                       strokeDasharray={isSelected ? 'none' : '2 2'}
                     />
@@ -380,22 +381,30 @@ export function HistoricalAnalytics() {
                       cx={cx}
                       cy={cyOracle}
                       r={isSelected ? 5 : 3.5}
-                      fill="#32DDED"
-                      stroke="#050914"
+                      fill={isDark ? '#35D6E8' : '#0284C7'}
+                      stroke={isDark ? '#050914' : '#FFFFFF'}
                       strokeWidth="1.5"
                     />
                     <circle
                       cx={cx}
                       cy={cyPred}
                       r={isSelected ? 4.5 : 3}
-                      fill="#6F85FF"
-                      stroke="#050914"
+                      fill={isDark ? '#6F85FF' : '#4338CA'}
+                      stroke={isDark ? '#050914' : '#FFFFFF'}
                       strokeWidth="1.5"
                     />
                     <text
                       x={cx}
                       y={chartHeight - 5}
-                      fill={isSelected ? '#32DDED' : '#B8C5D9'}
+                      fill={
+                        isSelected
+                          ? isDark
+                            ? '#35D6E8'
+                            : '#0369A1'
+                          : isDark
+                          ? '#B8C5D9'
+                          : '#475569'
+                      }
                       fontSize="10"
                       textAnchor="middle"
                       fontWeight={isSelected ? 'bold' : 'normal'}
@@ -412,14 +421,14 @@ export function HistoricalAnalytics() {
 
         {/* Hover Scrub Info Bar (Mobile Responsive Grid) */}
         {activeHoveredEpoch && (
-          <QuantumChamber className="mt-3 p-3.5 border-[#32DDED]/30 space-y-2.5 text-xs bg-[#0A1020]/90">
+          <QuantumChamber className="mt-3 p-3.5 border-sky-600/30 dark:border-[#35D6E8]/30 space-y-2.5 text-xs bg-slate-50/95 dark:bg-[#0A1020]/90">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[#32DDED] font-mono-num">
+                <span className="font-bold text-[#0369A1] dark:text-[#35D6E8] font-mono-num">
                   Epoch #{activeHoveredEpoch.epochId}
                 </span>
-                <span className="text-[#8D9BB3]">·</span>
-                <span className="text-[#B8C5D9]">
+                <span className="text-[#475569] dark:text-[#8D9BB3]">·</span>
+                <span className="text-[#334155] dark:text-[#B8C5D9]">
                   Settled {new Date(activeHoveredEpoch.settledAtTimestamp * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
@@ -431,32 +440,32 @@ export function HistoricalAnalytics() {
 
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-5 text-xs">
               <div>
-                <span className="text-[#8D9BB3] text-[10px] block">ORACLE SETTLEMENT</span>
-                <span className="font-mono-num font-bold text-[#32DDED]">
+                <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] block">ORACLE SETTLEMENT</span>
+                <span className="font-mono-num font-bold text-[#0369A1] dark:text-[#35D6E8]">
                   ${activeHoveredEpoch.oracleSettlementPriceUsd.toFixed(2)}
                 </span>
               </div>
               <div>
-                <span className="text-[#8D9BB3] text-[10px] block">CONSENSUS PREDICTION</span>
-                <span className="font-mono-num font-bold text-[#6F85FF]">
+                <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] block">CONSENSUS PREDICTION</span>
+                <span className="font-mono-num font-bold text-[#3730A3] dark:text-[#6F85FF]">
                   ${activeHoveredEpoch.averagePredictionUsd.toFixed(2)}
                 </span>
               </div>
               <div>
-                <span className="text-[#8D9BB3] text-[10px] block">PRECISION ERROR</span>
-                <span className="font-mono-num font-bold text-[#34D399]">
+                <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] block">PRECISION ERROR</span>
+                <span className="font-mono-num font-bold text-[#047857] dark:text-[#34D399]">
                   {activeHoveredEpoch.deltaUsd > 0 ? '+' : ''}${activeHoveredEpoch.deltaUsd.toFixed(2)} ({activeHoveredEpoch.deltaBps} BPS)
                 </span>
               </div>
               <div>
-                <span className="text-[#8D9BB3] text-[10px] block">CORRIDOR (±2%)</span>
-                <span className="font-mono-num text-[11px] text-[#B8C5D9]">
+                <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] block">CORRIDOR (±2%)</span>
+                <span className="font-mono-num text-[11px] text-[#334155] dark:text-[#B8C5D9]">
                   ${activeHoveredEpoch.toleranceLowerUsd.toFixed(0)} - ${activeHoveredEpoch.toleranceUpperUsd.toFixed(0)}
                 </span>
               </div>
               <div>
-                <span className="text-[#8D9BB3] text-[10px] block">MINTED REWARD</span>
-                <span className="font-mono-num font-bold text-[#F1F5FF] inline-flex items-center gap-1.5">
+                <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] block">MINTED REWARD</span>
+                <span className="font-mono-num font-bold text-[#0B1324] dark:text-[#F1F5FF] inline-flex items-center gap-1.5">
                   <span>{activeHoveredEpoch.mintedHbz.toLocaleString()}</span>
                   <HBZWithLogo size="2xs" />
                 </span>
@@ -471,44 +480,47 @@ export function HistoricalAnalytics() {
         {/* Search & Filter Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative w-full sm:w-72">
-            <HBZIcon name="search" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#8D9BB3]" />
+            <HBZIcon name="search" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#475569] dark:text-[#8FA3C2]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search epoch, miner (0x...), round ID"
-              className="quantum-input-field w-full rounded-xl pl-9 pr-3 py-2.5 text-xs font-mono-num"
+              className="quantum-input-field w-full rounded-xl pl-9 pr-3 py-2.5 min-h-[44px] sm:min-h-[40px] text-xs font-mono-num"
             />
           </div>
 
           {/* Filter Buttons (wrap cleanly on mobile) */}
-          <QuantumChamber className="flex flex-wrap items-center gap-1.5 p-1 text-xs w-full sm:w-auto bg-[#0A1020]">
+          <QuantumChamber className="flex flex-wrap items-center gap-1.5 p-1 text-xs w-full sm:w-auto bg-slate-100 dark:bg-[#050B18]">
             <button
+              type="button"
               onClick={() => setFilterThreshold('all')}
-              className={`px-3 py-1.5 min-h-[34px] rounded-lg font-medium transition-colors ${
+              className={`px-3 py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg font-medium transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] ${
                 filterThreshold === 'all'
-                  ? 'bg-[#32DDED]/15 text-[#32DDED] border border-[#32DDED]/40 font-semibold'
-                  : 'text-[#B8C5D9] hover:text-[#F1F5FF]'
+                  ? 'bg-sky-500/15 dark:bg-[#35D6E8]/15 text-[#0369A1] dark:text-[#35D6E8] border border-sky-600/40 dark:border-[#35D6E8]/40 font-semibold'
+                  : 'text-[#334155] dark:text-[#B8C7DE] hover:text-[#0B1324] dark:hover:text-[#F1F5FF]'
               }`}
             >
               All ({historicalEpochs.length})
             </button>
             <button
+              type="button"
               onClick={() => setFilterThreshold('within')}
-              className={`px-3 py-1.5 min-h-[34px] rounded-lg font-medium transition-colors ${
+              className={`px-3 py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg font-medium transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] ${
                 filterThreshold === 'within'
-                  ? 'bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/40 font-semibold'
-                  : 'text-[#B8C5D9] hover:text-[#F1F5FF]'
+                  ? 'bg-emerald-500/15 dark:bg-[#34D399]/15 text-[#047857] dark:text-[#34D399] border border-emerald-600/40 dark:border-[#34D399]/40 font-semibold'
+                  : 'text-[#334155] dark:text-[#B8C7DE] hover:text-[#0B1324] dark:hover:text-[#F1F5FF]'
               }`}
             >
               Within 2% Band
             </button>
             <button
+              type="button"
               onClick={() => setFilterThreshold('outside')}
-              className={`px-3 py-1.5 min-h-[34px] rounded-lg font-medium transition-colors ${
+              className={`px-3 py-1.5 min-h-[40px] sm:min-h-[34px] rounded-lg font-medium transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8] ${
                 filterThreshold === 'outside'
-                  ? 'bg-[#FB7185]/15 text-[#FB7185] border border-[#FB7185]/40 font-semibold'
-                  : 'text-[#B8C5D9] hover:text-[#F1F5FF]'
+                  ? 'bg-rose-500/15 dark:bg-[#FB7185]/15 text-[#BE123C] dark:text-[#FB7185] border border-rose-600/40 dark:border-[#FB7185]/40 font-semibold'
+                  : 'text-[#334155] dark:text-[#B8C7DE] hover:text-[#0B1324] dark:hover:text-[#F1F5FF]'
               }`}
             >
               Diverged &gt; 2%
@@ -521,7 +533,7 @@ export function HistoricalAnalytics() {
           {/* Mobile Compact Cards */}
           <div className="block md:hidden divide-y divide-subtle">
             {filteredEpochs.length === 0 ? (
-              <div className="py-8 px-4 text-center text-xs text-[#8D9BB3]">
+              <div className="py-8 px-4 text-center text-xs text-[#475569] dark:text-[#8D9BB3]">
                 No settled epoch records match the current filter.
               </div>
             ) : (
@@ -534,10 +546,10 @@ export function HistoricalAnalytics() {
                       className="flex flex-wrap items-center justify-between gap-2 cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="font-mono-num font-bold text-sm text-[#32DDED]">
+                        <span className="font-mono-num font-bold text-sm text-[#0369A1] dark:text-[#35D6E8]">
                           Epoch #{ep.epochId}
                         </span>
-                        <span aria-hidden="true" className="text-[#8D9BB3]">·</span>
+                        <span aria-hidden="true" className="text-[#475569] dark:text-[#8D9BB3]">·</span>
                         <QuantumStatusIndicator
                           kind={ep.isOnChain ? 'ON-CHAIN' : 'DEMO'}
                           className="text-[10px]"
@@ -552,33 +564,33 @@ export function HistoricalAnalytics() {
                         <HBZIcon
                           name={isExpanded ? 'chevron-up' : 'chevron-down'}
                           size={16}
-                          className="text-[#8D9BB3]"
+                          className="text-[#475569] dark:text-[#8D9BB3]"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-xs font-mono-num">
                       <div>
-                        <span className="text-[#8D9BB3] text-[10px] block font-sans">Oracle Price</span>
-                        <span className="text-[#F1F5FF] font-semibold">
+                        <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] block font-sans">Oracle Price</span>
+                        <span className="text-[#0B1324] dark:text-[#F1F5FF] font-semibold">
                           ${ep.oracleSettlementPriceUsd.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[#8D9BB3] text-[10px] block font-sans">Avg Prediction</span>
-                        <span className="text-[#F1F5FF]">
+                        <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] block font-sans">Avg Prediction</span>
+                        <span className="text-[#0B1324] dark:text-[#F1F5FF]">
                           ${ep.averagePredictionUsd.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[#8D9BB3] text-[10px] block font-sans">Error Delta</span>
-                        <span className={ep.within2PercentThreshold ? 'text-[#34D399]' : 'text-[#FB7185]'}>
+                        <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] block font-sans">Error Delta</span>
+                        <span className={ep.within2PercentThreshold ? 'text-[#047857] dark:text-[#34D399]' : 'text-[#BE123C] dark:text-[#FB7185]'}>
                           {ep.deltaUsd > 0 ? '+' : ''}${ep.deltaUsd.toFixed(2)} ({ep.deltaBps} BPS)
                         </span>
                       </div>
                       <div>
-                        <span className="text-[#8D9BB3] text-[10px] block font-sans">Minted Reward</span>
-                        <span className="text-[#F1F5FF] font-bold inline-flex items-center gap-1">
+                        <span className="text-[#475569] dark:text-[#8D9BB3] text-[10px] block font-sans">Minted Reward</span>
+                        <span className="text-[#0B1324] dark:text-[#F1F5FF] font-bold inline-flex items-center gap-1">
                           <span>{ep.mintedHbz.toLocaleString()}</span>
                           <HBZWithLogo size="2xs" />
                         </span>
@@ -588,27 +600,27 @@ export function HistoricalAnalytics() {
                     {isExpanded && (
                       <QuantumChamber className="mt-1 space-y-2 text-[11px] p-3">
                         <div className="flex justify-between gap-2">
-                          <span className="text-[#8D9BB3]">Round ID:</span>
-                          <span className="font-mono-num text-[#32DDED] truncate">{ep.chainlinkRoundId}</span>
+                          <span className="text-[#475569] dark:text-[#8D9BB3]">Round ID:</span>
+                          <span className="font-mono-num text-[#0369A1] dark:text-[#35D6E8] truncate">{ep.chainlinkRoundId}</span>
                         </div>
                         <div className="flex justify-between gap-2">
-                          <span className="text-[#8D9BB3]">Eligible Miners:</span>
-                          <span className="font-mono-num text-[#F1F5FF]">
+                          <span className="text-[#475569] dark:text-[#8D9BB3]">Eligible Miners:</span>
+                          <span className="font-mono-num text-[#0B1324] dark:text-[#F1F5FF]">
                             {ep.eligibleMinerCount} / {ep.minerCount}
                           </span>
                         </div>
                         <div className="flex justify-between gap-2">
-                          <span className="text-[#8D9BB3]">Total Stake:</span>
-                          <span className="font-mono-num text-[#F1F5FF] inline-flex items-center gap-1">
+                          <span className="text-[#475569] dark:text-[#8D9BB3]">Total Stake:</span>
+                          <span className="font-mono-num text-[#0B1324] dark:text-[#F1F5FF] inline-flex items-center gap-1">
                             <span>{ep.totalStakedHbz.toLocaleString()}</span>
                             <HBZWithLogo size="2xs" />
                           </span>
                         </div>
-                        <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1 border-t border-white/[0.06] text-[#8D9BB3]">
-                          <span>Main: <strong className="text-[#34D399]">{ep.mainAllocatedHbz.toLocaleString()}</strong></span>
-                          <span>Keeper: <strong className="text-[#32DDED]">{ep.keeperRewardHbz.toLocaleString()}</strong></span>
-                          <span>Fairness: <strong className="text-[#FBBF24]">{ep.fairnessDistributedHbz.toLocaleString()}</strong></span>
-                          <span>Slashed: <strong className="text-[#FB7185]">{ep.slashedHbz.toLocaleString()}</strong></span>
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1 border-t border-slate-200 dark:border-white/[0.06] text-[#475569] dark:text-[#8D9BB3]">
+                          <span>Main: <strong className="text-[#047857] dark:text-[#34D399]">{ep.mainAllocatedHbz.toLocaleString()}</strong></span>
+                          <span>Keeper: <strong className="text-[#0369A1] dark:text-[#35D6E8]">{ep.keeperRewardHbz.toLocaleString()}</strong></span>
+                          <span>Fairness: <strong className="text-[#B45309] dark:text-[#FBBF24]">{ep.fairnessDistributedHbz.toLocaleString()}</strong></span>
+                          <span>Slashed: <strong className="text-[#BE123C] dark:text-[#FB7185]">{ep.slashedHbz.toLocaleString()}</strong></span>
                         </div>
                       </QuantumChamber>
                     )}
@@ -622,7 +634,7 @@ export function HistoricalAnalytics() {
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-white/[0.08] bg-[#0A1020]/90 text-[#B8C5D9] font-semibold text-[11px]">
+                <tr className="border-b border-slate-200 dark:border-[#1B2945] bg-slate-100/90 dark:bg-[#050B18]/85 text-[#334155] dark:text-[#B8C7DE] font-semibold text-[11px]">
                   <th className="py-3.5 px-4">EPOCH</th>
                   <th className="py-3.5 px-4">ORACLE SETTLEMENT</th>
                   <th className="py-3.5 px-4">CONSENSUS PREDICTION</th>
@@ -633,10 +645,10 @@ export function HistoricalAnalytics() {
                   <th className="py-3.5 px-4 text-right">DETAILS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06] font-mono-num text-[11px]">
+              <tbody className="divide-y divide-slate-200 dark:divide-[#1B2945] font-mono-num text-[11px]">
                 {filteredEpochs.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-8 text-center text-xs text-[#8D9BB3]">
+                    <td colSpan={8} className="py-8 text-center text-xs text-[#475569] dark:text-[#8FA3C2]">
                       No settled epoch records match the current filter.
                     </td>
                   </tr>
@@ -648,23 +660,25 @@ export function HistoricalAnalytics() {
                       <React.Fragment key={ep.epochId}>
                         <tr
                           onClick={() => setExpandedEpochId(isExpanded ? null : ep.epochId)}
-                          className={`hover:bg-white/[0.03] transition-colors cursor-pointer ${
-                            isExpanded ? 'bg-[#10182A]/90' : ''
+                          className={`hover:bg-slate-50 dark:hover:bg-white/[0.025] transition-colors cursor-pointer ${
+                            isExpanded ? 'bg-sky-50/70 dark:bg-[#050B18]/80' : ''
                           }`}
                         >
-                          <td className="py-3.5 px-4 font-bold text-[#32DDED]">
+                          <td className="py-3.5 px-4 font-bold text-[#0369A1] dark:text-[#35D6E8]">
                             #{ep.epochId}
                           </td>
-                          <td className="py-3.5 px-4 font-bold text-[#F1F5FF]">
+                          <td className="py-3.5 px-4 font-bold text-[#0B1324] dark:text-[#F1F5FF]">
                             ${ep.oracleSettlementPriceUsd.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                           </td>
-                          <td className="py-3.5 px-4 text-[#F1F5FF]">
+                          <td className="py-3.5 px-4 text-[#0B1324] dark:text-[#F1F5FF]">
                             ${ep.averagePredictionUsd.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                           </td>
                           <td className="py-3.5 px-4">
                             <span
                               className={`font-semibold ${
-                                ep.within2PercentThreshold ? 'text-[#34D399]' : 'text-[#FB7185]'
+                                ep.within2PercentThreshold
+                                  ? 'text-[#047857] dark:text-[#34D399]'
+                                  : 'text-[#BE123C] dark:text-[#FB7185]'
                               }`}
                             >
                               {ep.deltaUsd > 0 ? '+' : ''}${ep.deltaUsd.toFixed(2)} ({ep.deltaBps} BPS)
@@ -677,10 +691,10 @@ export function HistoricalAnalytics() {
                               className="text-[11px]"
                             />
                           </td>
-                          <td className="py-3.5 px-4 text-[#B8C5D9]">
-                            <span className="text-[#F1F5FF] font-semibold">{ep.eligibleMinerCount}</span> / {ep.minerCount} miners
+                          <td className="py-3.5 px-4 text-[#334155] dark:text-[#B8C7DE]">
+                            <span className="text-[#0B1324] dark:text-[#F1F5FF] font-semibold">{ep.eligibleMinerCount}</span> / {ep.minerCount} miners
                           </td>
-                          <td className="py-3.5 px-4 font-bold text-[#F1F5FF]">
+                          <td className="py-3.5 px-4 font-bold text-[#0B1324] dark:text-[#F1F5FF]">
                             <span className="inline-flex items-center gap-1.5">
                               <span>{ep.mintedHbz.toLocaleString()}</span>
                               <HBZWithLogo size="2xs" />
@@ -688,11 +702,13 @@ export function HistoricalAnalytics() {
                           </td>
                           <td className="py-3.5 px-4 text-right">
                             <button
+                              type="button"
+                              aria-label={isExpanded ? `Collapse Epoch ${ep.epochId}` : `Expand Epoch ${ep.epochId}`}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setExpandedEpochId(isExpanded ? null : ep.epochId);
                               }}
-                              className="p-1.5 rounded-lg text-[#B8C5D9] hover:text-[#32DDED] hover:bg-white/5 transition-colors"
+                              className="min-h-[34px] min-w-[34px] inline-flex items-center justify-center rounded-lg text-[#334155] dark:text-[#B8C7DE] hover:text-[#0369A1] dark:hover:text-[#35D6E8] hover:bg-slate-200/70 dark:hover:bg-white/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35D6E8]"
                             >
                               <HBZIcon name={isExpanded ? 'chevron-up' : 'chevron-down'} size={16} />
                             </button>
@@ -701,44 +717,44 @@ export function HistoricalAnalytics() {
 
                         {/* Expanded Deep Telemetry Drawer */}
                         {isExpanded && (
-                          <tr className="bg-[#080E1C]/85 border-b border-subtle">
+                          <tr className="bg-slate-50/90 dark:bg-[#050B18]/85 border-b border-subtle">
                             <td colSpan={8} className="p-4 space-y-3">
                               <QuantumChamber className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs p-3">
                                 <div>
-                                  <span className="text-[10px] text-[#8D9BB3] block font-sans">
+                                  <span className="text-[10px] text-[#475569] dark:text-[#8D9BB3] block font-sans">
                                     CHAINLINK ROUND ID
                                   </span>
-                                  <span className="font-mono-num text-[#32DDED] truncate block" title={ep.chainlinkRoundId}>
+                                  <span className="font-mono-num text-[#0369A1] dark:text-[#35D6E8] truncate block font-medium" title={ep.chainlinkRoundId}>
                                     {ep.chainlinkRoundId}
                                   </span>
                                 </div>
                                 <div>
-                                  <span className="text-[10px] text-[#8D9BB3] block font-sans">
+                                  <span className="text-[10px] text-[#475569] dark:text-[#8D9BB3] block font-sans">
                                     TOP MINER (RANK 1)
                                   </span>
                                   <a
                                     href={`${explorerUrl}/address/${ep.winningMiner}`}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="font-mono-num text-[#6F85FF] hover:underline flex items-center gap-1"
+                                    className="font-mono-num text-[#3730A3] dark:text-[#6F85FF] hover:underline flex items-center gap-1 font-medium"
                                   >
                                     <span>{ep.winningMiner.slice(0, 8)}...{ep.winningMiner.slice(-6)}</span>
                                     <HBZIcon name="external-link" size={12} />
                                   </a>
                                 </div>
                                 <div>
-                                  <span className="text-[10px] text-[#8D9BB3] block font-sans">
+                                  <span className="text-[10px] text-[#475569] dark:text-[#8D9BB3] block font-sans">
                                     TOP MINER PREDICTION
                                   </span>
-                                  <span className="font-mono-num font-semibold text-[#F1F5FF]">
+                                  <span className="font-mono-num font-semibold text-[#0B1324] dark:text-[#F1F5FF]">
                                     ${ep.winningMinerPredictionUsd.toFixed(2)} (Delta: ±${ep.winningMinerErrorUsd.toFixed(2)})
                                   </span>
                                 </div>
                                 <div>
-                                  <span className="text-[10px] text-[#8D9BB3] block font-sans">
+                                  <span className="text-[10px] text-[#475569] dark:text-[#8D9BB3] block font-sans">
                                     TOTAL EPOCH STAKE
                                   </span>
-                                  <span className="font-mono-num font-semibold text-[#F1F5FF] inline-flex items-center gap-1.5">
+                                  <span className="font-mono-num font-semibold text-[#0B1324] dark:text-[#F1F5FF] inline-flex items-center gap-1.5">
                                     <span>{ep.totalStakedHbz.toLocaleString()}</span>
                                     <HBZWithLogo size="2xs" />
                                   </span>
@@ -746,36 +762,36 @@ export function HistoricalAnalytics() {
                               </QuantumChamber>
 
                               {/* Reward Accounting Breakdown */}
-                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#8D9BB3] pt-1">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#8D9BB3] pt-1">
                                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                                   <span className="inline-flex items-center gap-1">
                                     <span>Main (97% cap):</span>
-                                    <strong className="text-[#34D399] font-mono-num">{ep.mainAllocatedHbz.toLocaleString()}</strong>
-                                    <HBZWithLogo size="2xs" textClassName="text-[#34D399]" />
+                                    <strong className="text-[#047857] dark:text-[#34D399] font-mono-num">{ep.mainAllocatedHbz.toLocaleString()}</strong>
+                                    <HBZWithLogo size="2xs" textClassName="text-[#047857] dark:text-[#34D399]" />
                                   </span>
                                   <span className="inline-flex items-center gap-1">
                                     <span>Keeper (2%):</span>
-                                    <strong className="text-[#32DDED] font-mono-num">{ep.keeperRewardHbz.toLocaleString()}</strong>
-                                    <HBZWithLogo size="2xs" textClassName="text-[#32DDED]" />
+                                    <strong className="text-[#0369A1] dark:text-[#35D6E8] font-mono-num">{ep.keeperRewardHbz.toLocaleString()}</strong>
+                                    <HBZWithLogo size="2xs" textClassName="text-[#0369A1] dark:text-[#35D6E8]" />
                                   </span>
                                   <span className="inline-flex items-center gap-1">
                                     <span>Fairness (1%):</span>
-                                    <strong className="text-[#FBBF24] font-mono-num">{ep.fairnessDistributedHbz.toLocaleString()}</strong>
-                                    <HBZWithLogo size="2xs" textClassName="text-[#FBBF24]" />
+                                    <strong className="text-[#B45309] dark:text-[#FBBF24] font-mono-num">{ep.fairnessDistributedHbz.toLocaleString()}</strong>
+                                    <HBZWithLogo size="2xs" textClassName="text-[#B45309] dark:text-[#FBBF24]" />
                                   </span>
                                   <span className="inline-flex items-center gap-1">
                                     <span>Undistributed:</span>
-                                    <strong className="text-[#8D9BB3] font-mono-num">{ep.undistributedHbz.toLocaleString()}</strong>
-                                    <HBZWithLogo size="2xs" textClassName="text-[#8D9BB3]" />
+                                    <strong className="text-[#475569] dark:text-[#8D9BB3] font-mono-num">{ep.undistributedHbz.toLocaleString()}</strong>
+                                    <HBZWithLogo size="2xs" textClassName="text-[#475569] dark:text-[#8D9BB3]" />
                                   </span>
                                   <span className="inline-flex items-center gap-1">
                                     <span>Slashed Burned:</span>
-                                    <strong className="text-[#FB7185] font-mono-num">{ep.slashedHbz.toLocaleString()}</strong>
-                                    <HBZWithLogo size="2xs" textClassName="text-[#FB7185]" />
+                                    <strong className="text-[#BE123C] dark:text-[#FB7185] font-mono-num">{ep.slashedHbz.toLocaleString()}</strong>
+                                    <HBZWithLogo size="2xs" textClassName="text-[#BE123C] dark:text-[#FB7185]" />
                                   </span>
                                 </div>
                                 <div className="flex items-center gap-2 font-sans shrink-0">
-                                  <HBZIcon name="shield-check" size={14} className="text-[#34D399]" />
+                                  <HBZIcon name="shield-check" size={14} className="text-[#047857] dark:text-[#34D399]" />
                                   <span>{ep.isOnChain ? 'On-Chain Verified' : 'DEMO Simulation'}</span>
                                 </div>
                               </div>

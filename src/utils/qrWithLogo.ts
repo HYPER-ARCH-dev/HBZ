@@ -161,7 +161,7 @@ export async function generateBrandedQrDataUrl(
     size = 640,
     margin = 2,
     darkColor = '#050914',
-    lightColor = '#32DDED',
+    lightColor = '#35D6E8',
     logoRatio = 0.215,
     errorCorrectionLevel = 'Q',
   } = options;
